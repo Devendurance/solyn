@@ -200,8 +200,8 @@ export default async function EvidencePage() {
                 A direct call cannot renew.
               </h2>
               <p className="body" style={{ marginTop: 16 }}>
-                The deployer sent a direct EOA call to the live vault callback. The caller was not the
-                callback proxy, so the vault reverted with <code>NotAuthorized(address,address)</code>.
+                The deployer sent a direct EOA call to the V1 vault callback. The caller was not the
+                callback proxy, so the V1 vault reverted with <code>NotAuthorized(address,address)</code>.
                 The transaction is public.
               </p>
               <a
@@ -350,7 +350,7 @@ export default async function EvidencePage() {
                 <div className="panel-body">
                   <h3>Read the vault</h3>
                   <pre className="evidence-code">
-{`cast call 0xb94f900f2a025078e759799d6b35c33d1543f044 \\
+{`cast call 0x922e635e8d0e183235dedb7bb8c8c9f317d6d949 \\
   'targetExpiry(uint256)(uint256)' 1 \\
   --rpc-url https://ethereum-sepolia-rpc.publicnode.com`}
                   </pre>
@@ -378,6 +378,14 @@ export default async function EvidencePage() {
                       className="hash-link"
                     >
                       rejections.json <ExternalLink size={12} style={{ display: "inline" }} />
+                    </a>
+                    <a
+                      href="https://github.com/Devendurance/solyn/blob/main/evidence/live-v2.json"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hash-link"
+                    >
+                      live-v2.json <ExternalLink size={12} style={{ display: "inline" }} />
                     </a>
                     <Link href="/app" className="hash-link">
                       Open the app

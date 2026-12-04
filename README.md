@@ -28,6 +28,8 @@ Solyn removes the manual dependency for renewable on-chain assets and makes ever
 - [brand/README.md](brand/README.md): logo rationale, asset map and usage notes.
 - [solyn-brand-kit.zip](solyn-brand-kit.zip): logo, imagery, Figma exports and reference files.
 - [docs/messaging.md](docs/messaging.md): brand messaging and claims discipline.
+- [docs/submission.md](docs/submission.md): DoraHacks submission copy, hashes and the 2:30 video script.
+- [LICENSE](LICENSE): MIT.
 - [docs/landing-copy.md](docs/landing-copy.md): approved landing page copy.
 
 ## Repository layout
@@ -152,3 +154,7 @@ pnpm dev
 ```
 
 The V2 scheduler is live on the V2 vault. The earlier staging canary remains separate. Do not present the staging canary as the production vault.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

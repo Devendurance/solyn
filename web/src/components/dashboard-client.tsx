@@ -354,6 +354,11 @@ export function DashboardClient() {
                       {detail.target.kind === "ens" ? "ENSv2 target" : "Coverage policy"}
                     </span>
                     <div className="detail-title">{detail.target.label}</div>
+                    {detail.target.kind === "policy" ? (
+                      <span className="chip chip-light chip-warn" style={{ marginTop: 8 }}>
+                        Compressed {detail.target.renewalDuration}s demo term
+                      </span>
+                    ) : null}
                   </div>
                   <span className={`chip ${toneForLive(detail.live?.status)}`}>
                     {labelForLive(detail.live?.status ?? detail.target.status)}
