@@ -116,16 +116,18 @@ This is the earlier separate staging deployment. It does not replace the live ap
 
 The first cycle was confirmed at [0x26d8269c...b455](https://sepolia.etherscan.io/tx/0x26d8269c6cd096ac3ec5a3a5b88bd7dc3363cc6f7ee2ab01b44c939e502bb455). The staging target was paused at [0x47eb2ae0...8114](https://sepolia.etherscan.io/tx/0x47eb2ae0e614903e03b5fa4fc5de262dfcae07312d2de30cd85b5530e4328114) after the cycle to conserve testnet funds. The full record is in [staging.json](staging.json). The live V2 contracts were deployed separately after this canary.
 
-## Signed UI deposit
+## Signed UI deposit on V2
 
-On 4 December 2026, before the V2 cutover, the deployed app at `https://trysolyn.vercel.app` was used to deposit 0.5 ENS test USDC into `solyn-v2-202.eth` on the V1 vault. The same balance was moved to the live V2 target 2.
+On 4 December 2026 the deployed app at `https://trysolyn.vercel.app` was used to deposit 0.5 ENS test USDC into `solyn-v2-202.eth` on the live V2 vault.
 
 | Step | Transaction | Result |
 |---|---|---|
-| Approve ENS test USDC | [0x20a3b757...fef77](https://sepolia.etherscan.io/tx/0x20a3b75752f32cc34d51e37247b16ed189736a979dae3377dbb53fa7bbbfef77) | confirmed |
-| Deposit into vault | [0x21f026f0...223cc](https://sepolia.etherscan.io/tx/0x21f026f0447f20ab068c85bbd84ebc172dfa5df19d6c52e0a37afd6bfa8223cc) | confirmed |
+| Approve ENS test USDC | [0x93116c17...417c](https://sepolia.etherscan.io/tx/0x93116c1773a9aaf38540f3503c987f5c5ccc37868f7278a63c910686e26c417c) | confirmed |
+| Deposit into vault | [0xb58c6cd9...389d](https://sepolia.etherscan.io/tx/0xb58c6cd9a4a868e591fa8f22cf2c5a81e0aa0929f71ea03c6e7bf26f77b5389d) | confirmed |
 
-The target balance moved from `4486299` to `4986299`, a delta of `500000` (0.5 USDC). The browser used a local EIP-1193 shim backed by the deployer key. The key was never placed in the page. The UI initiated the approval and the deposit, waited for both receipts, and refreshed the live detail. The screenshot is [e2e-signed-deposit.png](e2e-signed-deposit.png), and the raw result is [e2e-signed-deposit.json](e2e-signed-deposit.json).
+The target balance moved from `4986299` to `5486299`, a delta of `500000` (0.5 USDC). The final balance was read directly from `SolynVault.targetBalance(2)` after the deposit receipt, then the app detail was refreshed from the same chain read. The screenshot is [e2e-signed-deposit.png](e2e-signed-deposit.png), and the raw result is [e2e-signed-deposit.json](e2e-signed-deposit.json).
+
+The earlier V1 deposit moved `4486299` to `4986299` at [0x21f026f0...223cc](https://sepolia.etherscan.io/tx/0x21f026f0447f20ab068c85bbd84ebc172dfa5df19d6c52e0a37afd6bfa8223cc). That balance moved into V2 during the cutover. Both deposits were signed by the deployer through a local EIP-1193 shim. The key was never placed in the page.
 
 ## Rejected invalid caller
 

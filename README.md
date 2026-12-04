@@ -130,7 +130,7 @@ The chain is the source of truth. The database and API are a read model.
 
 The live testnet run includes a real failure and recovery. The policy target was deliberately underfunded, the vault rejected a renewal with `insufficient_balance`, the reactive contract scheduled a retry, the owner topped up, and the retry renewed the policy. The full sequence is in [evidence/verification.md](evidence/verification.md).
 
-A direct EOA call to the vault callback was rejected on Sepolia at [0x4cd7…f625](https://sepolia.etherscan.io/tx/0x4cd71cf7459d2526e55796277ebece660035682d9e1569c6d47b0cac9c32f625) with `NotAuthorized(address,address)`. A real wallet-signed deposit through the deployed app is recorded at [0x21f0…23cc](https://sepolia.etherscan.io/tx/0x21f026f0447f20ab068c85bbd84ebc172dfa5df19d6c52e0a37afd6bfa8223cc). The target balance moved from 4.486299 to 4.986299 ENS test USDC.
+A direct EOA call to the vault callback was rejected on Sepolia at [0x4cd7…f625](https://sepolia.etherscan.io/tx/0x4cd71cf7459d2526e55796277ebece660035682d9e1569c6d47b0cac9c32f625) with `NotAuthorized(address,address)`. A real wallet-signed deposit through the deployed V2 app is recorded at [0xb58c…389d](https://sepolia.etherscan.io/tx/0xb58c6cd9a4a868e591fa8f22cf2c5a81e0aa0929f71ea03c6e7bf26f77b5389d). The target balance moved from 4.986299 to 5.486299 ENS test USDC. The earlier V1 deposit moved 4.486299 to 4.986299, and that balance moved into V2 at the cutover.
 
 ## Frontend
 

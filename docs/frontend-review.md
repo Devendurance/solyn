@@ -97,7 +97,7 @@
 - No horizontal overflow at 320, 390, 768 or 1440 widths.
 - The ENS name check reads the real registry, owner and quote on Sepolia.
 - The app reads live target state from the API and the chain.
-- A real wallet-signed approve and deposit was executed through the deployed app UI. The target balance moved from 4.486299 to 4.986299 ENS test USDC. Evidence: `evidence/e2e-signed-deposit.json`.
+- A real wallet-signed approve and deposit was executed through the deployed V2 app UI. The target balance moved from 4.986299 to 5.486299 ENS test USDC. Evidence: `evidence/e2e-signed-deposit.json`.
 - The live contracts and the staging V2 contracts are verified on Sourcify with exact-match metadata.
 - The funding health panel shows reserves, debt and estimated renewals.
 - The evidence page renders origin, Reactive and callback timelines with copyable hashes.

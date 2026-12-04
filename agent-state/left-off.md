@@ -19,7 +19,7 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 - Verified all live and staging contracts on Sourcify with exact-match metadata.
 - Added `/evidence`, full target evidence timelines, copyable hashes, guardian controls, rule updates, funding health and reserve top-ups.
 - Added 8 Playwright smoke tests and 25 web unit tests.
-- Recorded a real wallet-signed approve and deposit through the deployed app. Balance moved from 4.486299 to 4.986299 ENS test USDC.
+- Recorded a real wallet-signed approve and deposit through the deployed V2 app. Balance moved from 4.986299 to 5.486299 ENS test USDC.
 - Recorded the median full-loop latency at 12s across 11 samples and API p95 at 68ms for the list and 384ms for a target detail.
 - Balanced the evidence page to the latest four steps per target and added `?target=` deep links to the full trail in the app.
 - Redeployed production twice after the evidence and polish changes. Latest deployment: `solyn-j6ebm6dpo-endy-s-winning-szn.vercel.app`.
@@ -35,7 +35,7 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 ## Next
 
 1. Deploy the archive-aware frontend and the new V2 env vars to production.
-2. Rerun the signed UI deposit against the live V2 app and overwrite `evidence/e2e-signed-deposit.json`.
+2. Review the V2 signed deposit evidence and the V1 archive in the live app.
 3. Record the demo video and capture the final screenshots.
 4. Final judging audit of README, evidence and claims.
 5. DoraHacks submission.

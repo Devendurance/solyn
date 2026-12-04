@@ -129,14 +129,20 @@ async function main() {
     { timeout: 120_000 },
   );
 
-  const after = await publicClient.readContract({
-    address: vault,
-    abi: vaultAbi,
-    functionName: "targetBalance",
-    args: [targetId],
-  });
+  let after = before;
+  const balanceDeadline = Date.now() + 90_000;
+  while (Date.now() < balanceDeadline) {
+    after = await publicClient.readContract({
+      address: vault,
+      abi: vaultAbi,
+      functionName: "targetBalance",
+      args: [targetId],
+    });
+    if (after - before === expectedDelta) break;
+    await page.waitForTimeout(2_000);
+  }
 
-  await page.waitForTimeout(1800);
+  await page.waitForTimeout(1_800);
   await page.screenshot({ path: join(ROOT, "evidence", "e2e-signed-deposit.png"), fullPage: false });
   await browser.close();
 

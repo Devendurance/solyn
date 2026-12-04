@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T18:53:39.923Z",
+  "generatedAt": "2026-12-04T19:56:27.990Z",
   "baseUrl": "https://trysolyn.vercel.app",
   "mode": "wallet-signed UI deposit",
   "target": {
@@ -8,20 +8,21 @@
     "owner": "0x5424A9849Dd1C8Fbc2328b81942C9477ae979A90"
   },
   "amount": "0.5 USDC",
-  "beforeBalance": "4486299",
-  "afterBalance": "4986299",
+  "beforeBalance": "4986299",
+  "afterBalance": "5486299",
   "delta": "500000",
   "transactions": [
     {
-      "hash": "0x20a3b75752f32cc34d51e37247b16ed189736a979dae3377dbb53fa7bbbfef77",
-      "explorer": "https://sepolia.etherscan.io/tx/0x20a3b75752f32cc34d51e37247b16ed189736a979dae3377dbb53fa7bbbfef77"
+      "hash": "0x93116c1773a9aaf38540f3503c987f5c5ccc37868f7278a63c910686e26c417c",
+      "explorer": "https://sepolia.etherscan.io/tx/0x93116c1773a9aaf38540f3503c987f5c5ccc37868f7278a63c910686e26c417c"
     },
     {
-      "hash": "0x21f026f0447f20ab068c85bbd84ebc172dfa5df19d6c52e0a37afd6bfa8223cc",
-      "explorer": "https://sepolia.etherscan.io/tx/0x21f026f0447f20ab068c85bbd84ebc172dfa5df19d6c52e0a37afd6bfa8223cc"
+      "hash": "0xb58c6cd9a4a868e591fa8f22cf2c5a81e0aa0929f71ea03c6e7bf26f77b5389d",
+      "explorer": "https://sepolia.etherscan.io/tx/0xb58c6cd9a4a868e591fa8f22cf2c5a81e0aa0929f71ea03c6e7bf26f77b5389d"
     }
   ],
   "status": "passed",
-  "note": "The deployed app UI initiated the approve and deposit. The browser used a local EIP-1193 shim backed by the deployer key; the key was never placed in the page. The transaction was signed and sent to Sepolia.",
-  "consoleErrors": []
+  "note": "The deployed app UI initiated the approve and deposit against the live V2 vault. The browser used a local EIP-1193 shim backed by the deployer key; the key was never placed in the page. Both transactions were signed and sent to Sepolia. The final on-chain target balance was read after the RPC caught up.",
+  "consoleErrors": [],
+  "confirmation": "Target balance read directly from SolynVault.targetBalance(2) after the deposit receipt. The app detail was refreshed from the same chain read."
 }

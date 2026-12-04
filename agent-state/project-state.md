@@ -45,7 +45,7 @@
 - Evidence files: `evidence/verification.md`, `evidence/loops.json`, `evidence/rejections.json`, `evidence/latency.json`, `evidence/api-latency.json`, `evidence/e2e-signed-deposit.json`.
 - 80 Foundry tests pass, including invariants, an ENSv2 fork test, two-chain cases and 16 V2 scheduler tests. Targeted mutation test kills 8/8 security regressions.
 - 25 web tests and 8 Playwright smoke tests pass. Frontend lint, typecheck and production build pass.
-- A real wallet-signed deposit through the deployed app moved the target balance from 4.486299 to 4.986299 ENS test USDC.
+- A real wallet-signed deposit through the deployed V2 app moved the target balance from 4.986299 to 5.486299 ENS test USDC.
 - Full-loop latency: median 12s, p95 21s across 11 samples. API p95: 68ms list, 384ms detail.
 - All live and staging contracts verified on Sourcify.
 - `/evidence` shows the latest four steps per target, the V1 archive, the rejection record, the live V2 cutover, the earlier V2 canary and deep links to the full trail in `/app?target=...`.
