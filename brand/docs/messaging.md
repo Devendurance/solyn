@@ -107,7 +107,7 @@ An insurer, subscription service, or name registrar wants customers to keep rene
 - **Problem:** renewals fail silently; the loss is discovered after the fact.
 - **Promise:** the renewal happens inside your rules, without giving up ownership.
 - **Difference:** live state checks, Reactive schedule and retry, bounded cost, on-chain evidence.
-- **Reason to believe:** three ENS renewals, multiple policy renewals, a real failure and recovery, duplicate callbacks rejected, 80 Foundry tests.
+- **Reason to believe:** three ENS renewals, multiple policy renewals, a real failure and recovery, duplicate and invalid callbacks rejected by the vault, 80 Foundry tests.
 - **Emotional payoff:** relief. The renewal is handled before it becomes an emergency.
 - **Social payoff:** “I run my on-chain commitments properly.”
 - **Strategic enemy:** the silent lapse.
