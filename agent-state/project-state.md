@@ -49,11 +49,11 @@
 ## Status
 
 - Product, technical docs, contracts, live loops, indexer, database and API are working.
-- API deployed to Vercel: `https://solyn-liart.vercel.app`.
+- API deployed to Vercel: `https://trysolyn.vercel.app`.
 - VPS cron indexes every five minutes, reconciles every fifteen minutes and runs the live canary four times an hour.
 - Live failure and recovery confirmed: insufficient balance, retry, top-up, successful renewal.
-- V2 scheduler is implemented and tested, not deployed. The live demo still uses V1.
-- Frontend paused by design.
+- V2 scheduler is deployed to a separate staging canary and passed one full renewal cycle. The live demo still uses V1.
+- Brand system, logo, landing design and Figma mockup are complete. App frontend is next.
 - Final submission docs/video and frontend are next.
 
 ## Funding

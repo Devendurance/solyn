@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-12-04T15:13:35.164Z",
+  "mode": "staging-v2-canary",
+  "network": "Ethereum Sepolia and Reactive Lasna",
+  "chainIds": {
+    "sepolia": 11155111,
+    "lasna": 5318007
+  },
+  "deployer": "0x5424A9849Dd1C8Fbc2328b81942C9477ae979A90",
+  "contracts": {
+    "vault": "0xa6c493a2c33d622a401662b5682ab63f837207c5",
+    "reactive": "0x45c99212476cdecf89ab6843dc579e76ea31457b",
+    "reserve": "0xc249a1658482b660bed4944df5ba02b02576cb01",
+    "policy": "0x8f831ccd411b01b145c545ecb7a7ee7c488b934f",
+    "aaveUsdc": "0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8",
+    "callbackProxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4"
+  },
+  "policy": {
+    "policyId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "premium": "1000000",
+    "term": "300",
+    "grace": "600",
+    "initialExpiry": "1796397408",
+    "finalExpiry": "1796398008"
+  },
+  "target": {
+    "targetId": "1",
+    "window": "600",
+    "duration": "300",
+    "minInterval": "60",
+    "maxCost": "2000000",
+    "deposit": "5000000",
+    "finalBalance": "3000000"
+  },
+  "renewal": {
+    "renewed": true,
+    "transactionHash": "0x67057954d013291f2e9d202e8dc1491589923ae6ef64accdecb96b2befab10b9",
+    "explorer": "https://sepolia.etherscan.io/tx/0x67057954d013291f2e9d202e8dc1491589923ae6ef64accdecb96b2befab10b9",
+    "addedExpiry": "1796397408",
+    "finalExpiry": "1796398008",
+    "status": "confirmed",
+    "reactiveTxHash": "0xc295ddd94becb40d93d27b42691282b85ded420a11b3f54aed3f225dd4b5e8eb",
+    "reactiveExplorer": "https://lasna.reactscan.net/tx/0xc295ddd94becb40d93d27b42691282b85ded420a11b3f54aed3f225dd4b5e8eb",
+    "reactiveBlock": 9942501,
+    "reactiveTimestamp": "2026-12-04T15:15:08.000Z",
+    "callbackTxHash": "0x67057954d013291f2e9d202e8dc1491589923ae6ef64accdecb96b2befab10b9",
+    "callbackExplorer": "https://sepolia.etherscan.io/tx/0x67057954d013291f2e9d202e8dc1491589923ae6ef64accdecb96b2befab10b9",
+    "callbackBlock": 12270251,
+    "callbackTimestamp": "2026-12-04T15:15:12.000Z",
+    "oldExpiry": "1796397708",
+    "newExpiry": "1796398008",
+    "cost": "1000000",
+    "confirmedNewExpiry": "1796398008",
+    "policyRenewedNewExpiry": "1796398008",
+    "firstTransactionHash": "0x26d8269c6cd096ac3ec5a3a5b88bd7dc3363cc6f7ee2ab01b44c939e502bb455"
+  },
+  "transactions": {
+    "reserve": "0xa1064684a806ba881d2908ced2ae44fd22413671caa1efbeb64ed5fc7bcdf743",
+    "policy": "0xaccc782f7644a935e2cf7ebb14c9273601c976503cb9699fc28ff813bc3a2a46",
+    "reactive": "0x14ce484cbd95c780067ebf068f9cf9b3386aa9d17b1e9a427dee515c6aae354f",
+    "vault": "0x65d6756bf45deebffefb904c44164e7565dd39928b1b066d3b1cc7a7f7d036d6",
+    "reserveSetVault": "0x66af5a7f9fcf180ab0a729d747c981d15765d73c9e32c1bf66ec9778f0283b4e",
+    "reactiveSetVault": "0xda27c6702f0f1be7d8cd2c6915f6ba133255124c0aebb1a08e11a7616881cdfd",
+    "fundReactive": "0x360168201ef18a08af04c302b956f4b3f957c1799ed78ffbff3362dfcb38a821",
+    "fundVault": "0xda4518221969369807319e597ea4d676c21246341c144709a8b42030a5c12d19",
+    "policyPurchase": "0x60d0ffdacf7300df379f87ee2424a985ede1ef2f5870688032b30529dcb62388",
+    "addTarget": "0xa2c7fb771c5f96c887ad4eb26f4e0437506cdfef45499960fcca8be4a484af99",
+    "deposit": "0xe55de17d86bbbfb53e7cfc4c5b6ddbad72c991452650f55db66c5cb8da416c1b"
+  },
+  "reserves": {
+    "reactive": "192872900000000000",
+    "reactiveDebt": "0",
+    "callback": "19999999987882910",
+    "callbackDebt": "0"
+  },
+  "status": "passed",
+  "verifiedAt": "2026-12-04T15:15:18.803Z",
+  "heartbeat": {
+    "transactionHash": "0xc295ddd94becb40d93d27b42691282b85ded420a11b3f54aed3f225dd4b5e8eb",
+    "timestamp": "1796397308",
+    "earliestNextCheck": "1796397488",
+    "queueLength": "0"
+  },
+  "checks": {
+    "vaultExpiry": "1796398008",
+    "policyExpiry": "1796398008",
+    "vaultBalance": "3000000",
+    "active": true,
+    "reactiveReserve": "144376400000000000",
+    "reactiveDebt": "0",
+    "callbackReserve": "19999999981219230",
+    "callbackDebt": "0"
+  },
+  "paused": {
+    "transactionHash": "0x47eb2ae0e614903e03b5fa4fc5de262dfcae07312d2de30cd85b5530e4328114",
+    "explorer": "https://sepolia.etherscan.io/tx/0x47eb2ae0e614903e03b5fa4fc5de262dfcae07312d2de30cd85b5530e4328114",
+    "active": false,
+    "reason": "One canary cycle was confirmed on chain. The staging target was paused to conserve testnet funds."
+  },
+  "note": "Separate V2 staging canary. It does not replace the live V1 demo and it is not used by the production API."
+}

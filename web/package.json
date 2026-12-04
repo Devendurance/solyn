@@ -12,7 +12,11 @@
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "indexer": "tsx src/indexer/cli.ts"
+    "indexer": "tsx src/indexer/cli.ts",
+    "staging:deploy": "tsx scripts/deploy-staging-v2.ts",
+    "staging:verify": "tsx scripts/verify-staging.ts",
+    "canary": "tsx scripts/canary.ts",
+    "reconcile": "tsx scripts/reconcile.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.2",

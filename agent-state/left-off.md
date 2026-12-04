@@ -2,7 +2,7 @@
 
 ## What we are doing
 
-Solyn is live on testnet. Contracts, live loops, indexer, database and API work. The frontend is paused until the user updates `DESIGN.md`.
+Solyn is live on testnet. Contracts, live loops, indexer, database and API work. The brand system, logo and landing design are complete in Figma. The app frontend is next.
 
 ## Done
 
@@ -10,6 +10,9 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 - Wrote PRD, TRD, architecture, project plan, AGENTS and design placeholder.
 - Built and tested 80 Foundry tests, including ENSv2, multi-asset vault, invariants, fork and V2 scheduler tests.
 - Added targeted mutation testing (8/8 killed), CI, reconciliation and a live canary with optional webhook alerts.
+- Deployed a separate V2 staging vault and scheduler. One full renewal cycle confirmed, then paused to conserve funds.
+- Built the brand system, logo, landing design and Figma file. Added `DESIGN.md`, `brand/` and `solyn-brand-kit.zip`.
+- Changed the production alias to `https://trysolyn.vercel.app`.
 - Deployed SolynVault, SolynReactive, SolynENSv2Adapter, CarePolicy and EthReserve.
 - Renewed three ENSv2 names and the coverage policy through Reactive Lasna.
 - Built Next.js API, Drizzle schema, Neon database and two-way event indexer.
@@ -35,3 +38,4 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 - The deployment scripts are a working development path, not yet consolidated into one clean reproducible script.
 - The API is deployed to Vercel. The VPS cron runs the indexer every five minutes.
 - The indexer is current as of the last manual run. VPS cron runs indexer, reconciliation and canary.
+- Staging V2 is not wired into the production API. Do not present it as live production.

@@ -19,6 +19,30 @@ Network: Ethereum Sepolia (11155111) and Reactive Lasna (5318007). Testnet only.
 | ensV2Registry | `0x657ea849311d3d5823348dded7c2aaafb3ede09e` |
 | callbackProxy | `0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4` |
 
+## V2 staging canary
+
+This is a separate V2 deployment. It does not replace the live V1 demo and it is not wired into the production API.
+
+| Contract | Address |
+|---|---|
+| Staging Vault | `0xa6c493a2c33d622a401662b5682ab63f837207c5` |
+| Staging SolynReactiveV2 | `0x45c99212476cdecf89ab6843dc579e76ea31457b` |
+| Staging CarePolicy | `0x8f831ccd411b01b145c545ecb7a7ee7c488b934f` |
+| Staging EthReserve | `0xc249a1658482b660bed4944df5ba02b02576cb01` |
+
+| Step | Transaction | Timestamp |
+|---|---|---|
+| Reactive check | [0xc295ddd9...e8eb](https://lasna.reactscan.net/tx/0xc295ddd94becb40d93d27b42691282b85ded420a11b3f54aed3f225dd4b5e8eb) | 2026-12-04T15:15:08Z |
+| Callback renewal | [0x67057954...10b9](https://sepolia.etherscan.io/tx/0x67057954d013291f2e9d202e8dc1491589923ae6ef64accdecb96b2befab10b9) | 2026-12-04T15:15:12Z |
+| Expiry before | `1796397708` | n/a |
+| Expiry after | `1796398008` | n/a |
+| Reactive reserve after | `144376400000000000` lREACT | n/a |
+| Reactive debt after | `0` | n/a |
+| Callback reserve after | `19999999981219230` wei | n/a |
+| Callback debt after | `0` | n/a |
+
+The first cycle was confirmed at [0x26d8269c...b455](https://sepolia.etherscan.io/tx/0x26d8269c6cd096ac3ec5a3a5b88bd7dc3363cc6f7ee2ab01b44c939e502bb455). The staging target was paused at [0x47eb2ae0...8114](https://sepolia.etherscan.io/tx/0x47eb2ae0e614903e03b5fa4fc5de262dfcae07312d2de30cd85b5530e4328114) after the cycle to conserve testnet funds. The full record is in [staging.json](staging.json).
+
 ## Renewal loops
 
 | Target | Kind | Status | Reactive check | Callback | Amount | Old expiry | New expiry | Reactive to callback |

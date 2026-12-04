@@ -4,7 +4,7 @@ Solyn is a non-custodial renewal safety net for on-chain commitments that are ex
 
 The first targets are ENSv2 names and a reference on-chain coverage policy. A user funds a vault, sets a renewal window, and leaves it alone. A Reactive contract on Lasna owns the schedule and retry state machine. The vault renews the target on Sepolia, verifies the live expiry, and records the proof. If a renewal fails, Solyn retries through the grace period and shows exactly what needs to be fixed.
 
-Status: contracts, live loops, indexer and API are working on testnet. Frontend is paused for design input. Testnet only.
+Status: contracts, live loops, indexer and API are working on testnet. The brand system and landing design are complete in Figma. The app frontend is next. Testnet only.
 
 ## Why
 
@@ -21,7 +21,11 @@ Solyn removes the manual dependency for renewable on-chain assets and makes ever
 - [AGENTS.md](AGENTS.md): operating rules.
 - [docs/testing.md](docs/testing.md): invariant, fork, two-chain and live testing layers.
 - [docs/security.md](docs/security.md): access-control matrix, invariants and known limitations.
-- [DESIGN.md](DESIGN.md): design system placeholder. Frontend work is paused until it is updated.
+- [DESIGN.md](DESIGN.md): approved design system, type, color, motion and build rules.
+- [brand/README.md](brand/README.md): logo rationale, asset map and usage notes.
+- [solyn-brand-kit.zip](solyn-brand-kit.zip): logo, imagery, Figma exports and reference files.
+- [docs/messaging.md](docs/messaging.md): brand messaging and claims discipline.
+- [docs/landing-copy.md](docs/landing-copy.md): approved landing page copy.
 
 ## Repository layout
 
@@ -53,29 +57,43 @@ agent-state/  session state
 
 The deployed contracts renewed three ENSv2 names and the demo coverage policy through Reactive Lasna. See [evidence/verification.md](evidence/verification.md) for the loop table and [evidence/loops.json](evidence/loops.json) for the full transaction hashes.
 
+### V2 staging canary
+
+A separate V2 staging deployment ran one full renewal cycle on the same testnets.
+
+| Contract | Address |
+|---|---|
+| Staging SolynVault (Sepolia) | `0xa6c493a2c33d622a401662b5682ab63f837207c5` |
+| Staging SolynReactiveV2 (Lasna) | `0x45c99212476cdecf89ab6843dc579e76ea31457b` |
+| Staging CarePolicy (Sepolia) | `0x8f831ccd411b01b145c545ecb7a7ee7c488b934f` |
+| Staging EthReserve (Sepolia) | `0xc249a1658482b660bed4944df5ba02b02576cb01` |
+
+The V2 cron requested the callback at [0xc295…e8eb](https://lasna.reactscan.net/tx/0xc295ddd94becb40d93d27b42691282b85ded420a11b3f54aed3f225dd4b5e8eb). The vault renewed the policy at [0x6705…10b9](https://sepolia.etherscan.io/tx/0x67057954d013291f2e9d202e8dc1491589923ae6ef64accdecb96b2befab10b9). The expiry moved from 1796397708 to 1796398008. Reactive and callback debt stayed at zero. The target was paused after the cycle to conserve testnet funds. This is a separate canary and does not replace the live V1 demo.
+
 ## Build status
 
 - Product and technical docs: complete draft.
 - Contracts: deployed and tested. 80 Foundry tests pass, including invariants, an ENSv2 fork test, two-chain cases and the V2 scheduler suite. A targeted mutation test kills 8/8 security regressions.
+- V2 staging canary: one full renewal cycle confirmed on Sepolia and Lasna. The live demo still uses V1.
 - Backend: Next.js API, Drizzle schema, Neon database and bidirectional indexer working.
-- Frontend: paused until DESIGN.md is updated.
+- Frontend: design system and landing design complete in Figma. The app UI is next.
 - Live evidence: three ENSv2 renewals and multiple policy renewals recorded, including a real failure and recovery.
 
 ## Live API
 
-The backend is deployed at [https://solyn-liart.vercel.app](https://solyn-liart.vercel.app).
+The backend is deployed at [https://trysolyn.vercel.app](https://trysolyn.vercel.app).
 
-- Health and indexer state: `https://solyn-liart.vercel.app/api/health`
-- Targets: `https://solyn-liart.vercel.app/api/targets`
-- Evidence: `https://solyn-liart.vercel.app/api/evidence`
-- Config: `https://solyn-liart.vercel.app/api/config`
+- Health and indexer state: `https://trysolyn.vercel.app/api/health`
+- Targets: `https://trysolyn.vercel.app/api/targets`
+- Evidence: `https://trysolyn.vercel.app/api/evidence`
+- Config: `https://trysolyn.vercel.app/api/config`
 
-A cron job on the VPS runs the indexer every five minutes, reconciliation every fifteen minutes and a live canary four times an hour. The on-chain automation does not depend on the API, the indexer or the canary. The V2 scheduler with dynamic cron tiers and a due queue is implemented and tested; the live demo still uses V1 until V2 passes a canary cycle.
+A cron job on the VPS runs the indexer every five minutes, reconciliation every fifteen minutes and a live canary four times an hour. The on-chain automation does not depend on the API, the indexer or the canary. The V2 scheduler passed its one-cycle staging canary. The live demo still uses V1, and V2 is not wired into the production API.
 
 ## Verify it yourself
 
-1. Check the live API health and indexer state: `https://solyn-liart.vercel.app/api/health`.
-2. Open a target and its transaction trail: `https://solyn-liart.vercel.app/api/targets`.
+1. Check the live API health and indexer state: `https://trysolyn.vercel.app/api/health`.
+2. Open a target and its transaction trail: `https://trysolyn.vercel.app/api/targets`.
 3. Read the vault and the ENS registry directly:
 
 ```bash
@@ -91,4 +109,4 @@ The chain is the source of truth. The database and API are a read model.
 
 The live testnet run includes a real failure and recovery. The policy target was deliberately underfunded, the vault rejected a renewal with `insufficient_balance`, the reactive contract scheduled a retry, the owner topped up, and the retry renewed the policy. The full sequence is in [evidence/verification.md](evidence/verification.md).
 
-The frontend is the next checkpoint. It stays paused until `DESIGN.md` is updated.
+The frontend implementation is the next checkpoint. `DESIGN.md` and the Figma file are the source of truth.

@@ -94,10 +94,35 @@ pnpm tsx scripts/canary.ts
 
 The canary checks database reachability, indexer freshness and lag, target expiry and balance agreement with the chain, expired active targets, reserve balances, debt and the latest indexed event. Read-model drift is a warning because a renewal can land between indexer runs. Expired active targets, stale indexing, debt and low reserves are critical. It exits non-zero on a critical finding and POSTs the report to `ALERT_WEBHOOK_URL` when that variable is set. The VPS runs it every fifteen minutes. This is an operational canary for the live testnet deployment, not a separate staging deployment.
 
+## V2 staging canary
+
+The separate V2 staging deployment ran one full renewal cycle on 4 December 2026.
+
+- Staging vault: `0xa6c493a2c33d622a401662b5682ab63f837207c5`
+- Staging V2 reactive: `0x45c99212476cdecf89ab6843dc579e76ea31457b`
+- Staging policy: `0x8f831ccd411b01b145c545ecb7a7ee7c488b934f`
+- Reactive transaction: `0xc295ddd94becb40d93d27b42691282b85ded420a11b3f54aed3f225dd4b5e8eb`
+- Callback transaction: `0x67057954d013291f2e9d202e8dc1491589923ae6ef64accdecb96b2befab10b9`
+- Expiry moved from `1796397708` to `1796398008`.
+- Reactive and callback debt stayed at zero.
+- The target was paused after the cycle to conserve testnet funds.
+
+The full record is in `evidence/staging.json` and `deployments/staging.json`. This is a separate canary. The live demo still uses V1 and the production API is not wired to V2. A longer staging run across a full natural renewal cycle is still a production gate.
+
+The deployment and verification commands are:
+
+```bash
+cd web
+pnpm staging:deploy
+pnpm staging:verify
+```
+
+The deploy command spends testnet funds and deploys new contracts. Do not run it on every check. The verify command is read-only and exits non-zero if the staging vault, the policy and the reserves do not agree.
+
 ## What is not yet implemented
 
-- A separate staging deployment with its own budget and its own V2 scheduler. The live operational canary does not replace that gate.
-- The V2 scheduler is implemented in `SolynReactiveV2.sol` with 16 dedicated tests. It is not deployed or wired into the indexer/API. The live demo still uses V1 until V2 passes a canary cycle. V2 covers dynamic cron tiers, a sorted due queue, pending timeouts, funding heartbeats and cycles. Direct external ENSv2/coverage renewal subscriptions are not wired; the next check reconciles live state instead.
+- A long staging run across a full natural renewal cycle. The one-cycle canary passed, but it used a compressed 300 second policy term.
+- The V2 scheduler is deployed only to the staging vault. It is not wired into the production indexer or API. The live demo still uses V1. V2 covers dynamic cron tiers, a sorted due queue, pending timeouts, funding heartbeats and cycles. Direct external ENSv2/coverage renewal subscriptions are not wired; the next check reconciles live state instead.
 
 ## Production gate
 
@@ -105,7 +130,7 @@ Before mainnet:
 
 - Audit the vault, reserve, adapters and reactive scheduler.
 - Replace the temporary database with a permanent Neon or managed Postgres instance.
-- Run the V2 scheduler on a staging canary for at least a full renewal cycle.
+- Run the V2 scheduler on a long staging cycle with a natural renewal term and a separate alert route.
 - Promote the live canary to a separate staging deployment with its own alert route.
 - Add a multi-target, multi-user load test.
 - Publish the final verification report.
