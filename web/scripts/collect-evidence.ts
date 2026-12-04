@@ -37,6 +37,7 @@ interface RenewalEvidence {
   callbackTxHash: string | null;
   oldExpiry: string | null;
   newExpiry: string | null;
+  cycleExpiry: string | null;
   createdAt: string | null;
   confirmedAt: string | null;
   target: { id: string; label: string; kind: string };
@@ -99,12 +100,12 @@ async function main() {
   lines.push("");
   lines.push("## Renewal loops");
   lines.push("");
-  lines.push("| Target | Kind | Reactive check | Callback | Amount | Old expiry | New expiry | Reactive to callback |");
-  lines.push("|---|---|---|---|---|---|---|---|");
+  lines.push("| Target | Kind | Status | Reactive check | Callback | Amount | Old expiry | New expiry | Reactive to callback |");
+  lines.push("|---|---|---|---|---|---|---|---|---|");
   for (const renewal of data.renewals) {
     const target = targetById.get(renewal.targetId);
     lines.push(
-      `| ${target?.label ?? renewal.targetId} | ${target?.kind ?? "unknown"} | [${short(renewal.reactiveTxHash)}](${explorer("lasna", renewal.reactiveTxHash)}) | [${short(renewal.callbackTxHash)}](${explorer("sepolia", renewal.callbackTxHash)}) | ${renewal.amount ?? "n/a"} | ${renewal.oldExpiry ?? "n/a"} | ${renewal.newExpiry ?? "n/a"} | ${secondsBetween(renewal.createdAt, renewal.confirmedAt)} |`,
+      `| ${target?.label ?? renewal.targetId} | ${target?.kind ?? "unknown"} | ${renewal.status}${renewal.reason ? ` (${renewal.reason})` : ""} | [${short(renewal.reactiveTxHash)}](${explorer("lasna", renewal.reactiveTxHash)}) | [${short(renewal.callbackTxHash)}](${explorer("sepolia", renewal.callbackTxHash)}) | ${renewal.amount ?? "n/a"} | ${renewal.oldExpiry ?? renewal.cycleExpiry ?? "n/a"} | ${renewal.newExpiry ?? "n/a"} | ${secondsBetween(renewal.createdAt, renewal.confirmedAt)} |`,
     );
   }
   lines.push("");

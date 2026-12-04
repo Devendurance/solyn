@@ -1,6 +1,6 @@
 # Solyn Live Evidence
 
-Generated: 2026-12-04T12:12:22.932Z
+Generated: 2026-12-04T12:28:23.942Z
 
 Network: Ethereum Sepolia (11155111) and Reactive Lasna (5318007). Testnet only.
 
@@ -21,19 +21,25 @@ Network: Ethereum Sepolia (11155111) and Reactive Lasna (5318007). Testnet only.
 
 ## Renewal loops
 
-| Target | Kind | Reactive check | Callback | Amount | Old expiry | New expiry | Reactive to callback |
-|---|---|---|---|---|---|---|---|
-| Coverage policy 000000 | policy | [0xe6c2d676...e718a5](https://lasna.reactscan.net/tx/0xe6c2d67673664080e6abf3750199468d2ad3b2bbcfdb06f7eaa8446df4e718a5) | [0xe3f2dc04...5ba7b5](https://sepolia.etherscan.io/tx/0xe3f2dc0496811c6eccb418bc7555e76375b4455cc2f220a426c8f129e95ba7b5) | 1000000 | 2026-12-04T12:07:12.000Z | 2026-12-04T12:11:00.000Z | 12s |
-| solyn-v2-101.eth | ens | [0x52cde5a5...5cefd6](https://lasna.reactscan.net/tx/0x52cde5a5b557a67466112e3af22e195a1cba77f88eef57e926e6c08d285cefd6) | [0x828e9415...f3f9d4](https://sepolia.etherscan.io/tx/0x828e94158656ecaed50b4a02966c24291b71140efc3bde8d10bf6ff94ff3f9d4) | 613701 | 2027-01-29T11:43:48.000Z | 2027-02-26T11:43:48.000Z | 12s |
-| solyn-v2-202.eth | ens | [0x52cde5a5...5cefd6](https://lasna.reactscan.net/tx/0x52cde5a5b557a67466112e3af22e195a1cba77f88eef57e926e6c08d285cefd6) | [0x2aaa6648...df1a4f](https://sepolia.etherscan.io/tx/0x2aaa66480341ab92543cdf4fc50ce052be9b740a727fcf483d7717f700df1a4f) | 613701 | 2027-01-29T11:52:48.000Z | 2027-02-26T11:52:48.000Z | 12s |
-| solyn-v2-303.eth | ens | [0x52cde5a5...5cefd6](https://lasna.reactscan.net/tx/0x52cde5a5b557a67466112e3af22e195a1cba77f88eef57e926e6c08d285cefd6) | [0x77c43dc3...d04a23](https://sepolia.etherscan.io/tx/0x77c43dc33911a17f0f6bd9afb2a398554d7d3ec926be1bd143b1db5d56d04a23) | 613701 | 2027-01-29T11:53:24.000Z | 2027-02-26T11:53:24.000Z | 12s |
-| Coverage policy 000000 | policy | [0x777a4135...adb463](https://lasna.reactscan.net/tx/0x777a41356601844bac8be92cfd7e6b7b84d2e00d14db35e29983f9582dadb463) | [0xdd2f13cb...3566ee](https://sepolia.etherscan.io/tx/0xdd2f13cbc8f722700b1bc049b658c02f238bbd4be9763fe1fe3165f8be3566ee) | 1000000 | 2026-12-04T12:05:00.000Z | 2026-12-04T12:07:12.000Z | 4s |
+| Target | Kind | Status | Reactive check | Callback | Amount | Old expiry | New expiry | Reactive to callback |
+|---|---|---|---|---|---|---|---|---|
+| Coverage policy 000000 | policy | confirmed | [0xc470a9e7...232ebd](https://lasna.reactscan.net/tx/0xc470a9e78a32a96967794a201028ebd205b90c4ac54053c11a9d2fe510232ebd) | [0xb574a9d5...c33260](https://sepolia.etherscan.io/tx/0xb574a9d5784585ef46767d37f42cf6b21bfc57765e322216dbc2a1dc69c33260) | 1000000 | 2026-12-04T12:27:24.000Z | 2026-12-04T12:29:24.000Z | 20s |
+| Coverage policy 000000 | policy | confirmed | [0xf2a70f7a...f1d41f](https://lasna.reactscan.net/tx/0xf2a70f7a42766406178be8842dddfcc18f53f9804c30ee4c9c6148df90f1d41f) | [0xef41dbe7...80d1b6](https://sepolia.etherscan.io/tx/0xef41dbe746da8516d57ee7d322e2c2f84b27af9ff4e454c329fd79071e80d1b6) | 1000000 | 2026-12-04T12:25:24.000Z | 2026-12-04T12:27:24.000Z | 6s |
+| Coverage policy 000000 | policy | confirmed | [0xd800b6b8...c20989](https://lasna.reactscan.net/tx/0xd800b6b8d973b795c54497e6fd96886663b4978ae45febf6b5818eb7a8c20989) | [0xb9389911...0ab0db](https://sepolia.etherscan.io/tx/0xb938991136232659fa82743eb8b4b8b9c308634ab75e01cea1f3e428570ab0db) | 1000000 | 2026-12-04T12:18:24.000Z | 2026-12-04T12:25:24.000Z | 6s |
+| Coverage policy 000000 | policy | failed (insufficient_balance) | [0x273c4926...70d5fc](https://lasna.reactscan.net/tx/0x273c4926f2a8ed030a027867d3baf87eb669f2773aed78237c0d136a5970d5fc) | [0x3c984daa...c4f89e](https://sepolia.etherscan.io/tx/0x3c984daa9721a298efce7fdd9a1754fc920f6a3f70acb8890b8de1acbac4f89e) | 1000000 | n/a | n/a | 5s |
+| Coverage policy 000000 | policy | confirmed | [0x2aefb15d...2ea2e2](https://lasna.reactscan.net/tx/0x2aefb15dc9aaf10a4ffbd119695fa28514af9923906633d2aa4fdd6b7b2ea2e2) | [0x2c9de7fa...a36eee](https://sepolia.etherscan.io/tx/0x2c9de7fad7250a69a7ed4f0b2e4dbc3dd97300a04890aa91fd912591b4a36eee) | 1000000 | 2026-12-04T12:14:36.000Z | 2026-12-04T12:18:24.000Z | 21s |
+| Coverage policy 000000 | policy | confirmed | [0x11b80b9f...bd0b73](https://lasna.reactscan.net/tx/0x11b80b9f839a2f2d26f9cbeed4e67998c144ca661c9659d78ab4789127bd0b73) | [0x428672aa...35dcd2](https://sepolia.etherscan.io/tx/0x428672aa8425579d89da99ee28c6623e1930d52898dde2404e9971233c35dcd2) | 1000000 | 2026-12-04T12:11:00.000Z | 2026-12-04T12:14:36.000Z | 9s |
+| Coverage policy 000000 | policy | confirmed | [0xe6c2d676...e718a5](https://lasna.reactscan.net/tx/0xe6c2d67673664080e6abf3750199468d2ad3b2bbcfdb06f7eaa8446df4e718a5) | [0xe3f2dc04...5ba7b5](https://sepolia.etherscan.io/tx/0xe3f2dc0496811c6eccb418bc7555e76375b4455cc2f220a426c8f129e95ba7b5) | 1000000 | 2026-12-04T12:07:12.000Z | 2026-12-04T12:11:00.000Z | 12s |
+| solyn-v2-303.eth | ens | confirmed | [0x52cde5a5...5cefd6](https://lasna.reactscan.net/tx/0x52cde5a5b557a67466112e3af22e195a1cba77f88eef57e926e6c08d285cefd6) | [0x77c43dc3...d04a23](https://sepolia.etherscan.io/tx/0x77c43dc33911a17f0f6bd9afb2a398554d7d3ec926be1bd143b1db5d56d04a23) | 613701 | 2027-01-29T11:53:24.000Z | 2027-02-26T11:53:24.000Z | 12s |
+| solyn-v2-202.eth | ens | confirmed | [0x52cde5a5...5cefd6](https://lasna.reactscan.net/tx/0x52cde5a5b557a67466112e3af22e195a1cba77f88eef57e926e6c08d285cefd6) | [0x2aaa6648...df1a4f](https://sepolia.etherscan.io/tx/0x2aaa66480341ab92543cdf4fc50ce052be9b740a727fcf483d7717f700df1a4f) | 613701 | 2027-01-29T11:52:48.000Z | 2027-02-26T11:52:48.000Z | 12s |
+| solyn-v2-101.eth | ens | confirmed | [0x52cde5a5...5cefd6](https://lasna.reactscan.net/tx/0x52cde5a5b557a67466112e3af22e195a1cba77f88eef57e926e6c08d285cefd6) | [0x828e9415...f3f9d4](https://sepolia.etherscan.io/tx/0x828e94158656ecaed50b4a02966c24291b71140efc3bde8d10bf6ff94ff3f9d4) | 613701 | 2027-01-29T11:43:48.000Z | 2027-02-26T11:43:48.000Z | 12s |
+| Coverage policy 000000 | policy | confirmed | [0x777a4135...adb463](https://lasna.reactscan.net/tx/0x777a41356601844bac8be92cfd7e6b7b84d2e00d14db35e29983f9582dadb463) | [0xdd2f13cb...3566ee](https://sepolia.etherscan.io/tx/0xdd2f13cbc8f722700b1bc049b658c02f238bbd4be9763fe1fe3165f8be3566ee) | 1000000 | 2026-12-04T12:05:00.000Z | 2026-12-04T12:07:12.000Z | 4s |
 
 ## Target records
 
 | Target | Status | Balance | Expiry | Origin transaction |
 |---|---|---|---|---|
-| Coverage policy 000000 | renewed | 6000000 | 2026-12-04T12:11:00.000Z | [0x427c6667...52ece0](https://sepolia.etherscan.io/tx/0x427c6667d84c6178a599fc46226dc8f58fee2276a24d2075b8affe9c4552ece0) |
+| Coverage policy 000000 | renewed | 6000000 | 2026-12-04T12:29:24.000Z | [0x427c6667...52ece0](https://sepolia.etherscan.io/tx/0x427c6667d84c6178a599fc46226dc8f58fee2276a24d2075b8affe9c4552ece0) |
 | solyn-v2-202.eth | renewed | 4386299 | 2027-02-26T11:52:48.000Z | [0xb1fa4fe6...6d0843](https://sepolia.etherscan.io/tx/0xb1fa4fe67cbde1a3c3a1c932b45636738e29f2602ef378a8355ffeb8246d0843) |
 | solyn-v2-303.eth | renewed | 4386299 | 2027-02-26T11:53:24.000Z | [0x38ed25c5...d862d2](https://sepolia.etherscan.io/tx/0x38ed25c59ad1d0637a3b30398dfadb917e422637df08a149974904c845d862d2) |
 | solyn-v2-101.eth | renewed | 4386299 | 2027-02-26T11:43:48.000Z | [0xb02b38d8...fd1fdb](https://sepolia.etherscan.io/tx/0xb02b38d8314875c201a0b8a099bee9e7f18ff057edf184a9ae5ef24f60fd1fdb) |

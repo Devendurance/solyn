@@ -17,12 +17,10 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 
 ## Next
 
-1. Commit and push the contracts, backend, deployments and evidence.
-2. Deploy the API to Vercel and configure the indexer schedule.
-3. Pause for the user to update `DESIGN.md`.
-4. Build the frontend against the API and live chain reads.
-5. Complete the README, verification guide and demo video.
-6. Final judging audit and DoraHacks submission.
+1. Pause for the user to update `DESIGN.md`.
+2. Build the frontend against the API and live chain reads.
+3. Complete the README, verification guide and demo video.
+4. Final judging audit and DoraHacks submission.
 
 ## Blockers
 
@@ -33,5 +31,5 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 ## Known issues
 
 - The deployment scripts are a working development path, not yet consolidated into one clean reproducible script.
-- The API is running locally. Vercel deployment is pending.
-- The indexer is run manually. A scheduled job is pending.
+- The API is deployed to Vercel. The GitHub Action is scheduled every five minutes.
+- The indexer is current as of the last manual run.

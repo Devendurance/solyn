@@ -49,8 +49,11 @@
 ## Status
 
 - Product, technical docs, contracts, live loops, indexer, database and API are working.
+- API deployed to Vercel: `https://solyn-liart.vercel.app`.
+- GitHub Action indexes every five minutes.
+- Live failure and recovery confirmed: insufficient balance, retry, top-up, successful renewal.
 - Frontend paused by design.
-- Vercel deployment and final submission docs/video are next.
+- Final submission docs/video and frontend are next.
 
 ## Funding
 

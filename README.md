@@ -59,4 +59,19 @@ The deployed contracts renewed three ENSv2 names and the demo coverage policy th
 - Frontend: paused until DESIGN.md is updated.
 - Live evidence: three ENSv2 renewals and two policy renewals recorded.
 
-The current API is a local backend instance. The production Vercel deployment and the frontend are the next checkpoints.
+## Live API
+
+The backend is deployed at [https://solyn-liart.vercel.app](https://solyn-liart.vercel.app).
+
+- Health and indexer state: `https://solyn-liart.vercel.app/api/health`
+- Targets: `https://solyn-liart.vercel.app/api/targets`
+- Evidence: `https://solyn-liart.vercel.app/api/evidence`
+- Config: `https://solyn-liart.vercel.app/api/config`
+
+A GitHub Action runs the indexer every five minutes. The on-chain automation does not depend on the API or the indexer.
+
+## Reliability evidence
+
+The live testnet run includes a real failure and recovery. The policy target was deliberately underfunded, the vault rejected a renewal with `insufficient_balance`, the reactive contract scheduled a retry, the owner topped up, and the retry renewed the policy. The full sequence is in [evidence/verification.md](evidence/verification.md).
+
+The frontend is the next checkpoint. It stays paused until `DESIGN.md` is updated.

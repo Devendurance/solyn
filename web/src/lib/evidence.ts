@@ -55,11 +55,11 @@ export function buildEvidence(target: Target, renewals: Renewal[]): EvidenceStep
       steps.push({
         chainId: sepolia.id,
         chain: "Ethereum Sepolia",
-        label: renewal.status === "confirmed" ? "Renewal callback confirmed" : "Renewal callback failed",
+        label: renewal.status === "confirmed" ? "Renewal callback confirmed" : renewal.status === "not_due" ? "Renewal skipped" : "Renewal callback failed",
         txHash: renewal.callbackTxHash,
         explorerUrl: explorerTx(sepolia.id, renewal.callbackTxHash as `0x${string}`),
         timestamp: iso(renewal.confirmedAt),
-        status: renewal.status === "confirmed" ? "confirmed" : "failed",
+        status: renewal.status === "confirmed" ? "confirmed" : renewal.status === "not_due" ? "info" : "failed",
         details: {
           amount: renewal.amount,
           oldExpiry: iso(renewal.oldExpiry),

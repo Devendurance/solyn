@@ -389,6 +389,9 @@ async function projectVaultEvent(
     case "TargetSynced": {
       const expiry = event.eventName === "NotDue" ? asBigInt(arg(event, "expiry")) : asBigInt(arg(event, "newExpiry"));
       await db.update(targets).set({ expiry: toDate(expiry), updatedAt: blockTimestamp }).where(eq(targets.id, rowId));
+      if (event.eventName === "NotDue") {
+        await recordSkipped(db, rowId, event.transactionHash, Number(event.blockNumber), blockTimestamp);
+      }
       break;
     }
 
@@ -481,6 +484,33 @@ async function latestCheckRequest(
   return rows[0] ?? null;
 }
 
+async function recordSkipped(
+  db: SolynDatabase,
+  targetId: string,
+  callbackTxHash: string,
+  callbackBlock: number,
+  at: Date,
+): Promise<void> {
+  const pending = await db
+    .select()
+    .from(renewals)
+    .where(and(eq(renewals.targetId, targetId), eq(renewals.status, "requested"), lte(renewals.createdAt, at)))
+    .orderBy(desc(renewals.createdAt))
+    .limit(1);
+  const existing = pending[0];
+  if (!existing) return;
+  await db
+    .update(renewals)
+    .set({
+      status: "not_due",
+      reason: "not_due",
+      callbackTxHash,
+      callbackBlock,
+      confirmedAt: at,
+    })
+    .where(eq(renewals.id, existing.id));
+}
+
 async function recordRenewal(
   db: SolynDatabase,
   input: {
@@ -502,7 +532,7 @@ async function recordRenewal(
   const pending = await db
     .select()
     .from(renewals)
-    .where(and(eq(renewals.targetId, input.targetId), eq(renewals.status, "requested")))
+    .where(and(eq(renewals.targetId, input.targetId), eq(renewals.status, "requested"), lte(renewals.createdAt, input.confirmedAt)))
     .orderBy(desc(renewals.createdAt))
     .limit(1);
 
