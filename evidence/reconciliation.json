@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-04T13:30:03.695Z",
+  "generatedAt": "2026-12-04T13:45:03.372Z",
   "ok": true,
   "findings": [],
   "reserves": {
-    "reactive": "6709944700000000000",
+    "reactive": "6592601700000000000",
     "callback": "19999966625028008",
     "reactiveDebt": "0",
     "callbackDebt": "0",
@@ -12,24 +12,24 @@
   },
   "indexer": [
     {
+      "chainId": 11155111,
+      "contractAddress": "0x6a947b418493688ab24d348b691fdf5196cb541a",
+      "lastBlock": 12269813,
+      "latestBlock": 12269845,
+      "behind": 32
+    },
+    {
       "chainId": 5318007,
       "contractAddress": "0x2d7f8dbe6b70c1ed59c0958f0df2c00419a29974",
-      "lastBlock": 9936699,
-      "latestBlock": 9936710,
+      "lastBlock": 9937525,
+      "latestBlock": 9937536,
       "behind": 11
     },
     {
       "chainId": 11155111,
       "contractAddress": "0xb94f900f2a025078e759799d6b35c33d1543f044",
-      "lastBlock": 12269767,
-      "latestBlock": 12269777,
-      "behind": 10
-    },
-    {
-      "chainId": 11155111,
-      "contractAddress": "0x6a947b418493688ab24d348b691fdf5196cb541a",
-      "lastBlock": 12269767,
-      "latestBlock": 12269777,
+      "lastBlock": 12269835,
+      "latestBlock": 12269845,
       "behind": 10
     }
   ],

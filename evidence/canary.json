@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T13:46:52.405Z",
+  "generatedAt": "2026-12-04T13:48:49.666Z",
   "ok": true,
   "findings": [],
   "mode": "live-canary",
@@ -9,24 +9,24 @@
       "chainId": 5318007,
       "contractAddress": "0x2d7f8dbe6b70c1ed59c0958f0df2c00419a29974",
       "lastBlock": 9937525,
-      "latestBlock": 9937637,
-      "behind": 112,
+      "latestBlock": 9937746,
+      "behind": 221,
       "updatedAt": "2026-12-04T13:45:02.925Z"
     },
     {
       "chainId": 11155111,
       "contractAddress": "0xb94f900f2a025078e759799d6b35c33d1543f044",
       "lastBlock": 12269835,
-      "latestBlock": 12269853,
-      "behind": 18,
+      "latestBlock": 12269862,
+      "behind": 27,
       "updatedAt": "2026-12-04T13:45:03.142Z"
     },
     {
       "chainId": 11155111,
       "contractAddress": "0x6a947b418493688ab24d348b691fdf5196cb541a",
       "lastBlock": 12269835,
-      "latestBlock": 12269853,
-      "behind": 18,
+      "latestBlock": 12269862,
+      "behind": 27,
       "updatedAt": "2026-12-04T13:45:03.243Z"
     }
   ],
@@ -73,7 +73,7 @@
     }
   ],
   "reserves": {
-    "reactive": "6578095600000000000",
+    "reactive": "6562942400000000000",
     "reactiveDebt": "0",
     "callback": "19999966625028008",
     "callbackDebt": "0"
