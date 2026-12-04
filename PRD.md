@@ -10,7 +10,7 @@ Network: Ethereum Sepolia and Reactive Lasna, testnet only
 
 Solyn is a non-custodial renewal safety net for on-chain commitments that are expensive or impossible to replace.
 
-A user adds a renewable target, such as an ENS name or an on-chain coverage policy. They fund a vault with the renewal asset and set a renewal window, duration, grace period, and maximum cost. A Reactive contract on Lasna owns the schedule and the retry state machine. When the target enters its renewal window, Solyn requests a callback. The vault verifies the live expiry, pays the exact renewal cost, and records the new expiry. If the renewal fails, Solyn retries through the grace period and shows the user exactly what is wrong.
+A user adds a renewable target, such as an ENS name or an on-chain coverage policy. They fund a vault with the renewal asset and set a renewal window, duration, minimum renewal interval, grace period, and maximum cost. A Reactive contract on Lasna owns the schedule and the retry state machine. When the target enters its renewal window, Solyn requests a callback. The vault verifies the live expiry, pays the exact renewal cost, and records the new expiry. If the renewal fails, Solyn retries through the grace period and shows the user exactly what is wrong.
 
 The launch product supports two target types:
 
@@ -146,7 +146,7 @@ An insurer, subscription service, or name registrar wants customers to keep thei
 2. Enter an ENS name.
 3. Solyn reads the name owner and expiry from ENS.
 4. Solyn rejects the name if the connected wallet is not the owner.
-5. The user sets the renewal window, duration, and maximum cost.
+5. The user sets the renewal window, duration, minimum renewal interval, and maximum cost.
 6. The user deposits ETH into the target vault.
 7. The user reviews the renewal rule and confirms.
 8. The target appears as active with the next check time and the grace deadline.
@@ -194,12 +194,12 @@ An insurer, subscription service, or name registrar wants customers to keep thei
 
 ### 7.1 Targets
 
-- FR-01: A target has an owner, guardian, adapter, target key, asset, expiry, renewal window, duration, grace period, maximum cost, balance, and status.
+- FR-01: A target has an owner, guardian, adapter, target key, asset, expiry, renewal window, duration, minimum renewal interval, grace period, maximum cost, balance, and status.
 - FR-02: Only the owner can add, update, pause, resume, cancel, or withdraw.
 - FR-03: A guardian can deposit and pause. A guardian cannot withdraw, cancel, or change the renewal destination.
 - FR-04: A target is bound to one allowlisted adapter. The adapter cannot be changed after creation.
 - FR-05: The vault rejects a target whose adapter is not allowlisted.
-- FR-06: The vault rejects a zero owner, zero adapter, zero duration, zero window, or zero maximum cost.
+- FR-06: The vault rejects a zero owner, zero adapter, zero duration, zero window, zero maximum cost, or a minimum renewal interval longer than the renewal duration.
 
 ### 7.2 ENS targets
 
@@ -256,7 +256,7 @@ An insurer, subscription service, or name registrar wants customers to keep thei
 - FR-61: Resume restores scheduling from the live expiry.
 - FR-62: Cancel is permanent. The target cannot be resumed.
 - FR-63: Withdraw returns the target balance to the owner.
-- FR-64: The owner can update the renewal window, duration, grace period, and maximum cost.
+- FR-64: The owner can update the renewal window, duration, minimum renewal interval, grace period, and maximum cost.
 - FR-65: The owner can change the guardian.
 - FR-66: The owner can pay manually outside Solyn at any time.
 

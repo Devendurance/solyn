@@ -93,6 +93,9 @@ Pin all dependency versions in lockfiles.
 | Test USDC on Sepolia | `0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8` |
 | Aave Sepolia faucet | `0xC959483DBa39aa9E78757139af0e9a2EDEb3f42D` |
 | ENS Sepolia controller | `0xfb3cE5D01e0f33f41DbB39035dB9745962F1f968` |
+| ENS Sepolia base registrar | `0x57f1887a8bf19b14fc0df6fd9b2acc9af147ea85` |
+| ENS Sepolia registry | `0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e` |
+| ENS Sepolia public resolver | `0xE99638b40E4Fff0129D56f03b55b6bbC4BBE49b5` |
 
 Every address above must be re-verified against the current official docs and on-chain code before deployment. ENS addresses in particular can change between deployments.
 
@@ -140,6 +143,7 @@ struct Target {
     uint256 expiry;
     uint256 renewalWindow;
     uint256 renewalDuration;
+    uint256 minRenewalInterval;
     uint256 gracePeriod;
     uint256 maxCost;
     uint256 balance;
@@ -173,6 +177,7 @@ function addTarget(
     uint256 expiry,
     uint256 renewalWindow,
     uint256 renewalDuration,
+    uint256 minRenewalInterval,
     uint256 gracePeriod,
     uint256 maxCost,
     bytes calldata data,
@@ -189,12 +194,13 @@ function updateRule(
     uint256 targetId,
     uint256 renewalWindow,
     uint256 renewalDuration,
+    uint256 minRenewalInterval,
     uint256 gracePeriod,
     uint256 maxCost
 ) external;
 function setGuardian(uint256 targetId, address guardian) external;
 function sync(uint256 targetId) external;
-function checkAndRenew(uint256 targetId) external;
+function checkAndRenew(address reactive_, uint256 targetId) external;
 function coverDebt() external;
 ```
 
@@ -205,13 +211,15 @@ function coverDebt() external;
 3. Read `expiry = adapter.expiryOf(targetKey)`. If `expiry != stored expiry`, update and emit `TargetSynced`.
 4. If `block.timestamp > expiry + gracePeriod`, mark lapsed and emit `Lapsed`.
 5. If `block.timestamp + renewalWindow < expiry`, emit `NotDue`.
-6. Read `(asset, cost) = adapter.quote(targetKey, renewalDuration, data)`.
-7. If `cost > maxCost`, emit `RenewalFailed(cost_above_cap)`.
-8. If `balance < cost`, emit `RenewalFailed(insufficient_balance)`.
-9. If `asset == address(0)`, call `adapter.renew{value: cost}`. Otherwise approve `cost` and call `adapter.renew`, then reset the approval.
-10. Read `newExpiry = adapter.expiryOf(targetKey)`. Require `newExpiry > expiry`.
-11. Update balance, expiry, lastRenewedAt, lastRenewedExpiry, and failureCount.
-12. Emit `Renewed`.
+6. If `lastRenewedAt != 0` and `block.timestamp < lastRenewedAt + minRenewalInterval`, emit `NotDue`.
+8. Read `(asset, cost) = adapter.quote(targetKey, renewalDuration, data)`.
+9. If `asset != target.asset`, emit `RenewalFailed(asset_mismatch)`.
+10. If `cost > maxCost`, emit `RenewalFailed(cost_above_cap)`.
+11. If `balance < cost`, emit `RenewalFailed(insufficient_balance)`.
+12. If `asset == address(0)`, call `adapter.renew{value: cost}`. Otherwise approve `cost` and call `adapter.renew`, then reset the approval.
+13. Read `newExpiry = adapter.expiryOf(targetKey)`. Require `newExpiry > expiry`.
+14. Update balance, expiry, lastRenewedAt, lastRenewedExpiry, and failureCount.
+15. Emit `Renewed`.
 
 The vault must use `ReentrancyGuard`, `SafeERC20`, and checks-effects-interactions. The adapter call is the only external value transfer. The adapter is allowlisted and bound at target creation.
 
@@ -234,6 +242,7 @@ struct TargetState {
     address owner;
     uint256 expiry;
     uint256 renewalWindow;
+    uint256 minRenewalInterval;
     uint256 gracePeriod;
     uint256 nextCheckAt;
     uint256 lastCheckAt;
@@ -251,17 +260,20 @@ Cron behavior:
 - On each tick, scan at most five active targets from a cursor.
 - For each target, request a check when `now >= nextCheckAt` and `now <= expiry + gracePeriod`.
 - Set `pending = true` and `lastCheckAt = now` before the request.
-- If a pending request has no result after 10 minutes, clear it and schedule a retry.
+- If a pending request has no result after the configured pending timeout, clear it and schedule a retry.
 - Emit `CheckRequested(targetId, reason)` for the evidence timeline.
+
+The pending timeout and the retry base delay are constructor parameters. The demo deploys a 2-minute pending timeout and a 30-second base retry delay. The production configuration uses a 10-minute pending timeout and a 5-minute base retry delay.
 
 Retry policy:
 
-| Failure count | Delay |
-|---|---|
-| 1 | 5 minutes |
-| 2 | 15 minutes |
-| 3 | 1 hour |
-| 4+ | 6 hours, capped by the grace deadline |
+| Failure count | Demo delay | Production delay |
+|---|---|---|
+| 1 | 30 seconds | 5 minutes |
+| 2 | 1 minute | 15 minutes |
+| 3 | 2 minutes | 1 hour |
+| 4 | 4 minutes | 6 hours |
+| 5+ | 8 minutes, capped by grace | 12 hours, capped by grace |
 
 The retry delay must never extend past `expiry + gracePeriod`. The app shows the next retry time.
 
@@ -281,16 +293,18 @@ Access control:
 
 Responsibilities:
 
-- Compute or verify the namehash. Prefer a small audited namehash library or a verified implementation.
-- Read the expiry from the ENS base registrar.
-- Read the owner from the base registrar or the name wrapper.
-- Quote the renewal cost from the ENS controller.
-- Renew the name with the exact quoted value.
+- Verify the ENS labelhash. The target key is `keccak256(bytes(label))` for a `.eth` second-level name.
+- Read the expiry from the ENS base registrar with `nameExpires(uint256(labelhash))`.
+- Read the owner from the base registrar with `ownerOf(uint256(labelhash))`.
+- Quote the renewal cost from the ENS controller with `rentPrice(label, duration)`.
+- Renew the name with the exact quoted value through `renew(label, duration, bytes32(0))`.
 - Return the new expiry.
 
-The adapter must reject a name whose computed namehash does not match `targetKey`.
+The adapter must reject a name whose `keccak256(bytes(label))` does not match `targetKey`. The `data` field carries the ABI-encoded label string.
 
-The demo uses a real ENS name on Sepolia. The ENS controller's minimum renewal duration is 28 days. The demo config uses a renewal window that triggers a real renewal immediately after setup and a minimum renewal interval that prevents repeated renewals. The app labels this as a compressed demo configuration.
+The demo uses an unwrapped `.eth` name on Sepolia. The base registrar owner is the user. Wrapped names require a wrapper-aware adapter and are P1.
+
+The ENS controller's minimum renewal duration is 28 days. The demo config uses a renewal window that triggers a real renewal immediately after setup and a minimum renewal interval that prevents repeated renewals. The app labels this as a compressed demo configuration.
 
 ### 5.5 `CarePolicy`
 

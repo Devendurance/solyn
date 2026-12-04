@@ -27,7 +27,7 @@
 ## Gotchas
 
 - The ENS controller's `renew(string,uint256)` is payable and requires the exact or greater rent price.
-- ENS namehash is not `keccak256(name)`. Use a verified namehash implementation.
+- The ENS `.eth` target key is the labelhash `keccak256(bytes(label))`, not the full namehash. The controller renews `label.eth` and the base registrar token ID is the labelhash.
 - The reactive contract's callback payload must reserve the first argument as an `address` placeholder. The proxy overwrites it with the reactive sender.
 - Callback fees are billed to the destination contract, not the reactive contract.
 - A contract in debt stops receiving reactive calls or callbacks. Show debt and reserves in the app.

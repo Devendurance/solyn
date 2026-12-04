@@ -95,11 +95,12 @@ Target
   owner              the wallet that controls the rule
   guardian           optional wallet that can deposit and pause
   adapter            allowlisted contract that knows how to renew
-  targetKey          ENS namehash or policy ID
+  targetKey          ENS labelhash or policy ID
   asset              ETH or USDC
   expiry             live expiry from the target
   renewalWindow      how early to renew
   renewalDuration    how much time to add
+  minRenewalInterval the shortest gap between two successful renewals
   gracePeriod        how long after expiry a renewal is still possible
   maxCost            the most the vault may pay in one renewal
   balance            the target's reserved renewal funds
@@ -108,7 +109,7 @@ Target
   cancelled          permanent stop
 ```
 
-A target is bound to one adapter, one asset, one renewal function, and one maximum cost. Changing the destination is not possible after creation. The owner can change the renewal window, duration, grace period, and maximum cost.
+A target is bound to one adapter, one asset, one renewal function, and one maximum cost. Changing the destination is not possible after creation. The owner can change the renewal window, duration, minimum renewal interval, grace period, and maximum cost.
 
 ## 5. Lifecycle
 
@@ -227,22 +228,22 @@ A pause or cancel must take effect before an in-flight callback. The vault check
 
 1. The app resolves the name owner and expiry from the ENS base registrar on Sepolia.
 2. The user must be the owner.
-3. The app computes the namehash and ABI-encodes the name as `data`.
-4. The vault stores the namehash, the name data, the renewal window, the duration, the grace period, and the maximum cost.
+3. The app computes the labelhash `keccak256(bytes(label))` and ABI-encodes the label as `data`.
+4. The vault stores the labelhash, the label data, the renewal window, the duration, the minimum renewal interval, the grace period, and the maximum cost.
 5. The user deposits ETH.
 
 ### 9.2 Renewal
 
 1. The reactive contract requests `checkAndRenew`.
-2. The vault calls `ENSAdapter.expiryOf(namehash)` and `ownerOf(namehash)`.
-3. The vault calls `ENSAdapter.quote(namehash, duration, data)`.
-4. The adapter computes the cost with `ETHRegistrarController.rentPrice(name, duration)`.
+2. The vault calls `ENSAdapter.expiryOf(labelhash)` and `ownerOf(labelhash)`.
+3. The vault calls `ENSAdapter.quote(labelhash, duration, data)`.
+4. The adapter computes the cost with `ETHRegistrarController.rentPrice(label, duration)`.
 5. The vault checks the cost against `maxCost` and the balance.
-6. The vault calls `ENSAdapter.renew{value: cost}(namehash, duration, data)`.
-7. The adapter calls `ETHRegistrarController.renew{value: cost}(name, duration)`.
+6. The vault calls `ENSAdapter.renew{value: cost}(labelhash, duration, data)`.
+7. The adapter calls `ETHRegistrarController.renew{value: cost}(label, duration, bytes32(0))`.
 8. The vault reads the new expiry from the base registrar and stores it.
 
-The ENS controller allows anyone to renew a name. Solyn never receives the name NFT. If the user transfers the name, the vault stops on the next check because the owner no longer matches.
+The ENS controller allows anyone to renew a name. Solyn never receives the name NFT. If the user transfers the name, the vault stops on the next check because the owner no longer matches. The demo uses an unwrapped `.eth` name. Wrapped names need a wrapper-aware adapter and are P1.
 
 ### 9.3 Demo timing
 
