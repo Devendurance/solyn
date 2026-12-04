@@ -48,21 +48,34 @@ agent-state/  session state
 
 ## Live testnet deployment
 
+The live app uses the V2 vault and the V2 scheduler.
+
+| Live V2 contract | Address |
+|---|---|
+| SolynVault (Sepolia) | `0x922e635e8d0e183235dedb7bb8c8c9f317d6d949` |
+| SolynReactiveV2 (Lasna) | `0x730460b3895ff0e424f5c675e6aba5b6f6bcd32b` |
+| SolynENSv2Adapter (Sepolia) | `0x042e43a3af79dfee0baf730087514b9f82ae1e96` |
+| CarePolicy (Sepolia) | `0xd345585caac249fb7aa097804b159b6b12d3c7d3` |
+| EthReserve (Sepolia) | `0x3979e2e8fb1e2994a85f20c8e6d716b142ff338e` |
+| ENSv2 ETHRegistrar | `0xabe76f6c8dfced81aa5a2bb8034202a7136b94ca` |
+| ENSv2 ETHRegistry | `0x657ea849311d3d5823348dded7c2aaafb3ede09e` |
+
+The V2 vault holds the three ENSv2 targets and the live coverage policy. The first V2 renewal is public at [0x84f5…9b45](https://sepolia.etherscan.io/tx/0x84f5a62127850f764f4f22686b40b9bf8408e012ba4ccb0a567f864af7aa9b45), requested by Reactive Lasna at [0x308e…394c](https://lasna.reactscan.net/tx/0x308e34bc08bf020a79f355c9171406622a8f67caad46b9f4f0c8f2cfba0d394c). See [evidence/verification.md](evidence/verification.md) and [evidence/live-v2.json](evidence/live-v2.json).
+
+### V1 archive
+
 | Contract | Address |
 |---|---|
 | SolynVault (Sepolia) | `0xb94f900f2a025078e759799d6b35c33d1543f044` |
 | SolynReactive (Lasna) | `0x2d7f8dbe6b70c1ed59c0958f0df2c00419a29974` |
-| SolynENSv2Adapter (Sepolia) | `0x042e43a3af79dfee0baf730087514b9f82ae1e96` |
 | CarePolicy (Sepolia) | `0x6a947b418493688ab24d348b691fdf5196cb541a` |
 | EthReserve (Sepolia) | `0x417332f25f55f5996cb1fe3ca9a655b42573da78` |
-| ENSv2 ETHRegistrar | `0xabe76f6c8dfced81aa5a2bb8034202a7136b94ca` |
-| ENSv2 ETHRegistry | `0x657ea849311d3d5823348dded7c2aaafb3ede09e` |
 
-The deployed contracts renewed three ENSv2 names and the demo coverage policy through Reactive Lasna. See [evidence/verification.md](evidence/verification.md) for the loop table, [evidence/loops.json](evidence/loops.json) for the full transaction hashes, and `/evidence` in the app for the full timeline. The live contracts are verified on Sourcify with exact-match metadata.
+The V1 targets were withdrawn and paused during the V2 cutover. Their records remain in `/evidence` and in [evidence/loops.json](evidence/loops.json). The contracts are verified on Sourcify with exact-match metadata.
 
 ### V2 staging canary
 
-A separate V2 staging deployment ran one full renewal cycle on the same testnets.
+An earlier separate V2 staging deployment ran one full renewal cycle on the same testnets. It is not the live vault.
 
 | Contract | Address |
 |---|---|
@@ -71,13 +84,13 @@ A separate V2 staging deployment ran one full renewal cycle on the same testnets
 | Staging CarePolicy (Sepolia) | `0x8f831ccd411b01b145c545ecb7a7ee7c488b934f` |
 | Staging EthReserve (Sepolia) | `0xc249a1658482b660bed4944df5ba02b02576cb01` |
 
-The V2 cron requested the callback at [0xc295…e8eb](https://lasna.reactscan.net/tx/0xc295ddd94becb40d93d27b42691282b85ded420a11b3f54aed3f225dd4b5e8eb). The vault renewed the policy at [0x6705…10b9](https://sepolia.etherscan.io/tx/0x67057954d013291f2e9d202e8dc1491589923ae6ef64accdecb96b2befab10b9). The expiry moved from 1796397708 to 1796398008. Reactive and callback debt stayed at zero. The target was paused after the cycle to conserve testnet funds. This is a separate canary and does not replace the live V1 demo.
+The staging cron requested the callback at [0xc295…e8eb](https://lasna.reactscan.net/tx/0xc295ddd94becb40d93d27b42691282b85ded420a11b3f54aed3f225dd4b5e8eb). The vault renewed the policy at [0x6705…10b9](https://sepolia.etherscan.io/tx/0x67057954d013291f2e9d202e8dc1491589923ae6ef64accdecb96b2befab10b9). The expiry moved from 1796397708 to 1796398008. Reactive and callback debt stayed at zero. The target was paused after the cycle to conserve testnet funds. The live vault was deployed separately after this canary.
 
 ## Build status
 
 - Product and technical docs: complete draft.
 - Contracts: deployed and tested. 80 Foundry tests pass, including invariants, an ENSv2 fork test, two-chain cases and the V2 scheduler suite. A targeted mutation test kills 8/8 security regressions.
-- V2 staging canary: one full renewal cycle confirmed on Sepolia and Lasna. The live demo still uses V1.
+- V2 live: the production dashboard uses the V2 vault and V2 scheduler. The first V2 renewal and the ENS balance migration are public. The earlier staging canary remains a separate deployment.
 - Backend: Next.js API, Drizzle schema, Neon database and bidirectional indexer working. API p95 is 68ms for the list and 384ms for a live target detail.
 - Frontend: responsive landing page, target dashboard, dedicated evidence page and create-target flow. Wallet connect, guardian controls, funding health, full evidence timelines, copyable hashes and direct-chain writes are wired.
 - Tests: 80 Foundry, 25 web unit tests and 8 committed Playwright smoke tests. A real wallet-signed deposit through the deployed app is recorded in `evidence/e2e-signed-deposit.json`.
@@ -95,7 +108,7 @@ The backend is deployed at [https://trysolyn.vercel.app](https://trysolyn.vercel
 - Evidence: `https://trysolyn.vercel.app/api/evidence`
 - Config: `https://trysolyn.vercel.app/api/config`
 
-A cron job on the VPS runs the indexer every five minutes, reconciliation every fifteen minutes and a live canary four times an hour. The on-chain automation does not depend on the API, the indexer or the canary. The V2 scheduler passed its one-cycle staging canary. The live demo still uses V1, and V2 is not wired into the production API.
+A cron job on this machine runs the indexer every five minutes, reconciliation every fifteen minutes and a live canary four times an hour. The on-chain automation does not depend on the API, the indexer or the canary. The production API and dashboard use the live V2 vault. The earlier staging canary remains separate.
 
 ## Verify it yourself
 
@@ -138,4 +151,4 @@ cd web
 pnpm dev
 ```
 
-The V2 scheduler is deployed to a separate staging canary and passed one full renewal cycle. The live demo still uses V1. Do not present the staging canary as the production scheduler.
+The V2 scheduler is live on the V2 vault. The earlier staging canary remains separate. Do not present the staging canary as the production vault.

@@ -112,7 +112,8 @@ The target detail shows the vault balance, renewal quote, estimated renewals, ca
 - `/evidence` renders the latest four `buildEvidence` steps for each target, including origin, Reactive check and callback, with a link to the complete trail.
 - Every hash has an explorer link and a copy control.
 - The invalid-caller rejection is shown as a real Sepolia transaction with the decoded error.
-- The V2 staging canary is shown with its contracts, expiry movement, reserve health and transaction links.
+- The live V2 cutover and the earlier V2 staging canary are shown with their contracts, expiry movement, reserve health and transaction links.
+- V1 targets stay in the database and render as `V1 archive` cards. The live dashboard filters them out through `/api/targets`, while `/evidence` keeps the full history.
 
 ## Motion
 
@@ -150,7 +151,7 @@ No secret value is exposed to the client. The app reads public addresses from `/
 ## Known limitations
 
 - The indexer lags writes by up to five minutes. The app says so after a target is created.
-- The live demo uses the V1 scheduler. The V2 scheduler passed a separate one-cycle staging canary and is linked from the app sidebar, but the production API is still V1.
+- The live app uses the V2 scheduler and the V2 vault. The V1 vault is the archive. `/api/targets` returns the current V2 targets by default and accepts `includeArchived=1` for the archive. Archived target detail pages skip the live read and show the stored evidence.
 - The ENS test token faucet depends on the token exposing a public `mint`. If it does not, the user must use the official ENS testnet faucet.
 - The Playwright app tests mock the API routes. The real wallet path is covered by `pnpm e2e:signed`, which spends testnet funds and is not in CI.
 - The reference policy is a compressed demo, not a real insurance product.

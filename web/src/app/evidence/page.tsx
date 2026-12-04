@@ -7,6 +7,7 @@ import { EvidenceTimeline } from "@/components/evidence-timeline";
 import { CopyButton } from "@/components/copy-button";
 import { ArrowUpRight, ExternalLink } from "@/components/icons";
 import { getEvidencePageData } from "@/lib/evidence-page";
+import { liveV2 } from "@/lib/live-v2";
 import { stagingCanary } from "@/lib/staging";
 import { formatDate, formatDateTime } from "@/lib/target-status";
 import { shortHash } from "@/lib/format";
@@ -78,7 +79,8 @@ export default async function EvidencePage() {
               <span className="eyebrow">Live loops</span>
               <h2 className="h2">Follow the origin, the Reactive check and the callback.</h2>
               <p className="body" style={{ marginTop: 14 }}>
-                Each card shows the latest four steps. Open a target for the complete trail.
+                Each card shows the latest four steps. Open a target for the complete trail. The V1
+                records stay visible after the V2 cutover.
               </p>
             </div>
             <div className="evidence-target-grid">
@@ -91,8 +93,8 @@ export default async function EvidencePage() {
                       </span>
                       <h3 className="detail-title" style={{ fontSize: 22 }}>{target.label}</h3>
                     </div>
-                    <span className={`chip chip-light ${target.cancelled ? "chip-muted" : target.active ? "chip-ok" : "chip-muted"}`}>
-                      {target.cancelled ? "Cancelled" : target.active ? "Active" : "Paused"}
+                    <span className={`chip chip-light ${target.archived ? "chip-muted" : target.cancelled ? "chip-muted" : target.active ? "chip-ok" : "chip-muted"}`}>
+                      {target.archived ? "V1 archive" : target.cancelled ? "Cancelled" : target.active ? "Active" : "Paused"}
                     </span>
                   </div>
                   <div className="panel-body">
@@ -247,26 +249,27 @@ export default async function EvidencePage() {
 
         <section className="section section-paper" id="v2">
           <div className="container">
-            <span className="eyebrow">V2 staging canary</span>
+            <span className="eyebrow">Live V2</span>
             <h2 className="h2" style={{ marginTop: 14 }}>
-              The due queue and dynamic cron tier, on real contracts.
+              The due queue and dynamic cron tier, on the production vault.
             </h2>
             <p className="lead" style={{ marginTop: 16 }}>
-              V2 is a separate staging deployment. It ran one full renewal cycle with the V2 scheduler,
-              then the target was paused. The live demo still uses V1. Nothing here is a mock.
+              The live dashboard now uses this V2 vault and V2 scheduler. The three ENS targets moved
+              with their balances, and a fresh coverage policy renews every 300 seconds. The V1 vault
+              is the archive. Nothing here is a mock.
             </p>
             <div className="evidence-summary" style={{ marginTop: 28 }}>
               <div className="evidence-summary-item">
-                <strong>1</strong>
-                <span>V2 cycle confirmed</span>
+                <strong>3</strong>
+                <span>ENS targets migrated</span>
+              </div>
+              <div className="evidence-summary-item">
+                <strong>13.758897</strong>
+                <span>ENS test USDC moved</span>
               </div>
               <div className="evidence-summary-item">
                 <strong>300s</strong>
-                <span>Expiry moved forward</span>
-              </div>
-              <div className="evidence-summary-item">
-                <strong>0</strong>
-                <span>Reactive debt after top-up</span>
+                <span>Live policy term</span>
               </div>
             </div>
             <div className="panel" style={{ marginTop: 24 }}>
@@ -275,12 +278,12 @@ export default async function EvidencePage() {
                 <span>Address</span>
                 <span>Status</span>
               </div>
-              {Object.entries(stagingCanary.contracts).map(([name, address]) => (
+              {Object.entries(liveV2.contracts).map(([name, address]) => (
                 <div className="evidence-ledger-row" key={name} style={{ gridTemplateColumns: "160px 1fr 100px" }}>
                   <span className="evidence-ledger-target"><strong>{name}</strong></span>
                   <span className="evidence-ledger-hash">
                     <span className="mono">{address}</span>
-                    <CopyButton value={address} label={`Copy staging ${name} address`} />
+                    <CopyButton value={address} label={`Copy live V2 ${name} address`} />
                   </span>
                   <span><span className="chip chip-light chip-ok">Sourcify</span></span>
                 </div>
@@ -288,30 +291,51 @@ export default async function EvidencePage() {
             </div>
             <div className="row gap-6 wrap" style={{ marginTop: 16 }}>
               <a
+                href={`https://lasna.reactscan.net/tx/${liveV2.firstRenewal.reactiveTx}`}
+                target="_blank"
+                rel="noreferrer"
+                className="hash-link"
+              >
+                First V2 check
+              </a>
+              <a
+                href={`https://sepolia.etherscan.io/tx/${liveV2.firstRenewal.callbackTx}`}
+                target="_blank"
+                rel="noreferrer"
+                className="hash-link"
+              >
+                First V2 renewal
+              </a>
+              <a
+                href="https://github.com/Devendurance/solyn/blob/main/evidence/live-v2.json"
+                target="_blank"
+                rel="noreferrer"
+                className="hash-link"
+              >
+                live-v2.json <ExternalLink size={12} style={{ display: "inline" }} />
+              </a>
+            </div>
+            <p className="body" style={{ marginTop: 20 }}>
+              The earlier staging canary is a separate deployment. Its first cycle is at{" "}
+              <a
                 href={`https://lasna.reactscan.net/tx/${stagingCanary.renewal.reactiveTx}`}
                 target="_blank"
                 rel="noreferrer"
                 className="hash-link"
               >
-                V2 reactive transaction
-              </a>
+                {shortHash(stagingCanary.renewal.reactiveTx, 4)}
+              </a>{" "}
+              and{" "}
               <a
                 href={`https://sepolia.etherscan.io/tx/${stagingCanary.renewal.callbackTx}`}
                 target="_blank"
                 rel="noreferrer"
                 className="hash-link"
               >
-                V2 callback transaction
+                {shortHash(stagingCanary.renewal.callbackTx, 4)}
               </a>
-              <a
-                href="https://github.com/Devendurance/solyn/blob/main/evidence/staging.json"
-                target="_blank"
-                rel="noreferrer"
-                className="hash-link"
-              >
-                staging.json <ExternalLink size={12} style={{ display: "inline" }} />
-              </a>
-            </div>
+              . It is not the live vault.
+            </p>
           </div>
         </section>
 

@@ -153,7 +153,7 @@ export const config: ApiConfig = {
     callbackProxy: "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
     lasnaSystem: "0x8888888888888888888888888888888888888888",
   },
-  features: { ens: true, policy: true, indexer: true, frontend: true, v2Staging: true },
+  features: { ens: true, policy: true, indexer: true, frontend: true, v2Live: true, v2Staging: true },
 };
 
 export const renewals = [

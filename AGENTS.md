@@ -115,7 +115,7 @@
 - The live ENS target is ENSv2. Use `SolynENSv2Adapter` with the ETHRegistrar and ETHRegistry. The Sepolia ENSv1 controller is not authorized after the migration.
 - The vault supports multiple ERC20 assets per target. Do not restrict deposits to one token.
 - Use Cron100 for unattended operation. Cron10 is too expensive for a long-running demo.
-- V2 is the production scheduler. Keep the live V1 until V2 passes a canary cycle; do not claim V2 is deployed.
+- V2 is the production scheduler on the live vault. The V1 vault is the archive. Keep the V1 rows and evidence visible; do not present the staging canary as the live vault.
 - The read-model indexer runs from the VPS cron entry, not GitHub Actions. Keep the VPS repo and `.env.local` current.
 - Pause, cancel, withdraw, and emergency recovery must work without the automation.
 - Use checks-effects-interactions and a reentrancy guard. Use SafeERC20 for token transfers.

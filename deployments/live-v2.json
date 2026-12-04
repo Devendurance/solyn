@@ -1,0 +1,125 @@
+{
+  "generatedAt": "2026-12-04T19:48:00.000Z",
+  "mode": "live-v2",
+  "network": "Ethereum Sepolia and Reactive Lasna",
+  "chainIds": {
+    "sepolia": 11155111,
+    "lasna": 5318007
+  },
+  "deployer": "0x5424A9849Dd1C8Fbc2328b81942C9477ae979A90",
+  "contracts": {
+    "vault": "0x922e635e8d0e183235dedb7bb8c8c9f317d6d949",
+    "reactive": "0x730460b3895ff0e424f5c675e6aba5b6f6bcd32b",
+    "reserve": "0x3979e2e8fb1e2994a85f20c8e6d716b142ff338e",
+    "policy": "0xd345585caac249fb7aa097804b159b6b12d3c7d3",
+    "aaveUsdc": "0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8",
+    "ensPaymentToken": "0x16f95d91dba7da3aca778ec053df0ff6c6a8aa8e",
+    "ensV2Adapter": "0x042e43a3af79dfee0baf730087514b9f82ae1e96",
+    "callbackProxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4"
+  },
+  "blocks": {
+    "vault": "12271420",
+    "reactive": "9956922",
+    "policy": "12271419",
+    "reactiveGoLive": "9956944",
+    "policyIndexFrom": "12271438"
+  },
+  "policy": {
+    "policyId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "premium": "1000000",
+    "term": "300",
+    "window": "180",
+    "minInterval": "100",
+    "grace": "600",
+    "maxCost": "2000000",
+    "initialExpiry": "1796413572",
+    "finalExpiry": "1796413872",
+    "targetId": "4",
+    "targetBalance": "4000000",
+    "renewalTx": "0x84f5a62127850f764f4f22686b40b9bf8408e012ba4ccb0a567f864af7aa9b45",
+    "renewalExplorer": "https://sepolia.etherscan.io/tx/0x84f5a62127850f764f4f22686b40b9bf8408e012ba4ccb0a567f864af7aa9b45",
+    "reactiveCheckTx": "0x308e34bc08bf020a79f355c9171406622a8f67caad46b9f4f0c8f2cfba0d394c",
+    "reactiveCheckExplorer": "https://lasna.reactscan.net/tx/0x308e34bc08bf020a79f355c9171406622a8f67caad46b9f4f0c8f2cfba0d394c",
+    "reactiveConfirmTx": "0xb18917563f2def140b95fe4d4d6e06b67e967f5e1e588e1feb5ec4260922231c",
+    "reactiveConfirmExplorer": "https://lasna.reactscan.net/tx/0xb18917563f2def140b95fe4d4d6e06b67e967f5e1e588e1feb5ec4260922231c"
+  },
+  "ens": [
+    {
+      "label": "solyn-v2-101.eth",
+      "sourceTargetId": "1",
+      "targetId": "1",
+      "oldBalance": "4386299",
+      "balance": "4386299",
+      "expiry": "1803642228"
+    },
+    {
+      "label": "solyn-v2-202.eth",
+      "sourceTargetId": "2",
+      "targetId": "2",
+      "oldBalance": "4986299",
+      "balance": "4986299",
+      "expiry": "1803642768"
+    },
+    {
+      "label": "solyn-v2-303.eth",
+      "sourceTargetId": "3",
+      "targetId": "3",
+      "oldBalance": "4386299",
+      "balance": "4386299",
+      "expiry": "1803642804"
+    }
+  ],
+  "moved": {
+    "ensAsset": "0x16f95d91dba7da3aca778ec053df0ff6c6a8aa8e",
+    "amount": "13758897",
+    "withdrawTxHashes": [
+      "0x3f5a2bc8185e0a8c6a21a6118a183583f7f5721f9feb4cb68aeb515612d6562e",
+      "0x4294746e12b1191e5da330738b3ff23ecf5664ce20c9c83a5657cad868005055",
+      "0x6df8e8a5f63153d46785cb2ffdd1af3dddb595cb58dee0fc3b4351ab6bba3237"
+    ],
+    "pauseTxHashes": [
+      "0xf4792c21eb8521d99db877de2f2b94a2d172076e353f0a098d4265337583b937",
+      "0x80af011ebd168fb72ebf4214e0d0b42612a92e5027152843f46058ffb5f2e0bf",
+      "0xd4727c04865c2d349e6a7e7fbcb25a2beb61e88376d69dc20136f96b4c63a5e3"
+    ]
+  },
+  "reserves": {
+    "reactive": "5209670400000000000",
+    "reactiveDebt": "0",
+    "callback": "69999999593814070",
+    "callbackDebt": "0"
+  },
+  "topUps": {
+    "reactive": {
+      "tx": "0xbfddd222d7d6130345531ae0ff27133c68343c18b4fb2e130342b65e1d267492",
+      "amount": "5000000000000000000"
+    },
+    "callback": {
+      "tx": "0x6ced5ec08abe570d409e1902942d61bd268dd5eb042ea147477359ee3b1932e4",
+      "amount": "50000000000000000"
+    }
+  },
+  "transactions": {
+    "reserve": "0x869a990761aee47afbd99c76d016a8ff8e8e1ea6082a998d258e6a4eb20e55e5",
+    "policy": "0xf1c9d8acc0b1022b728a20af544842252f9d81c349c30567b462bc517ddadc41",
+    "vault": "0x455da5c9f022c7c2acfc9e1358efeb55a79f0dbe2f8541d3a673050a57901657",
+    "reactive": "0xdba33d5286b2e6d93f22681f0ff6e57064cb91e3c896d845e93d1ac5f9d9f65e",
+    "reserveSetVault": "0x1c22c779e60eca824c6d8c1390b4f5ec341e4d6d94c4d1369c5715a0f415a1f0",
+    "reactiveSetVault": "0x219d450517de5972c59f045ef6b48b0e0a94b14a41274353c0e8c875124e079a",
+    "fundReactive": "0xefd4313d16c27391eb442de5484d0ac4e0d36333acb98be7df0e7ccb0d914bc9",
+    "fundVault": "0xd43931c07a8e7ae94e9a3afccc2bf917489791f33cca103ef2cf3f633efc9823",
+    "approveEns": "0x55cef935e3058995882e1a2d3751b8c5073e50f455a30106941cf2c2c47d7060",
+    "approvePremium": "0xfefd01975bcdb871e1b4101ed1f3192014d9cbdedbd43f205e10d8f98db1cb1a",
+    "purchase": "0x61cba057aa456e3f70dc3b60b499eec3cf760d6e357cd269d75e5f959196fd56",
+    "approveVault": "0x1c004f5c347460096660c10ad9297d1cb5b6d64efd10ae6415b12649d808ce7a",
+    "addPolicyTarget": "0xb4cde53d4f996d4037d69f840d68acc84ee4a7f08bb0de6845cd4fda377c8a25",
+    "depositPolicy": "0x3db862bbd7abcb113ecd8100a32b387269c5d69e8b49fa8caaafec616a2183ea",
+    "addEnsTarget1": "0x793401cd7122b21e485d233efb963a43c5e46b37132bfe887b1f34611cbd69d5",
+    "depositEnsTarget1": "0x45e1c055c6926cd917c82a2765aa4231bb59b7fbabfabb10ad1f90825d90e13c",
+    "addEnsTarget2": "0x814c0419b5654cc7a3dd80c44f9c58e16b2c054a8a40aa94a641245ef57d3335",
+    "depositEnsTarget2": "0xf6b3966aaec2d1b4a08e197a21f643e3f98c87cd01ea5b65bc82b80d775d3480",
+    "addEnsTarget3": "0x62f95baae0877f727e25b9c279650504cdd1dc8b2599720b7e009d50a9810019",
+    "depositEnsTarget3": "0x967c474377f52da036c8ba0307fcc84bc7161a0732206f27ce062b8579e28d84"
+  },
+  "status": "passed"
+}

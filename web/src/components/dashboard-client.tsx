@@ -360,6 +360,13 @@ export function DashboardClient() {
                   </span>
                 </div>
 
+                {detail.target.archived ? (
+                  <div className="notice notice-warn" style={{ marginTop: 14 }}>
+                    V1 archive. This target was migrated to the live V2 vault. The stored evidence and
+                    renewal history are still here, and the on-chain record remains on Sepolia.
+                  </div>
+                ) : null}
+
                 <div className="detail-metrics">
                   <div className="detail-metric">
                     <span>Expiry</span>
@@ -413,13 +420,13 @@ export function DashboardClient() {
                     {detail.live.warnings.join(" ")}
                   </div>
                 ) : null}
-                {detail.liveError ? (
+                {!detail.target.archived && detail.liveError ? (
                   <div className="notice notice-warn" style={{ marginTop: 14 }}>
                     Live read degraded: {detail.liveError}
                   </div>
                 ) : null}
 
-                {detail.live ? (
+                {!detail.target.archived && detail.live ? (
                   <FundingHealth
                     target={detail.target}
                     live={detail.live}
@@ -428,23 +435,25 @@ export function DashboardClient() {
                   />
                 ) : null}
 
-                <div className="detail-section">
-                  <TargetActions
-                    target={detail.target}
-                    onDone={(message) => {
-                      setToast(message);
-                      load();
-                      if (selectedId) {
-                        fetch(`/api/targets/${encodeURIComponent(selectedId)}`, { cache: "no-store" })
-                          .then((response) => (response.ok ? response.json() : null))
-                          .then((data) => {
-                            if (data) setDetail(data as ApiTargetDetail);
-                          })
-                          .catch(() => undefined);
-                      }
-                    }}
-                  />
-                </div>
+                {!detail.target.archived ? (
+                  <div className="detail-section">
+                    <TargetActions
+                      target={detail.target}
+                      onDone={(message) => {
+                        setToast(message);
+                        load();
+                        if (selectedId) {
+                          fetch(`/api/targets/${encodeURIComponent(selectedId)}`, { cache: "no-store" })
+                            .then((response) => (response.ok ? response.json() : null))
+                            .then((data) => {
+                              if (data) setDetail(data as ApiTargetDetail);
+                            })
+                            .catch(() => undefined);
+                        }
+                      }}
+                    />
+                  </div>
+                ) : null}
 
                 <div className="detail-section">
                   <details className="evidence-disclosure" open>

@@ -28,6 +28,11 @@ cast abi-encode "constructor(address,address,address)" \
 cast abi-encode "constructor(uint256,uint256,uint256,uint256,uint256)" \
   11155111 "$CRON100" 30 600 120 > "$TMP/reactive.args"
 
+LIVE_V2_POLICY="0xd345585caac249fb7aa097804b159b6b12d3c7d3"
+LIVE_V2_VAULT="0x922e635e8d0e183235dedb7bb8c8c9f317d6d949"
+LIVE_V2_RESERVE="0x3979e2e8fb1e2994a85f20c8e6d716b142ff338e"
+LIVE_V2_REACTIVE="0x730460b3895ff0e424f5c675e6aba5b6f6bcd32b"
+
 STAGING_POLICY="0x8f831ccd411b01b145c545ecb7a7ee7c488b934f"
 STAGING_VAULT="0xa6c493a2c33d622a401662b5682ab63f837207c5"
 STAGING_RESERVE="0xc249a1658482b660bed4944df5ba02b02576cb01"
@@ -39,6 +44,10 @@ cast abi-encode "constructor(address,address,address,address,address[])" \
   "$CALLBACK_PROXY" "$STAGING_REACTIVE" "$AAVE_USDC" "$STAGING_RESERVE" "[$STAGING_POLICY]" > "$TMP/staging-vault.args"
 cast abi-encode "constructor(uint256,(uint256,uint256)[],uint256,uint256,uint256,uint256,uint256)" \
   11155111 "[($CRON100,300)]" 30 300 180 8 100000000000000000 > "$TMP/v2.args"
+cast abi-encode "constructor(address,uint256,uint256,uint256,string)" \
+  "$AAVE_USDC" 1000000 300 600 "Solyn live coverage 001" > "$TMP/live-v2-policy.args"
+cast abi-encode "constructor(address,address,address,address,address[])" \
+  "$CALLBACK_PROXY" "$LIVE_V2_REACTIVE" "$AAVE_USDC" "$LIVE_V2_RESERVE" "[$ADAPTER,$LIVE_V2_POLICY]" > "$TMP/live-v2-vault.args"
 
 echo "Verifying EthReserve on Sourcify"
 forge verify-contract --chain 11155111 --verifier sourcify --watch "$RESERVE" src/EthReserve.sol:EthReserve
@@ -58,6 +67,21 @@ forge verify-contract --chain 11155111 --verifier sourcify --watch \
 echo "Verifying SolynReactive on Sourcify"
 forge verify-contract --chain 5318007 --verifier sourcify --watch \
   --constructor-args "$TMP/reactive.args" "$REACTIVE" src/SolynReactive.sol:SolynReactive
+
+echo "Verifying live V2 EthReserve on Sourcify"
+forge verify-contract --chain 11155111 --verifier sourcify --watch "$LIVE_V2_RESERVE" src/EthReserve.sol:EthReserve
+
+echo "Verifying live V2 CarePolicy on Sourcify"
+forge verify-contract --chain 11155111 --verifier sourcify --watch \\
+  --constructor-args "$TMP/live-v2-policy.args" "$LIVE_V2_POLICY" src/targets/CarePolicy.sol:CarePolicy
+
+echo "Verifying live V2 SolynVault on Sourcify"
+forge verify-contract --chain 11155111 --verifier sourcify --watch \\
+  --constructor-args "$TMP/live-v2-vault.args" "$LIVE_V2_VAULT" src/SolynVault.sol:SolynVault
+
+echo "Verifying live V2 SolynReactiveV2 on Sourcify"
+forge verify-contract --chain 5318007 --verifier sourcify --watch \\
+  --constructor-args "$TMP/v2.args" "$LIVE_V2_REACTIVE" src/SolynReactiveV2.sol:SolynReactiveV2
 
 echo "Verifying staging EthReserve on Sourcify"
 forge verify-contract --chain 11155111 --verifier sourcify --watch "$STAGING_RESERVE" src/EthReserve.sol:EthReserve

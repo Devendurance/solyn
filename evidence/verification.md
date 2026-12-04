@@ -1,28 +1,41 @@
 # Solyn Live Evidence
 
 Loop snapshot generated: 2026-12-04T12:28:23.942Z
-Last updated: 2026-12-04T19:00:04Z
+Last updated: 2026-12-04T19:58:00Z
 
 Network: Ethereum Sepolia (11155111) and Reactive Lasna (5318007). Testnet only.
 
 ## Contracts
 
+The live dashboard uses the V2 vault and the V2 scheduler. The V1 contracts remain on-chain as the archive.
+
+### Live V2
+
 | Contract | Address |
 |---|---|
-| reactive | `0x2d7f8dbe6b70c1ed59c0958f0df2c00419a29974` |
-| vault | `0xb94f900f2a025078e759799d6b35c33d1543f044` |
-| reserve | `0x417332f25f55f5996cb1fe3ca9a655b42573da78` |
+| vault | `0x922e635e8d0e183235dedb7bb8c8c9f317d6d949` |
+| reactive | `0x730460b3895ff0e424f5c675e6aba5b6f6bcd32b` |
+| reserve | `0x3979e2e8fb1e2994a85f20c8e6d716b142ff338e` |
+| policy | `0xd345585caac249fb7aa097804b159b6b12d3c7d3` |
 | ensV2Adapter | `0x042e43a3af79dfee0baf730087514b9f82ae1e96` |
-| policy | `0x6a947b418493688ab24d348b691fdf5196cb541a` |
 | aaveUsdc | `0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8` |
 | ensPaymentToken | `0x16f95d91dba7da3aca778ec053df0ff6c6a8aa8e` |
 | ensV2Registrar | `0xabe76f6c8dfced81aa5a2bb8034202a7136b94ca` |
 | ensV2Registry | `0x657ea849311d3d5823348dded7c2aaafb3ede09e` |
 | callbackProxy | `0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4` |
 
+### V1 archive
+
+| Contract | Address |
+|---|---|
+| reactive | `0x2d7f8dbe6b70c1ed59c0958f0df2c00419a29974` |
+| vault | `0xb94f900f2a025078e759799d6b35c33d1543f044` |
+| reserve | `0x417332f25f55f5996cb1fe3ca9a655b42573da78` |
+| policy | `0x6a947b418493688ab24d348b691fdf5196cb541a` |
+
 ## Source verification
 
-All five live contracts are verified on Sourcify with `exact_match`.
+All live V2 contracts, the V1 archive contracts and the staging canary are verified on Sourcify with `exact_match`.
 
 | Contract | Chain | Sourcify |
 |---|---|---|
@@ -35,6 +48,10 @@ All five live contracts are verified on Sourcify with `exact_match`.
 | Staging CarePolicy | Sepolia | https://repo.sourcify.dev/11155111/0x8f831ccd411b01b145c545ecb7a7ee7c488b934f |
 | Staging EthReserve | Sepolia | https://repo.sourcify.dev/11155111/0xc249a1658482b660bed4944df5ba02b02576cb01 |
 | Staging SolynReactiveV2 | Lasna | https://repo.sourcify.dev/5318007/0x45c99212476cdecf89ab6843dc579e76ea31457b |
+| Live V2 SolynVault | Sepolia | https://repo.sourcify.dev/11155111/0x922e635e8d0e183235dedb7bb8c8c9f317d6d949 |
+| Live V2 CarePolicy | Sepolia | https://repo.sourcify.dev/11155111/0xd345585caac249fb7aa097804b159b6b12d3c7d3 |
+| Live V2 EthReserve | Sepolia | https://repo.sourcify.dev/11155111/0x3979e2e8fb1e2994a85f20c8e6d716b142ff338e |
+| Live V2 SolynReactiveV2 | Lasna | https://repo.sourcify.dev/5318007/0x730460b3895ff0e424f5c675e6aba5b6f6bcd32b |
 
 The verification command is committed at `scripts/verify-contracts.sh`. Etherscan still shows the contracts as unverified because no Etherscan API key was available for the Etherscan verification endpoint. Sourcify source and metadata are public and exact-match.
 
@@ -61,9 +78,23 @@ API latency was measured against the production deployment with 5 warmup rounds 
 
 The measurement command is `cd web && pnpm latency:api`. The raw result is in [api-latency.json](api-latency.json). The target detail is under the PRD's 1 second p95 requirement.
 
+## Live V2 cutover
+
+On 4 December 2026 the live app moved from the V1 vault to a new V2 vault with the V2 scheduler. The three ENS targets were re-added with the same rules and the same balances. The V1 targets were withdrawn and paused, not cancelled. The V1 rows stay in the database as the archive.
+
+| Step | Transaction | Result |
+|---|---|---|
+| Deploy live V2 vault | [0x455da5c9...1657](https://sepolia.etherscan.io/tx/0x455da5c9f022c7c2acfc9e1358efeb55a79f0dbe2f8541d3a673050a57901657) | `0x922e635e8d0e183235dedb7bb8c8c9f317d6d949` |
+| Deploy live V2 reactive | [0xdba33d52...f65e](https://lasna.reactscan.net/tx/0xdba33d5286b2e6d93f22681f0ff6e57064cb91e3c896d845e93d1ac5f9d9f65e) | `0x730460b3895ff0e424f5c675e6aba5b6f6bcd32b` |
+| Move ENS balances | [0x3f5a2bc8...562e](https://sepolia.etherscan.io/tx/0x3f5a2bc8185e0a8c6a21a6118a183583f7f5721f9feb4cb68aeb515612d6562e) | 13.758897 ENS test USDC total |
+| First V2 check | [0x308e34bc...394c](https://lasna.reactscan.net/tx/0x308e34bc08bf020a79f355c9171406622a8f67caad46b9f4f0c8f2cfba0d394c) | target 4, reason `due` |
+| First V2 renewal | [0x84f5a621...9b45](https://sepolia.etherscan.io/tx/0x84f5a62127850f764f4f22686b40b9bf8408e012ba4ccb0a567f864af7aa9b45) | expiry `1796413572` to `1796413872` |
+
+The live V2 policy target renews on a 300 second term. The first renewal was confirmed at block `12271458`. A later renewal is recorded in the live `/evidence` page. The V2 reactive reserve was topped up by 5 lREACT at [0xbfddd222...7492](https://lasna.reactscan.net/tx/0xbfddd222d7d6130345531ae0ff27133c68343c18b4fb2e130342b65e1d267492), and the callback reserve by 0.05 ETH at [0x6ced5ec0...32e4](https://sepolia.etherscan.io/tx/0x6ced5ec08abe570d409e1902942d61bd268dd5eb042ea147477359ee3b1932e4). The full record is in [live-v2.json](live-v2.json).
+
 ## V2 staging canary
 
-This is a separate V2 deployment. It does not replace the live V1 demo and it is not wired into the production API.
+This is the earlier separate staging deployment. It does not replace the live app and it is not wired into the production API.
 
 | Contract | Address |
 |---|---|
@@ -83,11 +114,11 @@ This is a separate V2 deployment. It does not replace the live V1 demo and it is
 | Callback reserve after | `19999999981219230` wei | n/a |
 | Callback debt after | `0` | n/a |
 
-The first cycle was confirmed at [0x26d8269c...b455](https://sepolia.etherscan.io/tx/0x26d8269c6cd096ac3ec5a3a5b88bd7dc3363cc6f7ee2ab01b44c939e502bb455). The staging target was paused at [0x47eb2ae0...8114](https://sepolia.etherscan.io/tx/0x47eb2ae0e614903e03b5fa4fc5de262dfcae07312d2de30cd85b5530e4328114) after the cycle to conserve testnet funds. The full record is in [staging.json](staging.json).
+The first cycle was confirmed at [0x26d8269c...b455](https://sepolia.etherscan.io/tx/0x26d8269c6cd096ac3ec5a3a5b88bd7dc3363cc6f7ee2ab01b44c939e502bb455). The staging target was paused at [0x47eb2ae0...8114](https://sepolia.etherscan.io/tx/0x47eb2ae0e614903e03b5fa4fc5de262dfcae07312d2de30cd85b5530e4328114) after the cycle to conserve testnet funds. The full record is in [staging.json](staging.json). The live V2 contracts were deployed separately after this canary.
 
 ## Signed UI deposit
 
-On 4 December 2026 the deployed app at `https://trysolyn.vercel.app` was used to deposit 0.5 ENS test USDC into `solyn-v2-202.eth`.
+On 4 December 2026, before the V2 cutover, the deployed app at `https://trysolyn.vercel.app` was used to deposit 0.5 ENS test USDC into `solyn-v2-202.eth` on the V1 vault. The same balance was moved to the live V2 target 2.
 
 | Step | Transaction | Result |
 |---|---|---|
@@ -98,7 +129,7 @@ The target balance moved from `4486299` to `4986299`, a delta of `500000` (0.5 U
 
 ## Rejected invalid caller
 
-A direct EOA call to the live vault callback was sent on 4 December 2026. The caller is not the callback proxy, so the vault rejected it.
+A direct EOA call to the V1 vault callback was sent on 4 December 2026. The caller is not the callback proxy, so the vault rejected it. The live V2 vault uses the same `SolynVault` code and the same callback authorization check.
 
 | Field | Value |
 |---|---|
@@ -112,9 +143,9 @@ A direct EOA call to the live vault callback was sent on 4 December 2026. The ca
 
 The transaction exists on Sepolia and reverted. This backs the "invalid callbacks are rejected" claim with a public transaction, not only a unit test. The full record is in [rejections.json](rejections.json).
 
-## Renewal loops
+## V1 archive renewal loops
 
-The loop table below is the 12:28 snapshot. Later policy renewals, the signed UI deposit and the invalid-caller rejection are recorded in the live `/evidence` page, the database and the sections above.
+The loop table below is the 12:28 V1 snapshot. Later policy renewals, the signed UI deposit and the invalid-caller rejection are recorded in the live `/evidence` page, the database and the sections above. The live app now uses V2.
 
 | Target | Kind | Status | Reactive check | Callback | Amount | Old expiry | New expiry | Reactive to callback |
 |---|---|---|---|---|---|---|---|---|

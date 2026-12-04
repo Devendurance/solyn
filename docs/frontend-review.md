@@ -106,6 +106,6 @@
 ## Honest limits
 
 - The licensed Editorial New and Satoshi files are not in the repository.
-- The live demo uses the V1 scheduler. V2 is deployed to a separate staging canary and is shown on `/evidence#v2`. The live dashboard is not migrated to V2 because that requires a new vault with both adapters and a funded lREACT reserve.
+- The live dashboard uses the V2 vault and the V2 scheduler. The earlier staging canary remains separate. V1 targets are preserved as `V1 archive` records in `/evidence`.
 - The reference coverage policy has a compressed 120 second term.
 - Testnet only. Unaudited.

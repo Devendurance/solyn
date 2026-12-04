@@ -5,10 +5,12 @@ import { renewals, targets } from "@/db/schema";
 import { buildEvidence, type EvidenceStep } from "@/lib/evidence";
 import { serializeTarget } from "@/lib/serialize";
 import { invalidCallerRejection } from "@/lib/rejection";
+import { isArchivedVault } from "@/lib/contracts";
 
 export type EvidenceTarget = ReturnType<typeof serializeTarget> & {
   evidence: EvidenceStep[];
   evidenceTotal: number;
+  archived: boolean;
 };
 
 export type EvidenceLedgerRow = {
@@ -80,6 +82,7 @@ export async function getEvidencePageData(): Promise<EvidencePageData> {
           ...serializeTarget(target),
           evidence: steps.slice(-4),
           evidenceTotal: steps.length,
+          archived: isArchivedVault(target.vaultAddress),
         };
       })
       .filter((target) => target.evidence.length > 0);
@@ -89,7 +92,7 @@ export async function getEvidencePageData(): Promise<EvidencePageData> {
 
     return {
       counts: {
-        ensTargets: targetRows.filter((row) => row.kind === "ens").length,
+        ensTargets: targetRows.filter((row) => row.kind === "ens" && !isArchivedVault(row.vaultAddress)).length,
         policyRenewals,
         failedAttempts,
         recovered: failedAttempts > 0 ? 1 : 0,

@@ -4,6 +4,7 @@ import { desc, eq } from "drizzle-orm";
 import { getDb } from "@/db/client";
 import { events, renewals, targets } from "@/db/schema";
 import { buildEvidence } from "@/lib/evidence";
+import { isArchivedVault } from "@/lib/contracts";
 import { readLiveTarget } from "@/lib/live";
 import { serializeEvent, serializeRenewal, serializeTarget } from "@/lib/serialize";
 import { sepolia } from "@/lib/chains";
@@ -31,15 +32,20 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
 
     let live = null;
     let liveError: string | null = null;
-    try {
-      live = await readLiveTarget(target);
-    } catch (error) {
-      liveError = error instanceof Error ? error.message : "live read failed";
+    if (isArchivedVault(target.vaultAddress)) {
+      liveError = "Archived V1 target. The stored evidence is shown instead of a live read.";
+    } else {
+      try {
+        live = await readLiveTarget(target);
+      } catch (error) {
+        liveError = error instanceof Error ? error.message : "live read failed";
+      }
     }
 
     return NextResponse.json({
       target: {
         ...serializeTarget(target),
+        archived: isArchivedVault(target.vaultAddress),
         explorer: explorerAddress(sepolia.id, target.vaultAddress),
       },
       live,

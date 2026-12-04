@@ -2,6 +2,7 @@ import { desc, eq } from "drizzle-orm";
 
 import { getDb } from "@/db/client";
 import { renewals, targets } from "@/db/schema";
+import { isArchivedVault } from "@/lib/contracts";
 import { shortHash } from "@/lib/format";
 
 export type LandingRenewal = {
@@ -103,7 +104,11 @@ export async function getLandingData(): Promise<LandingData> {
         .limit(100),
     ]);
 
-    const ensTargets = targetRows.filter((row) => row.kind === "ens");
+    const currentTargets = targetRows.filter((row) => !isArchivedVault(row.vaultAddress));
+    const ensTargets = currentTargets.filter((row) => row.kind === "ens");
+    const ensRenewals = renewalRows.filter(
+      (row) => row.targetKind === "ens" && row.renewal.status === "confirmed",
+    ).length;
     const policyRenewals = renewalRows.filter(
       (row) => row.targetKind === "policy" && row.renewal.status === "confirmed",
     ).length;
@@ -131,12 +136,12 @@ export async function getLandingData(): Promise<LandingData> {
     const solution =
       ensTargets.find((row) => row.balance !== "0") ??
       ensTargets[0] ??
-      targetRows.find((row) => row.kind === "policy") ??
+      currentTargets.find((row) => row.kind === "policy") ??
       null;
 
     return {
       stats: {
-        ensRenewals: ensTargets.length || fallbackData.stats.ensRenewals,
+        ensRenewals: ensRenewals || fallbackData.stats.ensRenewals,
         policyRenewals: policyRenewals || fallbackData.stats.policyRenewals,
         failedAttempts: failedAttempts || fallbackData.stats.failedAttempts,
         recovered: failedAttempts > 0 ? 1 : 0,

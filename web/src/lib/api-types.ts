@@ -27,6 +27,7 @@ export type ApiTarget = {
   updatedBlock: number;
   createdAt: string;
   updatedAt: string;
+  archived?: boolean;
   explorer?: string;
 };
 

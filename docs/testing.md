@@ -154,7 +154,7 @@ The separate V2 staging deployment ran one full renewal cycle on 4 December 2026
 - Reactive and callback debt stayed at zero.
 - The target was paused after the cycle to conserve testnet funds.
 
-The full record is in `evidence/staging.json` and `deployments/staging.json`. This is a separate canary. The live demo still uses V1 and the production API is not wired to V2. A longer staging run across a full natural renewal cycle is still a production gate.
+The full record is in `evidence/staging.json` and `deployments/staging.json`. This is a separate canary. The live app now uses a different V2 vault, recorded in `evidence/live-v2.json`. A longer run across a full natural renewal cycle is still a production gate.
 
 The deployment and verification commands are:
 
@@ -169,7 +169,8 @@ The deploy command spends testnet funds and deploys new contracts. Do not run it
 ## What is not yet implemented
 
 - A long staging run across a full natural renewal cycle. The one-cycle canary passed, but it used a compressed 300 second policy term.
-- The V2 scheduler is deployed only to the staging vault. It is not wired into the production indexer or API. The live demo still uses V1. V2 covers dynamic cron tiers, a sorted due queue, pending timeouts, funding heartbeats and cycles. Direct external ENSv2/coverage renewal subscriptions are not wired; the next check reconciles live state instead.
+- The V2 scheduler is live on the V2 vault. The earlier staging canary remains separate. V2 covers dynamic cron tiers, a sorted due queue, pending timeouts, funding heartbeats and cycles. Direct external ENSv2/coverage renewal subscriptions are not wired; the next check reconciles live state instead.
+- The live V2 policy runs on a compressed 300 second term. A natural-term V2 run is still a production gate.
 - The Playwright app tests use mocked API routes. The signed UI deposit covers the real wallet path, but it is not part of CI because it spends testnet funds.
 
 ## Production gate
@@ -178,7 +179,7 @@ Before mainnet:
 
 - Audit the vault, reserve, adapters and reactive scheduler.
 - Replace the temporary database with a permanent Neon or managed Postgres instance.
-- Run the V2 scheduler on a long staging cycle with a natural renewal term and a separate alert route.
-- Promote the live canary to a separate staging deployment with its own alert route.
+- Run the live V2 scheduler on a natural renewal term and a separate alert route.
+- Keep the staging canary as a separate deployment with its own alert route.
 - Add a multi-target, multi-user load test.
 - Publish the final verification report.

@@ -29,6 +29,12 @@ export const deployBlocks = {
   sepoliaPolicy: process.env.CARE_POLICY_DEPLOY_BLOCK ? Number(process.env.CARE_POLICY_DEPLOY_BLOCK) : 0,
 } as const;
 
+export function isArchivedVault(vaultAddress: string | null | undefined): boolean {
+  const current = addresses.sepolia.vault;
+  if (!current || !vaultAddress) return false;
+  return vaultAddress.toLowerCase() !== current.toLowerCase();
+}
+
 export function requireAddress(value: string, label: string): `0x${string}` {
   if (!/^0x[0-9a-fA-F]{40}$/.test(value)) {
     throw new Error(`${label} is not configured`);

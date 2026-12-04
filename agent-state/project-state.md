@@ -20,11 +20,15 @@
 
 ## Live deployment
 
-- Vault: `0xb94f900f2a025078e759799d6b35c33d1543f044`
-- Reactive: `0x2d7f8dbe6b70c1ed59c0958f0df2c00419a29974`
+- Live V2 vault: `0x922e635e8d0e183235dedb7bb8c8c9f317d6d949`
+- Live V2 reactive: `0x730460b3895ff0e424f5c675e6aba5b6f6bcd32b`
+- Live V2 policy: `0xd345585caac249fb7aa097804b159b6b12d3c7d3`
+- Live V2 reserve: `0x3979e2e8fb1e2994a85f20c8e6d716b142ff338e`
+- V1 archive vault: `0xb94f900f2a025078e759799d6b35c33d1543f044`
+- V1 archive reactive: `0x2d7f8dbe6b70c1ed59c0958f0df2c00419a29974`
 - ENSv2 adapter: `0x042e43a3af79dfee0baf730087514b9f82ae1e96`
-- Policy: `0x6a947b418493688ab24d348b691fdf5196cb541a`
-- EthReserve: `0x417332f25f55f5996cb1fe3ca9a655b42573da78`
+- V1 archive policy: `0x6a947b418493688ab24d348b691fdf5196cb541a`
+- V1 archive reserve: `0x417332f25f55f5996cb1fe3ca9a655b42573da78`
 - Staging V2 vault: `0xa6c493a2c33d622a401662b5682ab63f837207c5`
 - Staging V2 reactive: `0x45c99212476cdecf89ab6843dc579e76ea31457b`
 - Staging policy: `0x8f831ccd411b01b145c545ecb7a7ee7c488b934f`
@@ -35,7 +39,8 @@
 
 ## Evidence
 
-- Three ENSv2 renewals confirmed at 12:07:12 UTC.
+- Three V1 ENSv2 renewals confirmed at 12:07:12 UTC.
+- First live V2 renewal: `0x84f5a62127850f764f4f22686b40b9bf8408e012ba4ccb0a567f864af7aa9b45`.
 - Policy renewals continue on the compressed term. The `/evidence` summary counts 13 confirmed policy renewals and 3 failed attempts in SQL at the last check.
 - Evidence files: `evidence/verification.md`, `evidence/loops.json`, `evidence/rejections.json`, `evidence/latency.json`, `evidence/api-latency.json`, `evidence/e2e-signed-deposit.json`.
 - 80 Foundry tests pass, including invariants, an ENSv2 fork test, two-chain cases and 16 V2 scheduler tests. Targeted mutation test kills 8/8 security regressions.
@@ -43,7 +48,7 @@
 - A real wallet-signed deposit through the deployed app moved the target balance from 4.486299 to 4.986299 ENS test USDC.
 - Full-loop latency: median 12s, p95 21s across 11 samples. API p95: 68ms list, 384ms detail.
 - All live and staging contracts verified on Sourcify.
-- `/evidence` shows the latest four steps per target, the rejection record, the V2 canary and deep links to the full trail in `/app?target=...`.
+- `/evidence` shows the latest four steps per target, the V1 archive, the rejection record, the live V2 cutover, the earlier V2 canary and deep links to the full trail in `/app?target=...`.
 - Backend typecheck, lint, tests and production build pass.
 - Neon database indexed with 15 reactive events, 16 vault events, 4 policy events.
 
@@ -62,7 +67,7 @@
 - Live database: Neon project `solyn-live` (`muddy-tooth-24128999`), endpoint `ep-shiny-meadow-bduen4aa`, org `org-damp-morning-20232305`. The older `solyn` project is unused.
 - VPS cron indexes every five minutes, reconciles every fifteen minutes and runs the live canary four times an hour.
 - Live failure and recovery confirmed: insufficient balance, retry, top-up, successful renewal.
-- V2 scheduler is deployed to a separate staging canary and passed one full renewal cycle. The live demo still uses V1.
+- The live app uses the V2 vault and V2 scheduler. The earlier staging canary remains separate.
 - Brand system, logo, desktop landing design, mobile flow, Figma mockup, responsive frontend and wallet flows are complete.
 - Final submission docs/video and frontend are next.
 
@@ -70,6 +75,6 @@
 
 - Deployer: `0x5424A9849Dd1C8Fbc2328b81942C9477ae979A90`.
 - Private key: local `.keys/deployer.key`, ignored, never printed.
-- Reactive reserves: about 6.5 lREACT on the live V1 contract. Staging V2 reserve: about 0.14 lREACT.
+- Live V2 reactive reserve: about 5.15 lREACT. Callback reserve: about 0.07 ETH. V1 archive reserve: about 3.76 lREACT, stranded.
 - Deployer balances: about 0.99 Sepolia ETH and about 0.15 Lasna lREACT.
 - Sepolia has enough for a frontend deploy and short demo. Lasna gas is low.
