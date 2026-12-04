@@ -128,7 +128,17 @@ The live V2 policy was funded for the judging window on 4 December 2026.
 | Test USDC mint | [0xf3b3512f...a733](https://sepolia.etherscan.io/tx/0xf3b3512f0cfdf41086d241319c156deca26aefce80e303d400513ac3f70fa733) | 5,000 USDC |
 | Policy target deposit | [0x104e1e73...97d4](https://sepolia.etherscan.io/tx/0x104e1e735304c419ab4fa51f6e346757d9c9a2820b26a48453df508abb0597d4) | 4,100 USDC |
 
-The policy target balance after the deposit was `4118000000` (4,118 USDC). The Lasna reserve was `272376652200000000000` (272.38 lREACT) with zero debt. At the measured burn of about 12 USDC per hour and 0.97 lREACT per hour, the policy covers about 14 days and the reserve covers about 11 days. The reserve is the remaining limit.
+The policy target balance after the first deposit was `4118000000` (4,118 USDC). The Lasna reserve was `272376652200000000000` (272.38 lREACT) with zero debt.
+
+A second top-up on the same day added 0.6 ETH to the Lasna faucet, 60 lREACT to the reserve and 900 USDC to the policy target.
+
+| Step | Transaction | Amount |
+|---|---|---|
+| Sepolia ETH to Lasna faucet | [0x3ff156be...aeb3](https://sepolia.etherscan.io/tx/0x3ff156be01f0dde2618da6d410605ea438ccc14e29e0a7cfd0858334e1b4aeb3) | 0.6 ETH |
+| Reactive reserve deposit | [0x477e096b...8ef2](https://lasna.reactscan.net/tx/0x477e096b5eadf0b25b9279768e747e1c28ce0ef7c4047a0849958ce7f2628ef2) | 60 lREACT |
+| Policy target deposit | [0x90579507...17fe](https://sepolia.etherscan.io/tx/0x9057950718a9e9233e94cc9358ff0ad2d8984827e009ae04e168c457ed1017fe) | 900 USDC |
+
+After the second top-up the policy target held 5,013 USDC and the Lasna reserve held 331.96 lREACT with zero debt. At the measured burn of about 12 USDC per hour and 0.97 lREACT per hour, the policy covers about 17 days and the reserve covers about 14 days. Both cover the full judging window.
 
 ## Signed UI deposit on V2
 

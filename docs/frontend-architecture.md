@@ -95,7 +95,7 @@ No private key, seed phrase or server signer is used in the frontend.
 5. `vault.addTarget` with the policy address, policy ID, Aave USDC, the policy term and grace, the maximum cost, and empty data.
 6. Read `targetCount`, then `vault.deposit`.
 
-The reference policy has a compressed 120 second term. The app labels this clearly so a visitor understands why it renews quickly.
+The reference policy has a compressed 300 second term. The app labels this clearly so a visitor understands why it renews quickly.
 
 ### Guardian and owner controls
 

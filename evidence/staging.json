@@ -97,7 +97,7 @@
     "active": false,
     "reason": "One canary cycle was confirmed on chain. The staging target was paused to conserve testnet funds."
   },
-  "note": "Separate V2 staging canary. It does not replace the live V1 demo and it is not used by the production API.",
+  "note": "Separate V2 staging canary. It does not replace the live V2 app and it is not used by the production API.",
   "topUps": [
     {
       "transactionHash": "0x68e7ce5f0ce350b73f0f58f1acc6009c8c03cca14823865651d29d69b4902336",

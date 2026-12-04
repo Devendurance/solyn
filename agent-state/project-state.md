@@ -75,6 +75,6 @@
 
 - Deployer: `0x5424A9849Dd1C8Fbc2328b81942C9477ae979A90`.
 - Private key: local `.keys/deployer.key`, ignored, never printed.
-- Live V2 reactive reserve: about 272 lREACT after the judging top-up. Policy target: about 4,118 USDC. Callback reserve: about 0.07 ETH. V1 archive reserve: about 3.76 lREACT, stranded.
+- Live V2 reactive reserve: about 332 lREACT after the judging top-ups. Policy target: about 5,013 USDC. Callback reserve: about 0.07 ETH. V1 archive reserve: about 3.76 lREACT, stranded.
 - Deployer balances: about 0.99 Sepolia ETH and about 0.15 Lasna lREACT.
 - Sepolia has enough for a frontend deploy and short demo. Lasna gas is low.

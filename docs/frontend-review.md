@@ -52,7 +52,7 @@
 - The approved landing copy is used, with the dash-free and claims-safe rules.
 - Interface labels are short and sentence case.
 - No greeting headline, no exclamation marks, no hype.
-- The app labels the compressed 120 second policy term honestly.
+- The app labels the compressed 300 second policy term honestly.
 
 ### 5. Type
 
@@ -107,5 +107,5 @@
 
 - The licensed Editorial New and Satoshi files are not in the repository.
 - The live dashboard uses the V2 vault and the V2 scheduler. The earlier staging canary remains separate. V1 targets are preserved as `V1 archive` records in `/evidence`.
-- The reference coverage policy has a compressed 120 second term.
+- The reference coverage policy has a compressed 300 second term.
 - Testnet only. Unaudited.

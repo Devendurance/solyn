@@ -143,5 +143,19 @@
     "policyTargetBalanceAfter": "4118000000",
     "reactiveReserveAfter": "272376652200000000000",
     "note": "Funded the live demo through the judging window. The policy balance covers about 14 days at the measured burn. The Lasna reserve covers about 11 days."
+  },
+  "judgingTopUp2": {
+    "generatedAt": "2026-12-04T23:15:00.000Z",
+    "sepoliaToLasnaFaucetTx": "0x3ff156be01f0dde2618da6d410605ea438ccc14e29e0a7cfd0858334e1b4aeb3",
+    "sepoliaToLasnaFaucetEth": "600000000000000000",
+    "lREACTReceived": "63000000000000000000",
+    "reactiveDepositTx": "0x477e096b5eadf0b25b9279768e747e1c28ce0ef7c4047a0849958ce7f2628ef2",
+    "reactiveDepositAmount": "60000000000000000000",
+    "policyApproveTx": "0x76ed98109d27c26518e0882c272b2f7daf74916f6a2a436eca40f085bcda2b03",
+    "policyDepositTx": "0x9057950718a9e9233e94cc9358ff0ad2d8984827e009ae04e168c457ed1017fe",
+    "policyDepositAmount": "900000000",
+    "policyTargetBalanceAfter": "5013000000",
+    "reactiveReserveAfter": "331963891200000000000",
+    "note": "Second judging-window top-up. The policy balance covers about 17 days and the Lasna reserve about 14 days. Both cover the full judging window."
   }
 }

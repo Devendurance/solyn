@@ -2,7 +2,7 @@
 
 **Status:** working draft for the testnet pilot and Reactive Omni Buildathon submission.
 **Date:** 2026-12-03
-**Product status:** testnet only, unaudited, frontend paused.
+**Product status:** testnet only, unaudited, frontend live.
 **Source of truth:** the repository and public chain state.
 
 ---

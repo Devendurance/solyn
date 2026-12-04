@@ -45,7 +45,7 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 
 - The production font files (Editorial New, Satoshi) are not in the repository. The app uses Instrument Serif and DM Sans.
 - The old Neon project `solyn` (endpoint `ep-falling-sunset-bd2inws4`) is stale. The app, local `.env.local` and VPS indexer use `solyn-live`. Delete the old project after approval.
-- The live V2 policy uses a compressed 300 second term. The policy target was topped up to 4,118 USDC and the Lasna reserve to 272.38 lREACT on 4 December 2026. The policy covers about 14 days and the reserve about 11 days. A natural-term V2 run is still a production gate.
+- The live V2 policy uses a compressed 300 second term. The policy target was topped up to 5,013 USDC and the Lasna reserve to 331.96 lREACT on 4 December 2026. The policy covers about 17 days and the reserve about 14 days. Both cover the judging window. A natural-term V2 run is still a production gate.
 - The V1 reactive reserve, about 3.76 lREACT, is stranded because the V1 contract has no withdraw function. It is testnet only.
 - The old Neon project `solyn` is stale and unused. The live project is `solyn-live`. Deletion is pending user approval.
 - Sepolia has about 0.99 ETH. Lasna gas is low at about 0.15 lREACT. The staging reactive reserve holds about 0.14 lREACT.
@@ -56,4 +56,4 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 - The deployment scripts are working development paths, not yet consolidated into one clean reproducible script. V2 staging uses `pnpm staging:deploy` and `pnpm staging:verify`.
 - The API is deployed to Vercel. The VPS cron runs the indexer every five minutes.
 - The indexer is current as of the last manual run. VPS cron runs indexer, reconciliation and canary.
-- Staging V2 is not wired into the production API. Do not present it as live production.
+- The staging V2 canary is separate from the live V2 deployment. Do not present the staging canary as live production.

@@ -52,7 +52,7 @@ A direct call from an EOA or a different reactive contract reverts.
 - Testnet only.
 - The ENSv1 adapter is retained for legacy names but is not wired on Sepolia after the ENSv2 migration.
 - The reference coverage policy is a project-created service, not a third-party insurer.
-- The current live V1 scheduler uses a global Cron100 scan with a three-target cap. V2 is deployed to a separate staging canary and passed one compressed renewal cycle. The live demo still uses V1. A production deployment should use the V2 due queue and dynamic cron tiers.
+- The live app uses the V2 scheduler and the V2 vault. The V1 vault is the archive. The earlier V2 staging canary is a separate deployment and passed one compressed renewal cycle. The live V2 deployment currently runs the Cron100 tier. A future deployment should use multiple cron tiers to lower the idle reserve burn.
 - V2 does not yet subscribe directly to external ENSv2 or coverage renewal events. The vault live check reconciles those cases on the next cycle.
 - The V2 staging canary used a 300 second policy term and was paused after one cycle. It is not a long-duration production run.
 - The indexer is a read model. A judge should verify critical state on chain.
