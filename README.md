@@ -91,7 +91,7 @@ The staging cron requested the callback at [0xc295…e8eb](https://lasna.reactsc
 - Product and technical docs: complete draft.
 - Contracts: deployed and tested. 80 Foundry tests pass, including invariants, an ENSv2 fork test, two-chain cases and the V2 scheduler suite. A targeted mutation test kills 8/8 security regressions.
 - V2 live: the production dashboard uses the V2 vault and V2 scheduler. The first V2 renewal and the ENS balance migration are public. The earlier staging canary remains a separate deployment.
-- Backend: Next.js API, Drizzle schema, Neon database and bidirectional indexer working. API p95 is 68ms for the list and 384ms for a live target detail.
+- Backend: Next.js API, Drizzle schema, Neon database and bidirectional indexer working. API p95 is 88ms for the list and 480ms for a live target detail.
 - Frontend: responsive landing page, target dashboard, dedicated evidence page and create-target flow. Wallet connect, guardian controls, funding health, full evidence timelines, copyable hashes and direct-chain writes are wired.
 - Tests: 80 Foundry, 25 web unit tests and 8 committed Playwright smoke tests. A real wallet-signed deposit through the deployed app is recorded in `evidence/e2e-signed-deposit.json`.
 - Live evidence: three ENSv2 renewals and multiple policy renewals recorded, including a real failure and recovery, a public invalid-caller rejection and a signed UI deposit.

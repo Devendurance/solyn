@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-04T18:55:44.157Z",
+  "generatedAt": "2026-12-04T19:57:52.028Z",
   "baseUrl": "https://trysolyn.vercel.app",
   "rounds": 30,
   "warmupRounds": 5,
-  "targetId": "11155111:0xb94f900f2a025078e759799d6b35c33d1543f044:2",
+  "targetId": "11155111:0x922e635e8d0e183235dedb7bb8c8c9f317d6d949:4",
   "list": {
-    "minMs": 52,
-    "medianMs": 59,
-    "p95Ms": 68,
-    "maxMs": 70
+    "minMs": 56,
+    "medianMs": 63,
+    "p95Ms": 88,
+    "maxMs": 193
   },
   "detail": {
-    "minMs": 327,
-    "medianMs": 345,
-    "p95Ms": 384,
-    "maxMs": 385
+    "minMs": 332,
+    "medianMs": 365,
+    "p95Ms": 480,
+    "maxMs": 576
   }
 }

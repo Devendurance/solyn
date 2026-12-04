@@ -73,8 +73,8 @@ API latency was measured against the production deployment with 5 warmup rounds 
 
 | Endpoint | Median | p95 |
 |---|---|---|
-| `GET /api/targets` | 59ms | 68ms |
-| `GET /api/targets/[id]` | 345ms | 384ms |
+| `GET /api/targets` | 63ms | 88ms |
+| `GET /api/targets/[id]` | 365ms | 480ms |
 
 The measurement command is `cd web && pnpm latency:api`. The raw result is in [api-latency.json](api-latency.json). The target detail is under the PRD's 1 second p95 requirement.
 
