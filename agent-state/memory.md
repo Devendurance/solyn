@@ -45,6 +45,7 @@
 - `pnpm e2e:signed` performs a real wallet-signed deposit through the deployed app. It reads `.keys/deployer.key`, spends testnet funds, and is not run in CI.
 - Playwright smoke tests run with `PLAYWRIGHT_BASE_URL` set, or against `pnpm start` on port 3000.
 - The V2 staging reserve was topped up after the canary. The live dashboard is still V1.
+- The live database is the Neon project `solyn-live` (`muddy-tooth-24128999`), endpoint `ep-shiny-meadow-bduen4aa`. The older `solyn` project (`lucky-star-43775296`) is stale. Do not point the app at the old project.
 - The vault supports multiple ERC20 assets. Do not restrict deposits to Aave USDC.
 - The indexer's target balance starts at zero and is updated by `Deposited`. Do not seed it from the live vault balance, or the deposit event will double count.
 - Public RPCs are load balanced and can lag by a block. Add a small delay or retry after a deployment transaction before simulating the next call.

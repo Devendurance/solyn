@@ -59,6 +59,7 @@
 
 - Product, technical docs, contracts, live loops, indexer, database and API are working.
 - API and frontend deployed to Vercel: `https://trysolyn.vercel.app`. Latest production deployment: `solyn-j6ebm6dpo-endy-s-winning-szn.vercel.app`.
+- Live database: Neon project `solyn-live` (`muddy-tooth-24128999`), endpoint `ep-shiny-meadow-bduen4aa`, org `org-damp-morning-20232305`. The older `solyn` project is unused.
 - VPS cron indexes every five minutes, reconciles every fifteen minutes and runs the live canary four times an hour.
 - Live failure and recovery confirmed: insufficient balance, retry, top-up, successful renewal.
 - V2 scheduler is deployed to a separate staging canary and passed one full renewal cycle. The live demo still uses V1.

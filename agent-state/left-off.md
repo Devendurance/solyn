@@ -41,9 +41,10 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 ## Blockers
 
 - The production font files (Editorial New, Satoshi) are not in the repository. The app uses Instrument Serif and DM Sans.
+- The old Neon project `solyn` (endpoint `ep-falling-sunset-bd2inws4`) is stale. The app, local `.env.local` and VPS indexer use `solyn-live`. Delete the old project after approval.
 - The live dashboard still uses V1. V2 is a verified staging canary. A V2 live migration requires a new vault and more lREACT.
 - Sepolia has about 0.99 ETH. Lasna gas is low at about 0.15 lREACT. The staging reactive reserve holds about 0.14 lREACT.
-- Neon project is temporary and expires 2026-12-07. The user must claim it or supply a permanent Neon database.
+- The live database is the Neon project `solyn-live` (`muddy-tooth-24128999`), endpoint `ep-shiny-meadow-bduen4aa`. The older `solyn` project (`lucky-star-43775296`) is stale and unused. There is no 2026-12-07 expiry. Both projects belong to the Neon org `org-damp-morning-20232305`.
 
 ## Known issues
 

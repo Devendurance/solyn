@@ -57,7 +57,7 @@ A direct call from an EOA or a different reactive contract reverts.
 - The V2 staging canary used a 300 second policy term and was paused after one cycle. It is not a long-duration production run.
 - The indexer is a read model. A judge should verify critical state on chain.
 - The API and VPS are operational dependencies for the read model, not for the on-chain renewals.
-- The temporary Neon project must be claimed or replaced with a permanent database before production.
+- The live database is the Neon project `solyn-live` under the owner org. The older `solyn` project is stale and should be removed. Delete and recreate credentials through the Neon console if access changes.
 
 ## Money and authority
 
