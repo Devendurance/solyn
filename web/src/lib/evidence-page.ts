@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { and, count, desc, eq } from "drizzle-orm";
 
 import { getDb } from "@/db/client";
 import { renewals, targets } from "@/db/schema";
@@ -43,7 +43,7 @@ const tests = 80;
 export async function getEvidencePageData(): Promise<EvidencePageData> {
   try {
     const db = getDb();
-    const [targetRows, renewalRows] = await Promise.all([
+    const [targetRows, renewalRows, policyCountRows, failedCountRows] = await Promise.all([
       db.select().from(targets).orderBy(desc(targets.updatedAt)),
       db
         .select({
@@ -55,6 +55,12 @@ export async function getEvidencePageData(): Promise<EvidencePageData> {
         .innerJoin(targets, eq(renewals.targetId, targets.id))
         .orderBy(desc(renewals.createdAt))
         .limit(100),
+      db
+        .select({ n: count() })
+        .from(renewals)
+        .innerJoin(targets, eq(renewals.targetId, targets.id))
+        .where(and(eq(targets.kind, "policy"), eq(renewals.status, "confirmed"))),
+      db.select({ n: count() }).from(renewals).where(eq(renewals.status, "failed")),
     ]);
 
     const byTarget = new Map<string, typeof renewalRows>();
@@ -78,10 +84,8 @@ export async function getEvidencePageData(): Promise<EvidencePageData> {
       })
       .filter((target) => target.evidence.length > 0);
 
-    const policyRenewals = renewalRows.filter(
-      (row) => row.kind === "policy" && row.renewal.status === "confirmed",
-    ).length;
-    const failedAttempts = renewalRows.filter((row) => row.renewal.status === "failed").length;
+    const policyRenewals = Number(policyCountRows[0]?.n ?? 0);
+    const failedAttempts = Number(failedCountRows[0]?.n ?? 0);
 
     return {
       counts: {
