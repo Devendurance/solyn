@@ -33,7 +33,7 @@ jobs:
             response=$(curl -sS -H "Authorization: Bearer $VERCEL_TOKEN" \
               "https://api.vercel.com/v6/deployments?projectId=$PROJECT_ID&teamId=$TEAM_ID&target=production&limit=20")
             url=$(echo "$response" | jq -r --arg sha "$COMMIT_SHA" \
-              '.deployments[] | select(.meta.githubCommitSha == $sha and .meta.githubCommitRef == "main") | .url' | head -n 1)
+              '.deployments[] | select(.meta.githubCommitSha == $sha and .meta.githubCommitRef == "main" and .readyState == "READY") | .url' | head -n 1)
             if [ -n "$url" ] && [ "$url" != "null" ]; then
               break
             fi
