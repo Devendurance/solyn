@@ -59,7 +59,7 @@ The deployed contracts renewed three ENSv2 names and the demo coverage policy th
 - Contracts: deployed and tested. 80 Foundry tests pass, including invariants, an ENSv2 fork test, two-chain cases and the V2 scheduler suite. A targeted mutation test kills 8/8 security regressions.
 - Backend: Next.js API, Drizzle schema, Neon database and bidirectional indexer working.
 - Frontend: paused until DESIGN.md is updated.
-- Live evidence: three ENSv2 renewals and two policy renewals recorded.
+- Live evidence: three ENSv2 renewals and multiple policy renewals recorded, including a real failure and recovery.
 
 ## Live API
 
@@ -71,6 +71,21 @@ The backend is deployed at [https://solyn-liart.vercel.app](https://solyn-liart.
 - Config: `https://solyn-liart.vercel.app/api/config`
 
 A cron job on the VPS runs the indexer every five minutes, reconciliation every fifteen minutes and a live canary four times an hour. The on-chain automation does not depend on the API, the indexer or the canary. The V2 scheduler with dynamic cron tiers and a due queue is implemented and tested; the live demo still uses V1 until V2 passes a canary cycle.
+
+## Verify it yourself
+
+1. Check the live API health and indexer state: `https://solyn-liart.vercel.app/api/health`.
+2. Open a target and its transaction trail: `https://solyn-liart.vercel.app/api/targets`.
+3. Read the vault and the ENS registry directly:
+
+```bash
+cast call 0xb94f900f2a025078e759799d6b35c33d1543f044 'targetExpiry(uint256)(uint256)' 1 --rpc-url https://ethereum-sepolia-rpc.publicnode.com
+cast call 0xb94f900f2a025078e759799d6b35c33d1543f044 'targetBalance(uint256)(uint256)' 1 --rpc-url https://ethereum-sepolia-rpc.publicnode.com
+```
+
+4. Compare every transaction in [evidence/loops.json](evidence/loops.json) against the Sepolia and Lasna explorers.
+
+The chain is the source of truth. The database and API are a read model.
 
 ## Reliability evidence
 
