@@ -140,7 +140,7 @@ async function main() {
 
       if (dbExpiry !== chainExpiry) {
         findings.push({
-          severity: "critical",
+          severity: "warning",
           kind: "target",
           subject: row.id,
           detail: `read model expiry ${dbExpiry} != chain expiry ${chainExpiry}`,
@@ -148,7 +148,7 @@ async function main() {
       }
       if (balance.toString() !== row.balance) {
         findings.push({
-          severity: "critical",
+          severity: "warning",
           kind: "target",
           subject: row.id,
           detail: `read model balance ${row.balance} != chain balance ${balance}`,
@@ -156,7 +156,7 @@ async function main() {
       }
       if (active !== row.active || cancelled !== row.cancelled) {
         findings.push({
-          severity: "critical",
+          severity: "warning",
           kind: "target",
           subject: row.id,
           detail: `read model active/cancelled ${row.active}/${row.cancelled} != chain ${active}/${cancelled}`,

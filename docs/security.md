@@ -68,7 +68,7 @@ A direct call from an EOA or a different reactive contract reverts.
 
 ## Monitoring and alerts
 
-- The live canary checks indexer freshness, chain state agreement, expired targets, reserves and debt every fifteen minutes.
+- The live canary checks indexer freshness, chain state agreement, expired targets, reserves and debt every fifteen minutes. Read-model drift is a warning. Critical findings fail the run.
 - Critical findings exit non-zero and are posted to `ALERT_WEBHOOK_URL` when configured.
 - Reconciliation reports are written to `~/.local/state/solyn/` on the VPS so routine checks do not dirty the repository.
 - The canary is operational monitoring for the live testnet, not an independent staging environment.

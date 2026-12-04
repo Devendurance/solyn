@@ -92,7 +92,7 @@ cd web
 pnpm tsx scripts/canary.ts
 ```
 
-The canary checks database reachability, indexer freshness and lag, target expiry and balance agreement with the chain, expired active targets, reserve balances, debt and the latest indexed event. It exits non-zero on a critical finding and POSTs the report to `ALERT_WEBHOOK_URL` when that variable is set. The VPS runs it every fifteen minutes. This is an operational canary for the live testnet deployment, not a separate staging deployment.
+The canary checks database reachability, indexer freshness and lag, target expiry and balance agreement with the chain, expired active targets, reserve balances, debt and the latest indexed event. Read-model drift is a warning because a renewal can land between indexer runs. Expired active targets, stale indexing, debt and low reserves are critical. It exits non-zero on a critical finding and POSTs the report to `ALERT_WEBHOOK_URL` when that variable is set. The VPS runs it every fifteen minutes. This is an operational canary for the live testnet deployment, not a separate staging deployment.
 
 ## What is not yet implemented
 
