@@ -32,6 +32,7 @@ interface RenewalEvidence {
   id: string;
   targetId: string;
   status: string;
+  reason: string | null;
   amount: string | null;
   reactiveTxHash: string | null;
   callbackTxHash: string | null;
