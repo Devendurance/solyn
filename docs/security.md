@@ -66,6 +66,13 @@ A direct call from an EOA or a different reactive contract reverts.
 - The user can withdraw unused funds at any time.
 - The guardian can pause and top up. The guardian cannot withdraw or redirect funds.
 
+## Monitoring and alerts
+
+- The live canary checks indexer freshness, chain state agreement, expired targets, reserves and debt every fifteen minutes.
+- Critical findings exit non-zero and are posted to `ALERT_WEBHOOK_URL` when configured.
+- Reconciliation reports are written to `~/.local/state/solyn/` on the VPS so routine checks do not dirty the repository.
+- The canary is operational monitoring for the live testnet, not an independent staging environment.
+
 ## Static analysis
 
 Run Slither from the repository root:

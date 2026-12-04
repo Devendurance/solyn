@@ -56,7 +56,7 @@ The deployed contracts renewed three ENSv2 names and the demo coverage policy th
 ## Build status
 
 - Product and technical docs: complete draft.
-- Contracts: deployed and tested. 78 Foundry tests pass, including invariants, an ENSv2 fork test and the V2 scheduler suite.
+- Contracts: deployed and tested. 80 Foundry tests pass, including invariants, an ENSv2 fork test, two-chain cases and the V2 scheduler suite. A targeted mutation test kills 8/8 security regressions.
 - Backend: Next.js API, Drizzle schema, Neon database and bidirectional indexer working.
 - Frontend: paused until DESIGN.md is updated.
 - Live evidence: three ENSv2 renewals and two policy renewals recorded.
@@ -70,7 +70,7 @@ The backend is deployed at [https://solyn-liart.vercel.app](https://solyn-liart.
 - Evidence: `https://solyn-liart.vercel.app/api/evidence`
 - Config: `https://solyn-liart.vercel.app/api/config`
 
-A cron job on the VPS runs the indexer every five minutes. The on-chain automation does not depend on the API or the indexer. The V2 scheduler with dynamic cron tiers and a due queue is implemented and tested; the live demo still uses V1 until V2 passes a canary cycle.
+A cron job on the VPS runs the indexer every five minutes, reconciliation every fifteen minutes and a live canary four times an hour. The on-chain automation does not depend on the API, the indexer or the canary. The V2 scheduler with dynamic cron tiers and a due queue is implemented and tested; the live demo still uses V1 until V2 passes a canary cycle.
 
 ## Reliability evidence
 

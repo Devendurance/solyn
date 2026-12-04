@@ -311,4 +311,41 @@ contract SolynVaultTest is Test {
             address(ethTarget), KEY_1, address(0), 30 days, 30 days, 29 days, 7 days, 0.2 ether, "", GUARDIAN
         );
     }
+
+    function testRenewalThatDoesNotAdvanceReverts() public {
+        uint256 id = _addEthTarget(1 ether);
+        uint256 oldExpiry = vault.targetExpiry(id);
+        ethTarget.setShouldNotAdvance(true);
+
+        vm.prank(address(proxy));
+        vm.expectRevert(SolynVault.RenewalDidNotAdvance.selector);
+        vault.checkAndRenew(REACTIVE, id);
+
+        assertEq(ethTarget.renewCount(), 0);
+        assertEq(vault.targetExpiry(id), oldExpiry);
+        assertEq(vault.targetBalance(id), 1 ether);
+    }
+
+    function testMinimumRenewalIntervalStopsSecondRenewal() public {
+        uint256 id = vault.addTarget{ value: 1 ether }(
+            address(ethTarget),
+            bytes32(uint256(9)),
+            address(0),
+            60 days,
+            30 days,
+            29 days,
+            7 days,
+            0.2 ether,
+            "",
+            GUARDIAN
+        );
+
+        vm.prank(address(proxy));
+        vault.checkAndRenew(REACTIVE, id);
+        assertEq(ethTarget.renewCount(), 1);
+
+        vm.prank(address(proxy));
+        vault.checkAndRenew(REACTIVE, id);
+        assertEq(ethTarget.renewCount(), 1);
+    }
 }

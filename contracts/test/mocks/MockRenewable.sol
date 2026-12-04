@@ -11,6 +11,7 @@ contract MockRenewable is IRenewable {
     uint256 public expiry;
     address public owner;
     bool public shouldRevert;
+    bool public shouldNotAdvance;
     uint256 public renewCount;
     uint256 public lastPaid;
     uint256 public lastDuration;
@@ -42,6 +43,10 @@ contract MockRenewable is IRenewable {
         shouldRevert = value;
     }
 
+    function setShouldNotAdvance(bool value) external {
+        shouldNotAdvance = value;
+    }
+
     function expiryOf(bytes32) external view returns (uint256) {
         return expiry;
     }
@@ -64,7 +69,7 @@ contract MockRenewable is IRenewable {
             lastPaid = cost;
         }
 
-        expiry += duration;
+        if (!shouldNotAdvance) expiry += duration;
         lastDuration = duration;
         renewCount++;
         return expiry;

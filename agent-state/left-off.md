@@ -8,7 +8,8 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 
 - Locked product direction and name.
 - Wrote PRD, TRD, architecture, project plan, AGENTS and design placeholder.
-- Built and tested 57 Foundry tests, including ENSv2, multi-asset vault and full loop tests.
+- Built and tested 80 Foundry tests, including ENSv2, multi-asset vault, invariants, fork and V2 scheduler tests.
+- Added targeted mutation testing (8/8 killed), CI, reconciliation and a live canary with optional webhook alerts.
 - Deployed SolynVault, SolynReactive, SolynENSv2Adapter, CarePolicy and EthReserve.
 - Renewed three ENSv2 names and the coverage policy through Reactive Lasna.
 - Built Next.js API, Drizzle schema, Neon database and two-way event indexer.
@@ -33,4 +34,4 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 
 - The deployment scripts are a working development path, not yet consolidated into one clean reproducible script.
 - The API is deployed to Vercel. The VPS cron runs the indexer every five minutes.
-- The indexer is current as of the last manual run.
+- The indexer is current as of the last manual run. VPS cron runs indexer, reconciliation and canary.

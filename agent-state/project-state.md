@@ -34,7 +34,7 @@
 - Three ENSv2 renewals confirmed at 12:07:12 UTC.
 - Two policy renewals confirmed at 12:05:12 and 12:09:00 UTC.
 - Evidence files: `evidence/verification.md`, `evidence/loops.json`.
-- 78 Foundry tests pass, including invariants, an ENSv2 fork test, two-chain cases and 16 V2 scheduler tests.
+- 80 Foundry tests pass, including invariants, an ENSv2 fork test, two-chain cases and 16 V2 scheduler tests. Targeted mutation test kills 8/8 security regressions.
 - Backend typecheck, lint, tests and production build pass.
 - Neon database indexed with 15 reactive events, 16 vault events, 4 policy events.
 
@@ -50,7 +50,7 @@
 
 - Product, technical docs, contracts, live loops, indexer, database and API are working.
 - API deployed to Vercel: `https://solyn-liart.vercel.app`.
-- VPS cron indexes every five minutes.
+- VPS cron indexes every five minutes, reconciles every fifteen minutes and runs the live canary four times an hour.
 - Live failure and recovery confirmed: insufficient balance, retry, top-up, successful renewal.
 - V2 scheduler is implemented and tested, not deployed. The live demo still uses V1.
 - Frontend paused by design.

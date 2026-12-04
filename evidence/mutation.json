@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-12-04T13:45:41.848954+00:00",
+  "kind": "targeted-mutation-smoke-test",
+  "note": "Not an exhaustive mutant generator. Each entry is a deliberate security regression that the named test must catch.",
+  "mutations": 8,
+  "killed": 8,
+  "survived": 0,
+  "score": 1.0,
+  "ok": true,
+  "results": [
+    {
+      "name": "callback_sender",
+      "description": "Accept any reactive sender injected by the callback proxy.",
+      "status": "killed",
+      "test": "testWrongReactiveRejected",
+      "output": "Compiling 2 files with Solc 0.8.29\nSolc 0.8.29 finished in 4.40s"
+    },
+    {
+      "name": "cost_cap",
+      "description": "Remove the per-target maximum renewal cost check.",
+      "status": "killed",
+      "test": "testCostAboveCapFails",
+      "output": "Compiling 2 files with Solc 0.8.29\nSolc 0.8.29 finished in 4.22s"
+    },
+    {
+      "name": "renewal_interval",
+      "description": "Remove the minimum interval between renewals.",
+      "status": "killed",
+      "test": "testMinimumRenewalIntervalStopsSecondRenewal",
+      "output": "Compiling 1 files with Solc 0.8.29\nSolc 0.8.29 finished in 896.18ms"
+    },
+    {
+      "name": "owner_guard",
+      "description": "Renew even when the target owner changed.",
+      "status": "killed",
+      "test": "testOwnershipChangedStopsTarget",
+      "output": "Compiling 1 files with Solc 0.8.29\nSolc 0.8.29 finished in 816.82ms"
+    },
+    {
+      "name": "balance_debit",
+      "description": "Do not debit the target balance after a renewal.",
+      "status": "killed",
+      "test": "testAddAndRenewEth",
+      "output": "Compiling 1 files with Solc 0.8.29\nSolc 0.8.29 finished in 790.01ms"
+    },
+    {
+      "name": "expiry_advance",
+      "description": "Accept a renewal that did not advance the live expiry.",
+      "status": "killed",
+      "test": "testRenewalThatDoesNotAdvanceReverts",
+      "output": "Compiling 1 files with Solc 0.8.29\nSolc 0.8.29 finished in 817.86ms"
+    },
+    {
+      "name": "adapter_allowlist",
+      "description": "Allow an adapter that was never allowlisted.",
+      "status": "killed",
+      "test": "testAdapterNotAllowedRejected",
+      "output": "Compiling 1 files with Solc 0.8.29\nSolc 0.8.29 finished in 795.79ms"
+    },
+    {
+      "name": "guarded_withdraw",
+      "description": "Let a non-owner withdraw a target balance.",
+      "status": "killed",
+      "test": "testGuardianCanDepositButNotWithdraw",
+      "output": "Compiling 1 files with Solc 0.8.29\nSolc 0.8.29 finished in 829.25ms"
+    }
+  ]
+}

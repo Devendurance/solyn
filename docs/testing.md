@@ -61,6 +61,17 @@ The testnet deployment has real ENSv2 and policy renewals, including a real fail
 
 `.github/workflows/security.yml` runs Slither as an advisory job.
 
+## Targeted mutation testing
+
+Run:
+
+```bash
+cd contracts
+python3 scripts/mutation_test.py
+```
+
+The script applies eight security-critical regressions one at a time: callback sender spoofing, cost cap removal, renewal interval removal, owner-change bypass, missing balance debit, non-advancing renewal acceptance, adapter allowlist bypass and guardian withdrawal. Each mutation must make its named test fail. The script restores the source after every run and writes `evidence/mutation.json`. The current score is 8/8 killed. This is a targeted smoke test, not an exhaustive mutant generator. CI runs it after the normal suite.
+
 ## Indexer reconciliation
 
 Run:
@@ -70,12 +81,22 @@ cd web
 pnpm tsx scripts/reconcile.ts
 ```
 
-The script compares stored target state with live chain state, checks indexer lag, and reports reactive and callback reserves and debt. Exit code 1 means a mismatch, debt, or a low reserve. The VPS runs it on a separate cron schedule.
+The script compares stored target state with live chain state, checks indexer lag, and reports reactive and callback reserves and debt. Exit code 1 means a mismatch, debt, or a low reserve. The VPS runs it on a separate cron schedule and writes the report to `~/.local/state/solyn/`.
+
+## Live canary and funding alerts
+
+Run:
+
+```bash
+cd web
+pnpm tsx scripts/canary.ts
+```
+
+The canary checks database reachability, indexer freshness and lag, target expiry and balance agreement with the chain, expired active targets, reserve balances, debt and the latest indexed event. It exits non-zero on a critical finding and POSTs the report to `ALERT_WEBHOOK_URL` when that variable is set. The VPS runs it every fifteen minutes. This is an operational canary for the live testnet deployment, not a separate staging deployment.
 
 ## What is not yet implemented
 
-- Mutation testing is not wired into CI.
-- The staging canary is currently the live testnet deployment. A separate canary deployment with its own budget should be used before mainnet.
+- A separate staging deployment with its own budget and its own V2 scheduler. The live operational canary does not replace that gate.
 - The V2 scheduler is implemented in `SolynReactiveV2.sol` with 16 dedicated tests. It is not deployed or wired into the indexer/API. The live demo still uses V1 until V2 passes a canary cycle. V2 covers dynamic cron tiers, a sorted due queue, pending timeouts, funding heartbeats and cycles. Direct external ENSv2/coverage renewal subscriptions are not wired; the next check reconciles live state instead.
 
 ## Production gate
@@ -85,6 +106,6 @@ Before mainnet:
 - Audit the vault, reserve, adapters and reactive scheduler.
 - Replace the temporary database with a permanent Neon or managed Postgres instance.
 - Run the V2 scheduler on a staging canary for at least a full renewal cycle.
-- Add alerting for debt, low reserves, missed heartbeats and indexer lag.
+- Promote the live canary to a separate staging deployment with its own alert route.
 - Add a multi-target, multi-user load test.
 - Publish the final verification report.

@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { config } from "dotenv";
 import { createPublicClient, http } from "viem";
 
@@ -10,7 +10,9 @@ import { ensV2RegistryAbi, payerAbi, policyReadAbi, reactiveReadAbi, vaultReadAb
 config({ path: ".env.local" });
 
 const ROOT = join(process.cwd(), "..");
-const EVIDENCE = join(ROOT, "evidence");
+const EVIDENCE = process.env.SOLYN_EVIDENCE_DIR
+  ? resolve(process.env.SOLYN_EVIDENCE_DIR)
+  : join(ROOT, "evidence");
 
 interface Finding {
   kind: "mismatch" | "debt" | "low_reserve" | "indexer_lag" | "configuration";
