@@ -51,6 +51,7 @@ Pin all dependency versions in lockfiles.
 │   ├── src/
 │   │   ├── SolynVault.sol
 │   │   ├── SolynReactive.sol
+│   │   ├── EthReserve.sol
 │   │   ├── adapters/ENSAdapter.sol
 │   │   ├── targets/CarePolicy.sol
 │   │   ├── interfaces/IRenewable.sol
@@ -120,7 +121,7 @@ The `data` field carries adapter-specific parameters. For ENS, it carries the AB
 
 Responsibilities:
 
-- Hold per-target ETH and USDC balances.
+- Track per-target balances. ETH renewal funds live in `EthReserve`; USDC renewal funds live in the vault.
 - Store target configuration and lifecycle.
 - Authenticate callbacks through both the callback proxy and the reactive sender.
 - Verify the target owner and live expiry.
@@ -149,7 +150,6 @@ struct Target {
     uint256 balance;
     uint256 lastRenewedAt;
     uint256 lastRenewedExpiry;
-    uint256 failureCount;
     bool active;
     bool cancelled;
     bytes data;
@@ -216,12 +216,25 @@ function coverDebt() external;
 9. If `asset != target.asset`, emit `RenewalFailed(asset_mismatch)`.
 10. If `cost > maxCost`, emit `RenewalFailed(cost_above_cap)`.
 11. If `balance < cost`, emit `RenewalFailed(insufficient_balance)`.
-12. If `asset == address(0)`, call `adapter.renew{value: cost}`. Otherwise approve `cost` and call `adapter.renew`, then reset the approval.
-13. Read `newExpiry = adapter.expiryOf(targetKey)`. Require `newExpiry > expiry`.
-14. Update balance, expiry, lastRenewedAt, lastRenewedExpiry, and failureCount.
+12. If `asset == address(0)`, withdraw the cost from `EthReserve` to the vault, then call `adapter.renew{value: cost}`. Otherwise approve `cost` and call `adapter.renew`, then reset the approval.
+13. Read `confirmedExpiry = adapter.expiryOf(targetKey)`. Require `confirmedExpiry > expiry` and require the adapter's returned expiry to match.
+14. Update balance, expiry, lastRenewedAt, and lastRenewedExpiry.
 15. Emit `Renewed`.
 
 The vault must use `ReentrancyGuard`, `SafeERC20`, and checks-effects-interactions. The adapter call is the only external value transfer. The adapter is allowlisted and bound at target creation.
+
+### 5.2a `EthReserve`
+
+`EthReserve` separates ENS renewal funds from the ETH balance that the callback proxy can charge for delivery.
+
+- The deployer wires the vault once with `setVault`.
+- Only the vault can call `deposit` or `withdraw`.
+- `deposit(targetId)` credits ETH to a target.
+- `withdraw(targetId, to, amount)` sends ETH to the vault for a renewal or to the owner for a withdrawal.
+- The reserve rejects direct ETH transfers.
+- The vault's callback fee debt cannot consume target ETH because the vault holds no target ETH.
+
+This closes a real weak spot in the Omni payment model. A callback contract can be billed from its own ETH balance. If the vault held ENS renewal funds directly, a fee shortfall could spend them. The reserve prevents that.
 
 ### 5.3 `SolynReactive`
 
@@ -570,14 +583,16 @@ The evidence API returns a chain of records, not a single status field. The app 
 
 1. Verify network addresses.
 2. Deploy `SolynReactive` on Lasna with the Sepolia chain ID and cron topic.
-3. Deploy `ENSAdapter` and `CarePolicy` on Sepolia.
-4. Deploy `SolynVault` on Sepolia with the callback proxy, reactive address, USDC address, and adapter allowlist.
-5. Call `SolynReactive.setVault(vault)` once.
-6. Fund the reactive contract with lREACT.
-7. Deposit callback fees into the vault through the callback proxy.
-8. Register the ENS demo name and purchase the demo policy.
-9. Add targets and fund them.
-10. Run the live loops and collect evidence.
+3. Deploy `EthReserve` on Sepolia.
+4. Deploy `ENSAdapter` and `CarePolicy` on Sepolia.
+5. Deploy `SolynVault` on Sepolia with the callback proxy, reactive address, USDC address, `EthReserve`, and adapter allowlist.
+6. Call `EthReserve.setVault(vault)` once.
+7. Call `SolynReactive.setVault(vault)` once.
+8. Fund the reactive contract with lREACT.
+9. Deposit callback fees into the vault through the callback proxy.
+10. Register the ENS demo name and purchase the demo policy.
+11. Add targets and fund them.
+12. Run the live loops and collect evidence.
 
 ### 12.2 Environment variables
 

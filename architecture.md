@@ -77,7 +77,8 @@ The read layer is optional for execution. If it goes offline, the vault and Reac
 
 | Contract | Chain | Responsibility |
 |---|---|---|
-| `SolynVault` | Sepolia | Holds per-target balances, stores rules, authenticates callbacks, verifies live state, executes renewals through adapters, emits canonical events. |
+| `SolynVault` | Sepolia | Tracks per-target balances, stores rules, authenticates callbacks, verifies live state, executes renewals through adapters, emits canonical events. |
+| `EthReserve` | Sepolia | Holds ETH renewal funds separately from the vault's callback fee balance. Only the wired vault can deposit or withdraw. |
 | `SolynReactive` | Lasna | Subscribes to vault events and cron, tracks per-target renewal state, requests checks, schedules retries, stops on pause or cancel. |
 | `ENSAdapter` | Sepolia | Reads ENS expiry and owner, quotes the controller price, renews the name, returns the new expiry. |
 | `CarePolicy` | Sepolia | Reference renewable coverage policy with a USDC premium, coverage period, grace period, and renewal function. |
@@ -394,6 +395,7 @@ flowchart LR
         POLICY[CarePolicy]
         USDC[Test USDC]
         VAULT[SolynVault]
+        RESERVE[EthReserve]
         ADAPTER[ENSAdapter]
         PROXY[Callback Proxy]
     end
@@ -410,6 +412,7 @@ flowchart LR
     VAULT --> ADAPTER --> ENS
     VAULT --> POLICY
     VAULT --> USDC
+    VAULT --> RESERVE
     REACT --> SYSTEM
     SYSTEM --> PROXY --> VAULT
     VAULT -- events --> INDEXER
