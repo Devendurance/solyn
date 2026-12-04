@@ -1,48 +1,45 @@
 {
-  "generatedAt": "2026-12-04T13:48:49.666Z",
-  "ok": true,
-  "findings": [],
+  "generatedAt": "2026-12-04T20:07:40.221Z",
+  "ok": false,
+  "findings": [
+    {
+      "severity": "warning",
+      "kind": "target",
+      "subject": "11155111:0x922e635e8d0e183235dedb7bb8c8c9f317d6d949:4",
+      "detail": "read model balance 51000000 != chain balance 50000000"
+    }
+  ],
   "mode": "live-canary",
   "note": "Operational canary for the live testnet deployment. A separate staging deployment remains a production gate.",
   "indexer": [
     {
       "chainId": 5318007,
-      "contractAddress": "0x2d7f8dbe6b70c1ed59c0958f0df2c00419a29974",
-      "lastBlock": 9937525,
-      "latestBlock": 9937746,
-      "behind": 221,
-      "updatedAt": "2026-12-04T13:45:02.925Z"
+      "contractAddress": "0x730460b3895ff0e424f5c675e6aba5b6f6bcd32b",
+      "lastBlock": 9958568,
+      "latestBlock": 9958665,
+      "behind": 97,
+      "updatedAt": "2026-12-04T20:06:03.768Z"
     },
     {
       "chainId": 11155111,
-      "contractAddress": "0xb94f900f2a025078e759799d6b35c33d1543f044",
-      "lastBlock": 12269835,
-      "latestBlock": 12269862,
-      "behind": 27,
-      "updatedAt": "2026-12-04T13:45:03.142Z"
+      "contractAddress": "0x922e635e8d0e183235dedb7bb8c8c9f317d6d949",
+      "lastBlock": 12271541,
+      "latestBlock": 12271559,
+      "behind": 18,
+      "updatedAt": "2026-12-04T20:06:03.952Z"
     },
     {
       "chainId": 11155111,
-      "contractAddress": "0x6a947b418493688ab24d348b691fdf5196cb541a",
-      "lastBlock": 12269835,
-      "latestBlock": 12269862,
-      "behind": 27,
-      "updatedAt": "2026-12-04T13:45:03.243Z"
+      "contractAddress": "0xd345585caac249fb7aa097804b159b6b12d3c7d3",
+      "lastBlock": 12271541,
+      "latestBlock": 12271559,
+      "behind": 18,
+      "updatedAt": "2026-12-04T20:06:04.097Z"
     }
   ],
   "targets": [
     {
-      "id": "11155111:0xb94f900f2a025078e759799d6b35c33d1543f044:2",
-      "label": "solyn-v2-202.eth",
-      "kind": "ens",
-      "chainId": 11155111,
-      "expiry": "2027-02-26T11:52:48.000Z",
-      "balance": "4386299",
-      "active": true,
-      "cancelled": false
-    },
-    {
-      "id": "11155111:0xb94f900f2a025078e759799d6b35c33d1543f044:3",
+      "id": "11155111:0x922e635e8d0e183235dedb7bb8c8c9f317d6d949:3",
       "label": "solyn-v2-303.eth",
       "kind": "ens",
       "chainId": 11155111,
@@ -52,7 +49,17 @@
       "cancelled": false
     },
     {
-      "id": "11155111:0xb94f900f2a025078e759799d6b35c33d1543f044:1",
+      "id": "11155111:0x922e635e8d0e183235dedb7bb8c8c9f317d6d949:2",
+      "label": "solyn-v2-202.eth",
+      "kind": "ens",
+      "chainId": 11155111,
+      "expiry": "2027-02-26T11:52:48.000Z",
+      "balance": "5486299",
+      "active": true,
+      "cancelled": false
+    },
+    {
+      "id": "11155111:0x922e635e8d0e183235dedb7bb8c8c9f317d6d949:1",
       "label": "solyn-v2-101.eth",
       "kind": "ens",
       "chainId": 11155111,
@@ -62,31 +69,31 @@
       "cancelled": false
     },
     {
-      "id": "11155111:0xb94f900f2a025078e759799d6b35c33d1543f044:4",
+      "id": "11155111:0x922e635e8d0e183235dedb7bb8c8c9f317d6d949:4",
       "label": "Coverage policy 000000",
       "kind": "policy",
       "chainId": 11155111,
-      "expiry": "2026-12-04T12:50:48.000Z",
-      "balance": "0",
-      "active": false,
+      "expiry": "2026-12-04T20:11:12.000Z",
+      "balance": "50000000",
+      "active": true,
       "cancelled": false
     }
   ],
   "reserves": {
-    "reactive": "6562942400000000000",
+    "reactive": "4893347700000000000",
     "reactiveDebt": "0",
-    "callback": "19999966625028008",
+    "callback": "69999999271291958",
     "callbackDebt": "0"
   },
   "latestEvent": {
-    "chainId": 11155111,
-    "eventName": "Lapsed",
-    "blockNumber": 12269628,
-    "createdAt": "2026-12-04T13:00:03.576Z"
+    "chainId": 5318007,
+    "eventName": "RenewalConfirmed",
+    "blockNumber": 9958509,
+    "createdAt": "2026-12-04T20:06:03.696Z"
   },
   "latestRenewal": {
     "status": "requested",
-    "createdAt": "2026-12-04T12:55:49.000Z",
+    "createdAt": "2026-12-04T20:04:39.000Z",
     "confirmedAt": null
   }
 }

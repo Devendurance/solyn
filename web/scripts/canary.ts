@@ -30,7 +30,7 @@ interface Finding {
 
 async function main() {
   const { lasna, sepolia } = await import("../src/lib/chains");
-  const { addresses } = await import("../src/lib/contracts");
+  const { addresses, isArchivedVault } = await import("../src/lib/contracts");
 
   const findings: Finding[] = [];
   const db = getDb();
@@ -52,7 +52,14 @@ async function main() {
     });
   }
 
-  const states = await db.select().from(indexerState);
+  const currentContracts = new Set(
+    [vault, reactive, addresses.sepolia.policy]
+      .filter((value): value is `0x${string}` => Boolean(value))
+      .map((value) => value.toLowerCase()),
+  );
+  const states = (await db.select().from(indexerState)).filter((state) =>
+    currentContracts.has(state.contractAddress.toLowerCase()),
+  );
   const [latestSepolia, latestLasna] = await Promise.all([
     sepoliaClient.getBlockNumber(),
     lasnaClient.getBlockNumber(),
@@ -100,7 +107,7 @@ async function main() {
     });
   }
 
-  const rows = await db.select().from(targets);
+  const rows = (await db.select().from(targets)).filter((row) => !isArchivedVault(row.vaultAddress));
   const targetChecks = [];
 
   for (const row of rows) {

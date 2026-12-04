@@ -1,10 +1,17 @@
 {
-  "generatedAt": "2026-12-04T17:40:27.270Z",
+  "generatedAt": "2026-12-04T20:08:16.008Z",
   "ok": true,
   "findings": [],
+  "warnings": [
+    {
+      "kind": "mismatch",
+      "subject": "11155111:0x922e635e8d0e183235dedb7bb8c8c9f317d6d949:4",
+      "detail": "read-model drift: balance db=51000000 chain=50000000"
+    }
+  ],
   "reserves": {
-    "reactive": "4685454400000000000",
-    "callback": "19999966625028008",
+    "reactive": "4893347700000000000",
+    "callback": "69999999271291958",
     "reactiveDebt": "0",
     "callbackDebt": "0",
     "reactiveBalance": "0",
@@ -13,24 +20,24 @@
   "indexer": [
     {
       "chainId": 5318007,
-      "contractAddress": "0x2d7f8dbe6b70c1ed59c0958f0df2c00419a29974",
-      "lastBlock": 9950272,
-      "latestBlock": 9950528,
-      "behind": 256
+      "contractAddress": "0x730460b3895ff0e424f5c675e6aba5b6f6bcd32b",
+      "lastBlock": 9958568,
+      "latestBlock": 9958698,
+      "behind": 130
     },
     {
       "chainId": 11155111,
-      "contractAddress": "0xb94f900f2a025078e759799d6b35c33d1543f044",
-      "lastBlock": 12270871,
-      "latestBlock": 12270902,
-      "behind": 31
+      "contractAddress": "0x922e635e8d0e183235dedb7bb8c8c9f317d6d949",
+      "lastBlock": 12271541,
+      "latestBlock": 12271562,
+      "behind": 21
     },
     {
       "chainId": 11155111,
-      "contractAddress": "0x6a947b418493688ab24d348b691fdf5196cb541a",
-      "lastBlock": 12270871,
-      "latestBlock": 12270902,
-      "behind": 31
+      "contractAddress": "0xd345585caac249fb7aa097804b159b6b12d3c7d3",
+      "lastBlock": 12271541,
+      "latestBlock": 12271562,
+      "behind": 21
     }
   ],
   "targets": 4

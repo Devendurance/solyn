@@ -128,7 +128,7 @@ cd web
 pnpm tsx scripts/reconcile.ts
 ```
 
-The script compares stored target state with live chain state, checks indexer lag, and reports reactive and callback reserves and debt. Exit code 1 means a mismatch, debt, or a low reserve. The VPS runs it on a separate cron schedule and writes the report to `~/.local/state/solyn/`.
+The script compares stored target state with live chain state, checks indexer lag, and reports reactive and callback reserves and debt. Balance and expiry drift are warnings because a renewal can land between indexer runs. Exit code 1 means a non-drift mismatch, debt, or a low reserve. The VPS runs it on a separate cron schedule and writes the report to `~/.local/state/solyn/`.
 
 ## Live canary and funding alerts
 

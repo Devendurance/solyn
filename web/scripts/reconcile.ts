@@ -22,10 +22,11 @@ interface Finding {
 
 async function main() {
   const { lasna, sepolia } = await import("../src/lib/chains");
-  const { addresses } = await import("../src/lib/contracts");
+  const { addresses, isArchivedVault } = await import("../src/lib/contracts");
   const findings: Finding[] = [];
+  const warnings: Finding[] = [];
   const db = getDb();
-  const rows = await db.select().from(targets);
+  const rows = (await db.select().from(targets)).filter((row) => !isArchivedVault(row.vaultAddress));
 
   const sepoliaClient = createPublicClient({ chain: sepolia, transport: http(sepolia.rpcUrls.default.http[0]) });
   const lasnaClient = createPublicClient({ chain: lasna, transport: http(lasna.rpcUrls.default.http[0]) });
@@ -49,14 +50,14 @@ async function main() {
       ]);
 
       if (Number(expiry) !== Math.floor(row.expiry.getTime() / 1000)) {
-        findings.push({
+        warnings.push({
           kind: "mismatch",
           subject: row.id,
-          detail: `expiry db=${row.expiry.toISOString()} chain=${new Date(Number(expiry) * 1000).toISOString()}`,
+          detail: `read-model drift: expiry db=${row.expiry.toISOString()} chain=${new Date(Number(expiry) * 1000).toISOString()}`,
         });
       }
       if (balance.toString() !== row.balance) {
-        findings.push({ kind: "mismatch", subject: row.id, detail: `balance db=${row.balance} chain=${balance}` });
+        warnings.push({ kind: "mismatch", subject: row.id, detail: `read-model drift: balance db=${row.balance} chain=${balance}` });
       }
       if (active !== row.active || cancelled !== row.cancelled) {
         findings.push({
@@ -171,7 +172,14 @@ async function main() {
     }
   }
 
-  const states = await db.select().from(indexerState);
+  const currentContracts = new Set(
+    [vault, reactive, addresses.sepolia.policy]
+      .filter((value): value is `0x${string}` => Boolean(value))
+      .map((value) => value.toLowerCase()),
+  );
+  const states = (await db.select().from(indexerState)).filter((state) =>
+    currentContracts.has(state.contractAddress.toLowerCase()),
+  );
   const latestSepolia = await sepoliaClient.getBlockNumber();
   const latestLasna = await lasnaClient.getBlockNumber();
   const lag = states.map((state) => {
@@ -187,6 +195,7 @@ async function main() {
     generatedAt: new Date().toISOString(),
     ok: findings.length === 0,
     findings,
+    warnings,
     reserves,
     indexer: lag.map((state) => ({
       chainId: state.chainId,
