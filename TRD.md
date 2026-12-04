@@ -240,6 +240,17 @@ The vault must use `ReentrancyGuard`, `SafeERC20`, and checks-effects-interactio
 
 This closes a real weak spot in the Omni payment model. A callback contract can be billed from its own ETH balance. If the vault held ENS renewal funds directly, a fee shortfall could spend them. The reserve prevents that.
 
+### 5.3a `SolynReactiveV2`
+
+`SolynReactiveV2` is the production scheduler candidate.
+
+- It keeps the V1 vault lifecycle event ABI so the indexer and API remain compatible.
+- It replaces the fixed three-target cursor scan with a sorted due queue.
+- It selects the slowest cron tier that fires before the earliest deadline and switches tiers at runtime.
+- It tracks pending callbacks in timeout order, with one outstanding callback per target.
+- It emits `Heartbeat`, `CronChanged` and `FundingLow`.
+- It is implemented and covered by 16 tests. It is not deployed or wired into the indexer/API. The live demo uses V1 until V2 passes a canary cycle.
+
 ### 5.3 `SolynReactive`
 
 Responsibilities:

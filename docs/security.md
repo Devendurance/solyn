@@ -52,7 +52,8 @@ A direct call from an EOA or a different reactive contract reverts.
 - Testnet only.
 - The ENSv1 adapter is retained for legacy names but is not wired on Sepolia after the ENSv2 migration.
 - The reference coverage policy is a project-created service, not a third-party insurer.
-- The current V1 scheduler uses a global Cron100 scan with a three-target cap. A production deployment should use the V2 due queue and dynamic cron tiers.
+- The current live V1 scheduler uses a global Cron100 scan with a three-target cap. V2 is implemented and tested but not deployed. A production deployment should use the V2 due queue and dynamic cron tiers.
+- V2 does not yet subscribe directly to external ENSv2 or coverage renewal events. The vault live check reconciles those cases on the next cycle.
 - The indexer is a read model. A judge should verify critical state on chain.
 - The API and VPS are operational dependencies for the read model, not for the on-chain renewals.
 - The temporary Neon project must be claimed or replaced with a permanent database before production.

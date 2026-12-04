@@ -19,8 +19,9 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 
 1. Pause for the user to update `DESIGN.md`.
 2. Build the frontend against the API and live chain reads.
-3. Complete the README, verification guide and demo video.
-4. Final judging audit and DoraHacks submission.
+3. Decide whether to deploy V2 as a canary after the frontend shell is stable.
+4. Complete the README, verification guide and demo video.
+5. Final judging audit and DoraHacks submission.
 
 ## Blockers
 

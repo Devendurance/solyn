@@ -76,7 +76,7 @@ The script compares stored target state with live chain state, checks indexer la
 
 - Mutation testing is not wired into CI.
 - The staging canary is currently the live testnet deployment. A separate canary deployment with its own budget should be used before mainnet.
-- The V2 scheduler is being implemented in `SolynReactiveV2.sol`; the live demo still uses V1 until V2 passes the same evidence bar.
+- The V2 scheduler is implemented in `SolynReactiveV2.sol` with 16 dedicated tests. It is not deployed or wired into the indexer/API. The live demo still uses V1 until V2 passes a canary cycle. V2 covers dynamic cron tiers, a sorted due queue, pending timeouts, funding heartbeats and cycles. Direct external ENSv2/coverage renewal subscriptions are not wired; the next check reconciles live state instead.
 
 ## Production gate
 
