@@ -116,6 +116,20 @@ This is the earlier separate staging deployment. It does not replace the live ap
 
 The first cycle was confirmed at [0x26d8269c...b455](https://sepolia.etherscan.io/tx/0x26d8269c6cd096ac3ec5a3a5b88bd7dc3363cc6f7ee2ab01b44c939e502bb455). The staging target was paused at [0x47eb2ae0...8114](https://sepolia.etherscan.io/tx/0x47eb2ae0e614903e03b5fa4fc5de262dfcae07312d2de30cd85b5530e4328114) after the cycle to conserve testnet funds. The full record is in [staging.json](staging.json). The live V2 contracts were deployed separately after this canary.
 
+## Judging-period top-up
+
+The live V2 policy was funded for the judging window on 4 December 2026.
+
+| Step | Transaction | Amount |
+|---|---|---|
+| Sepolia ETH to Lasna faucet | [0x2120bd96...c619](https://sepolia.etherscan.io/tx/0x2120bd968ce3aeefff0c43debb88692f0d105368a82041c58af37683903fc619) | 2.5 ETH |
+| Lasna lREACT received | n/a | 262.5 lREACT |
+| Reactive reserve deposit | [0x2c525c3a...d67a](https://lasna.reactscan.net/tx/0x2c525c3aa4b3789cd2b3d320c20a57a0e57410a92c1a657cd49ef39a6bfdd67a) | 270 lREACT |
+| Test USDC mint | [0xf3b3512f...a733](https://sepolia.etherscan.io/tx/0xf3b3512f0cfdf41086d241319c156deca26aefce80e303d400513ac3f70fa733) | 5,000 USDC |
+| Policy target deposit | [0x104e1e73...97d4](https://sepolia.etherscan.io/tx/0x104e1e735304c419ab4fa51f6e346757d9c9a2820b26a48453df508abb0597d4) | 4,100 USDC |
+
+The policy target balance after the deposit was `4118000000` (4,118 USDC). The Lasna reserve was `272376652200000000000` (272.38 lREACT) with zero debt. At the measured burn of about 12 USDC per hour and 0.97 lREACT per hour, the policy covers about 14 days and the reserve covers about 11 days. The reserve is the remaining limit.
+
 ## Signed UI deposit on V2
 
 On 4 December 2026 the deployed app at `https://trysolyn.vercel.app` was used to deposit 0.5 ENS test USDC into `solyn-v2-202.eth` on the live V2 vault.

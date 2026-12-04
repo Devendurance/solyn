@@ -139,8 +139,8 @@ Narration: "Solyn is testnet only, unaudited, and non-custodial. The contracts, 
 
 ## Operational note before the video
 
-The live V2 policy target has a 300 second term and is funded with test USDC. At the last check it had 29 USDC and the Lasna reserve had 3.24 lREACT. The policy spends about 12 USDC per hour and the reserve spends about 0.97 lREACT per hour. That is roughly 2.4 hours of policy balance and 3.3 hours of reserve.
+The live V2 policy target has a 300 second term. On 4 December 2026 it was topped up with 4,100 test USDC and the Lasna reserve with 270 lREACT. The policy target balance after the deposit was 4,118 USDC. The reserve was 272.38 lREACT with zero debt.
 
-For 24 hours of live demo, top up the policy target by about 300 USDC and the Lasna reserve by about 20 lREACT. For the full judging period, the policy would need about 4,050 USDC and the reserve about 330 lREACT. The reserve is the real constraint, not the USDC.
+At the measured burn of about 12 USDC per hour and 0.97 lREACT per hour, the policy covers about 14 days and the reserve covers about 11 days. The reserve is the remaining limit. Another 0.5 ETH sent to the Lasna faucet would add about 50 lREACT and cover the rest of the judging window.
 
-Record the video now. After the video, pause the policy target and label the cycle complete, or fund the 24 hour buffer. Do not let it lapse during judging.
+Record the video while the policy is active. Do not pause it unless you want to conserve the reserve. If the reserve runs out, the app will show the debt and stop executing.

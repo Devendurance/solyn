@@ -127,5 +127,21 @@
     "amount": "50000000",
     "asset": "Aave test USDC",
     "note": "Topped up the live policy target to keep the 300 second demo cycle funded."
+  },
+  "judgingTopUp": {
+    "generatedAt": "2026-12-04T22:50:00.000Z",
+    "sepoliaToLasnaFaucetTx": "0x2120bd968ce3aeefff0c43debb88692f0d105368a82041c58af37683903fc619",
+    "sepoliaToLasnaFaucetEth": "2500000000000000000",
+    "lREACTReceived": "262500000000000000000",
+    "reactiveDepositTx": "0x2c525c3aa4b3789cd2b3d320c20a57a0e57410a92c1a657cd49ef39a6bfdd67a",
+    "reactiveDepositAmount": "270000000000000000000",
+    "usdcMintTx": "0xf3b3512f0cfdf41086d241319c156deca26aefce80e303d400513ac3f70fa733",
+    "usdcMintAmount": "5000000000",
+    "policyApproveTx": "0x4d1b9f3f600f5b96de871524082a0c8bd6e51325743839681ddc719f8f97b511",
+    "policyDepositTx": "0x104e1e735304c419ab4fa51f6e346757d9c9a2820b26a48453df508abb0597d4",
+    "policyDepositAmount": "4100000000",
+    "policyTargetBalanceAfter": "4118000000",
+    "reactiveReserveAfter": "272376652200000000000",
+    "note": "Funded the live demo through the judging window. The policy balance covers about 14 days at the measured burn. The Lasna reserve covers about 11 days."
   }
 }
