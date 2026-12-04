@@ -2,6 +2,7 @@ name: Alias production
 
 on:
   status:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -10,6 +11,7 @@ jobs:
   alias:
     if: github.event.context == 'Vercel' && github.event.state == 'success' && github.event.branches[0].name == 'main'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Point trysolyn.vercel.app at the production deployment
         env:
@@ -18,7 +20,7 @@ jobs:
           TEAM_ID: team_z6IUMz2G0F8wvFjimTkzjER4
           TEAM_SLUG: endy-s-winning-szn
           ALIAS: trysolyn.vercel.app
-          COMMIT_SHA: ${{ github.event.sha }}
+          COMMIT_SHA: ${{ github.event.sha || github.sha }}
         run: |
           if [ -z "$VERCEL_TOKEN" ]; then
             echo "VERCEL_TOKEN is not set."
