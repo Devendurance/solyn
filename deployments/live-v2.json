@@ -121,5 +121,11 @@
     "addEnsTarget3": "0x62f95baae0877f727e25b9c279650504cdd1dc8b2599720b7e009d50a9810019",
     "depositEnsTarget3": "0x967c474377f52da036c8ba0307fcc84bc7161a0732206f27ce062b8579e28d84"
   },
-  "status": "passed"
+  "status": "passed",
+  "policyTopUp": {
+    "tx": "0xe54f249d1312792fce122b2351f802264f126e715fe2ee1091b0de915efb8979",
+    "amount": "50000000",
+    "asset": "Aave test USDC",
+    "note": "Topped up the live policy target to keep the 300 second demo cycle funded."
+  }
 }

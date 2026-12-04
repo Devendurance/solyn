@@ -415,7 +415,7 @@ export default async function HomePage() {
                     href="/evidence#v2"
                     className="hash-link"
                   >
-                    V2 staging canary passed one cycle
+                    V2 scheduler live on the production vault
                     <ExternalLink size={12} style={{ display: "inline", marginLeft: 4 }} />
                   </a>
                 </div>

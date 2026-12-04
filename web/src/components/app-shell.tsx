@@ -70,16 +70,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="stack gap-2">
           <span className="chip chip-muted">Testnet</span>
           <p className="footer-copy" style={{ color: "var(--mist)", lineHeight: 1.5 }}>
-            Live demo: V1 scheduler.
+            Live: V2 scheduler.
             <br />
-            V2 canary: passed one cycle.
+            V1 archive retained.
           </p>
           <a
             href="/evidence#v2"
             className="hash-link"
             style={{ color: "var(--ion-soft)" }}
           >
-            V2 staging record
+            V2 live record
           </a>
         </div>
       </div>
