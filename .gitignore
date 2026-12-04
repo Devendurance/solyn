@@ -1,0 +1,42 @@
+# Secrets
+.keys/
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.pnpm-store/
+web/node_modules/
+
+# Next.js
+web/.next/
+web/out/
+web/.vercel/
+
+# Foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/lib/*/out/
+contracts/lib/*/cache/
+
+# Tests and coverage
+coverage/
+web/coverage/
+test-results/
+playwright-report/
+web/test-results/
+web/playwright-report/
+
+# Build and logs
+dist/
+build/
+*.log
+*.tsbuildinfo
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
