@@ -17,7 +17,7 @@ export function SiteFooter() {
             <h3>Product</h3>
             <Link href="/#problem">Problem</Link>
             <Link href="/#how-it-works">How it works</Link>
-            <Link href="/#proof">Evidence</Link>
+            <Link href="/evidence">Evidence</Link>
             <Link href="/app">Launch app</Link>
           </div>
           <div className="footer-col">

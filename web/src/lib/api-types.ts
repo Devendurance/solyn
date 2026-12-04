@@ -53,6 +53,7 @@ export type ApiLiveTarget = {
   expiry: string | null;
   active: boolean;
   cancelled: boolean;
+  ownershipChanged: boolean;
   balance: string;
   balanceFormatted: string;
   assetSymbol: string;

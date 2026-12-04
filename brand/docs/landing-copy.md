@@ -134,7 +134,7 @@ Solyn has renewed three ENSv2 names on Sepolia and multiple policy terms through
 - Multiple policy renewals
 - 1 real failure and recovery
 - 80 Foundry tests
-- Duplicate and invalid callbacks rejected
+- Duplicate protection and public invalid-caller rejection
 
 **CTA**
 Read the evidence

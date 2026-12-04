@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-04T18:53:39.923Z",
+  "baseUrl": "https://trysolyn.vercel.app",
+  "mode": "wallet-signed UI deposit",
+  "target": {
+    "targetId": "2",
+    "label": "solyn-v2-202.eth",
+    "owner": "0x5424A9849Dd1C8Fbc2328b81942C9477ae979A90"
+  },
+  "amount": "0.5 USDC",
+  "beforeBalance": "4486299",
+  "afterBalance": "4986299",
+  "delta": "500000",
+  "transactions": [
+    {
+      "hash": "0x20a3b75752f32cc34d51e37247b16ed189736a979dae3377dbb53fa7bbbfef77",
+      "explorer": "https://sepolia.etherscan.io/tx/0x20a3b75752f32cc34d51e37247b16ed189736a979dae3377dbb53fa7bbbfef77"
+    },
+    {
+      "hash": "0x21f026f0447f20ab068c85bbd84ebc172dfa5df19d6c52e0a37afd6bfa8223cc",
+      "explorer": "https://sepolia.etherscan.io/tx/0x21f026f0447f20ab068c85bbd84ebc172dfa5df19d6c52e0a37afd6bfa8223cc"
+    }
+  ],
+  "status": "passed",
+  "note": "The deployed app UI initiated the approve and deposit. The browser used a local EIP-1193 shim backed by the deployer key; the key was never placed in the page. The transaction was signed and sent to Sepolia.",
+  "consoleErrors": []
+}

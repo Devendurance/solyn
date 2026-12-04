@@ -68,7 +68,7 @@
     "deposit": "0xe55de17d86bbbfb53e7cfc4c5b6ddbad72c991452650f55db66c5cb8da416c1b"
   },
   "reserves": {
-    "reactive": "192872900000000000",
+    "reactive": "57955300000000000",
     "reactiveDebt": "0",
     "callback": "19999999987882910",
     "callbackDebt": "0"
@@ -97,5 +97,14 @@
     "active": false,
     "reason": "One canary cycle was confirmed on chain. The staging target was paused to conserve testnet funds."
   },
-  "note": "Separate V2 staging canary. It does not replace the live V1 demo and it is not used by the production API."
+  "note": "Separate V2 staging canary. It does not replace the live V1 demo and it is not used by the production API.",
+  "topUps": [
+    {
+      "transactionHash": "0x68e7ce5f0ce350b73f0f58f1acc6009c8c03cca14823865651d29d69b4902336",
+      "explorer": "https://lasna.reactscan.net/tx/0x68e7ce5f0ce350b73f0f58f1acc6009c8c03cca14823865651d29d69b4902336",
+      "amount": "60000000000000000",
+      "asset": "lREACT",
+      "note": "Topped up the staging V2 reserve after the canary to clear the cron debt. The target remains paused."
+    }
+  ]
 }

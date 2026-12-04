@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-12-04T18:55:44.157Z",
+  "baseUrl": "https://trysolyn.vercel.app",
+  "rounds": 30,
+  "warmupRounds": 5,
+  "targetId": "11155111:0xb94f900f2a025078e759799d6b35c33d1543f044:2",
+  "list": {
+    "minMs": 52,
+    "medianMs": 59,
+    "p95Ms": 68,
+    "maxMs": 70
+  },
+  "detail": {
+    "minMs": 327,
+    "medianMs": 345,
+    "p95Ms": 384,
+    "maxMs": 385
+  }
+}

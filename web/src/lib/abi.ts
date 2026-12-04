@@ -119,6 +119,8 @@ export const vaultWriteAbi = parseAbi([
   "function pause(uint256 targetId)",
   "function resume(uint256 targetId)",
   "function cancel(uint256 targetId)",
+  "function updateRule(uint256 targetId, uint256 renewalWindow, uint256 renewalDuration, uint256 minRenewalInterval, uint256 gracePeriod, uint256 maxCost)",
+  "function setGuardian(uint256 targetId, address guardian)",
   "function targetCount() view returns (uint256)",
 ]);
 
@@ -141,3 +143,9 @@ export const policyWriteAbi = parseAbi([
 export const faucetAbi = parseAbi(["function mint(address token, address to, uint256 amount)"]);
 
 export const ensTokenFaucetAbi = parseAbi(["function mint(address to, uint256 amount)"]);
+
+export const depositToAbi = parseAbi(["function depositTo(address account) payable"]);
+
+export const vaultCallbackAbi = parseAbi([
+  "function checkAndRenew(address reactive_, uint256 targetId)",
+]);

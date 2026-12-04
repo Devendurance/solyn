@@ -1,6 +1,7 @@
 # Solyn Live Evidence
 
-Generated: 2026-12-04T12:28:23.942Z
+Loop snapshot generated: 2026-12-04T12:28:23.942Z
+Last updated: 2026-12-04T19:00:04Z
 
 Network: Ethereum Sepolia (11155111) and Reactive Lasna (5318007). Testnet only.
 
@@ -18,6 +19,47 @@ Network: Ethereum Sepolia (11155111) and Reactive Lasna (5318007). Testnet only.
 | ensV2Registrar | `0xabe76f6c8dfced81aa5a2bb8034202a7136b94ca` |
 | ensV2Registry | `0x657ea849311d3d5823348dded7c2aaafb3ede09e` |
 | callbackProxy | `0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4` |
+
+## Source verification
+
+All five live contracts are verified on Sourcify with `exact_match`.
+
+| Contract | Chain | Sourcify |
+|---|---|---|
+| SolynVault | Sepolia | https://repo.sourcify.dev/11155111/0xb94f900f2a025078e759799d6b35c33d1543f044 |
+| CarePolicy | Sepolia | https://repo.sourcify.dev/11155111/0x6a947b418493688ab24d348b691fdf5196cb541a |
+| SolynENSv2Adapter | Sepolia | https://repo.sourcify.dev/11155111/0x042e43a3af79dfee0baf730087514b9f82ae1e96 |
+| EthReserve | Sepolia | https://repo.sourcify.dev/11155111/0x417332f25f55f5996cb1fe3ca9a655b42573da78 |
+| SolynReactive | Lasna | https://repo.sourcify.dev/5318007/0x2d7f8dbe6b70c1ed59c0958f0df2c00419a29974 |
+| Staging SolynVault | Sepolia | https://repo.sourcify.dev/11155111/0xa6c493a2c33d622a401662b5682ab63f837207c5 |
+| Staging CarePolicy | Sepolia | https://repo.sourcify.dev/11155111/0x8f831ccd411b01b145c545ecb7a7ee7c488b934f |
+| Staging EthReserve | Sepolia | https://repo.sourcify.dev/11155111/0xc249a1658482b660bed4944df5ba02b02576cb01 |
+| Staging SolynReactiveV2 | Lasna | https://repo.sourcify.dev/5318007/0x45c99212476cdecf89ab6843dc579e76ea31457b |
+
+The verification command is committed at `scripts/verify-contracts.sh`. Etherscan still shows the contracts as unverified because no Etherscan API key was available for the Etherscan verification endpoint. Sourcify source and metadata are public and exact-match.
+
+## Measured latency
+
+Full loop latency is measured from the Reactive transaction block timestamp on Lasna to the callback transaction block timestamp on Sepolia. It excludes the time the target spent waiting for its renewal window.
+
+| Metric | Value |
+|---|---|
+| Samples | 11 |
+| Minimum | 4s |
+| Median | 12s |
+| p95 | 21s |
+| Maximum | 21s |
+
+The per-loop samples and method are in [latency.json](latency.json). The measurement command is `cd web && pnpm latency`.
+
+API latency was measured against the production deployment with 5 warmup rounds and 30 measured rounds.
+
+| Endpoint | Median | p95 |
+|---|---|---|
+| `GET /api/targets` | 59ms | 68ms |
+| `GET /api/targets/[id]` | 345ms | 384ms |
+
+The measurement command is `cd web && pnpm latency:api`. The raw result is in [api-latency.json](api-latency.json). The target detail is under the PRD's 1 second p95 requirement.
 
 ## V2 staging canary
 
@@ -43,7 +85,36 @@ This is a separate V2 deployment. It does not replace the live V1 demo and it is
 
 The first cycle was confirmed at [0x26d8269c...b455](https://sepolia.etherscan.io/tx/0x26d8269c6cd096ac3ec5a3a5b88bd7dc3363cc6f7ee2ab01b44c939e502bb455). The staging target was paused at [0x47eb2ae0...8114](https://sepolia.etherscan.io/tx/0x47eb2ae0e614903e03b5fa4fc5de262dfcae07312d2de30cd85b5530e4328114) after the cycle to conserve testnet funds. The full record is in [staging.json](staging.json).
 
+## Signed UI deposit
+
+On 4 December 2026 the deployed app at `https://trysolyn.vercel.app` was used to deposit 0.5 ENS test USDC into `solyn-v2-202.eth`.
+
+| Step | Transaction | Result |
+|---|---|---|
+| Approve ENS test USDC | [0x20a3b757...fef77](https://sepolia.etherscan.io/tx/0x20a3b75752f32cc34d51e37247b16ed189736a979dae3377dbb53fa7bbbfef77) | confirmed |
+| Deposit into vault | [0x21f026f0...223cc](https://sepolia.etherscan.io/tx/0x21f026f0447f20ab068c85bbd84ebc172dfa5df19d6c52e0a37afd6bfa8223cc) | confirmed |
+
+The target balance moved from `4486299` to `4986299`, a delta of `500000` (0.5 USDC). The browser used a local EIP-1193 shim backed by the deployer key. The key was never placed in the page. The UI initiated the approval and the deposit, waited for both receipts, and refreshed the live detail. The screenshot is [e2e-signed-deposit.png](e2e-signed-deposit.png), and the raw result is [e2e-signed-deposit.json](e2e-signed-deposit.json).
+
+## Rejected invalid caller
+
+A direct EOA call to the live vault callback was sent on 4 December 2026. The caller is not the callback proxy, so the vault rejected it.
+
+| Field | Value |
+|---|---|
+| Transaction | [0x4cd71cf7...32f625](https://sepolia.etherscan.io/tx/0x4cd71cf7459d2526e55796277ebece660035682d9e1569c6d47b0cac9c32f625) |
+| Block | 12271023 |
+| Status | `reverted` |
+| Revert selector | `0xc55ddc97` |
+| Decoded error | `NotAuthorized(address,address)` |
+| Caller | `0x5424A9849Dd1C8Fbc2328b81942C9477ae979A90` |
+| Target | 1 |
+
+The transaction exists on Sepolia and reverted. This backs the "invalid callbacks are rejected" claim with a public transaction, not only a unit test. The full record is in [rejections.json](rejections.json).
+
 ## Renewal loops
+
+The loop table below is the 12:28 snapshot. Later policy renewals, the signed UI deposit and the invalid-caller rejection are recorded in the live `/evidence` page, the database and the sections above.
 
 | Target | Kind | Status | Reactive check | Callback | Amount | Old expiry | New expiry | Reactive to callback |
 |---|---|---|---|---|---|---|---|---|

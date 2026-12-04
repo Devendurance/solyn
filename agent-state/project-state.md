@@ -39,7 +39,10 @@
 - Two policy renewals confirmed at 12:05:12 and 12:09:00 UTC.
 - Evidence files: `evidence/verification.md`, `evidence/loops.json`.
 - 80 Foundry tests pass, including invariants, an ENSv2 fork test, two-chain cases and 16 V2 scheduler tests. Targeted mutation test kills 8/8 security regressions.
-- 23 web tests pass. Frontend lint, typecheck and production build pass.
+- 25 web tests and 8 Playwright smoke tests pass. Frontend lint, typecheck and production build pass.
+- A real wallet-signed deposit through the deployed app moved the target balance from 4.486299 to 4.986299 ENS test USDC.
+- Full-loop latency: median 12s, p95 21s across 11 samples. API p95: 68ms list, 384ms detail.
+- All live and staging contracts verified on Sourcify.
 - Backend typecheck, lint, tests and production build pass.
 - Neon database indexed with 15 reactive events, 16 vault events, 4 policy events.
 

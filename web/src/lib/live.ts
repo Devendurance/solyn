@@ -22,6 +22,7 @@ export interface LiveTarget {
   expiry: string | null;
   active: boolean;
   cancelled: boolean;
+  ownershipChanged: boolean;
   balance: string;
   balanceFormatted: string;
   assetSymbol: string;
@@ -63,6 +64,7 @@ export async function readLiveTarget(target: Target): Promise<LiveTarget> {
   let expiry = target.expiry;
   let active = target.active;
   let cancelled = target.cancelled;
+  let ownershipChanged = false;
   let balance = parseBigInt(target.balance);
   let lastRenewedAt: Date | null = target.lastRenewedAt;
   let lastRenewedExpiry: Date | null = target.lastRenewedExpiry;
@@ -243,6 +245,7 @@ export async function readLiveTarget(target: Target): Promise<LiveTarget> {
         ]);
         expiry = new Date(Number(onChainExpiry) * 1000);
         if (onChainOwner.toLowerCase() !== owner.toLowerCase()) {
+          ownershipChanged = true;
           warnings.push("on-chain owner differs from configured owner");
         }
       } else {
@@ -273,6 +276,7 @@ export async function readLiveTarget(target: Target): Promise<LiveTarget> {
   const status = deriveTargetStatus({
     active,
     cancelled,
+    ownershipChanged,
     expiry,
     gracePeriodSeconds: target.gracePeriod,
     renewalWindowSeconds: target.renewalWindow,
@@ -298,6 +302,7 @@ export async function readLiveTarget(target: Target): Promise<LiveTarget> {
     expiry: expiry.toISOString(),
     active,
     cancelled,
+    ownershipChanged,
     balance: balance.toString(),
     balanceFormatted: formatToken(balance, assetDecimals),
     assetSymbol,

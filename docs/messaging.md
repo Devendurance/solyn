@@ -150,7 +150,7 @@ Maximum cost. Retry with backoff. Exact failure reason. Evidence timeline.
 
 **Proof points**
 - A real `insufficient_balance` failure, retry, top-up and recovery.
-- Duplicate and invalid callbacks rejected on-chain.
+- Duplicate and invalid callbacks rejected by the vault. An invalid caller rejection is public on Sepolia.
 - 80 Foundry tests pass; a targeted mutation test kills 8/8 security regressions.
 - Every renewal row links the origin, Reactive and callback transactions.
 
@@ -229,7 +229,7 @@ Use these as written. Do not inflate them.
 - **Three ENSv2 renewals** on Sepolia through Reactive Lasna: `solyn-v2-101.eth`, `solyn-v2-202.eth`, `solyn-v2-303.eth`.
 - **Multiple policy renewals** with a test USDC premium, including a real failure and recovery.
 - **One real failure:** `insufficient_balance`; the Reactive contract scheduled a retry; the owner topped up; the retry renewed the policy.
-- **Duplicate and invalid callbacks rejected on-chain.**
+- **Duplicate and invalid callbacks rejected by the vault. An invalid caller rejection is public on Sepolia.**
 - **80 Foundry tests pass**, including invariants, an ENSv2 fork test, two-chain cases and the V2 scheduler suite.
 - **A targeted mutation test kills 8/8 security regressions.**
 - **The vault re-checks** live expiry, ownership, quote, balance and maximum cost at execution time.

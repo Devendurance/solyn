@@ -54,3 +54,9 @@ jobs:
       - name: Build
         working-directory: web
         run: pnpm build
+      - name: Install Playwright browser
+        working-directory: web
+        run: pnpm exec playwright install --with-deps chromium
+      - name: E2E smoke tests
+        working-directory: web
+        run: pnpm test:e2e

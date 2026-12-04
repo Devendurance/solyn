@@ -16,6 +16,11 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 - Built the Next.js frontend: landing page, target dashboard, create ENS and policy flows, wallet connect, direct-chain writes, Lenis smooth scroll and reveal-on-scroll.
 - Added custom icons, a skip link, responsive checks at 320, 390, 768 and 1440, and 23 web tests.
 - Deployed the frontend to `https://trysolyn.vercel.app`.
+- Verified all live and staging contracts on Sourcify with exact-match metadata.
+- Added `/evidence`, full target evidence timelines, copyable hashes, guardian controls, rule updates, funding health and reserve top-ups.
+- Added 8 Playwright smoke tests and 25 web unit tests.
+- Recorded a real wallet-signed approve and deposit through the deployed app. Balance moved from 4.486299 to 4.986299 ENS test USDC.
+- Recorded the median full-loop latency at 12s across 11 samples and API p95 at 68ms for the list and 384ms for a target detail.
 - Changed the production alias to `https://trysolyn.vercel.app`.
 - Deployed SolynVault, SolynReactive, SolynENSv2Adapter, CarePolicy and EthReserve.
 - Renewed three ENSv2 names and the coverage policy through Reactive Lasna.
@@ -25,8 +30,8 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 
 ## Next
 
-1. Review the live frontend on desktop and mobile.
-2. Run one real wallet-signed create or deposit flow on the deployed app.
+1. Review the new evidence page, guardian controls and funding health in the live app.
+2. Decide whether to migrate the live dashboard to V2. This needs a new vault with both adapters and more lREACT for the scheduler reserve.
 3. Record the demo video and capture the final screenshots.
 4. Final judging audit of README, evidence and claims.
 5. DoraHacks submission.
@@ -34,6 +39,7 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 ## Blockers
 
 - The production font files (Editorial New, Satoshi) are not in the repository. The app uses Instrument Serif and DM Sans.
+- The live dashboard still uses V1. V2 is a verified staging canary. A V2 live migration requires a new vault and more lREACT.
 - Sepolia has about 0.99 ETH. Lasna gas is low at about 0.15 lREACT. The staging reactive reserve holds about 0.14 lREACT.
 - Neon project is temporary and expires 2026-12-07. The user must claim it or supply a permanent Neon database.
 

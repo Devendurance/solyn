@@ -40,6 +40,11 @@
 - Landing motion uses Lenis plus IntersectionObserver reveals. Both are disabled under `prefers-reduced-motion`.
 - Use the custom icons in `web/src/components/icons.tsx`. Do not add emoji or a second icon set.
 - The app uses Instrument Serif and DM Sans as open stand-ins for Editorial New and Satoshi.
+- All live and staging contracts are verified on Sourcify. Etherscan still shows unverified because no Etherscan API key was used.
+- `/evidence` is the public proof page. It renders the full origin, Reactive and callback timeline and the invalid-caller rejection.
+- `pnpm e2e:signed` performs a real wallet-signed deposit through the deployed app. It reads `.keys/deployer.key`, spends testnet funds, and is not run in CI.
+- Playwright smoke tests run with `PLAYWRIGHT_BASE_URL` set, or against `pnpm start` on port 3000.
+- The V2 staging reserve was topped up after the canary. The live dashboard is still V1.
 - The vault supports multiple ERC20 assets. Do not restrict deposits to Aave USDC.
 - The indexer's target balance starts at zero and is updated by `Deposited`. Do not seed it from the live vault balance, or the deposit event will double count.
 - Public RPCs are load balanced and can lag by a block. Add a small delay or retry after a deployment transaction before simulating the next call.

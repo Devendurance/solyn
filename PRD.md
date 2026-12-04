@@ -107,7 +107,7 @@ An insurer, subscription service, or name registrar wants customers to keep thei
 - Add an ENS target by name. Read the real owner and expiry on Sepolia. Reject names the user does not own.
 - Add a coverage policy target. Purchase and renew the reference policy with test USDC.
 - Configure renewal window, renewal duration, grace period, and maximum cost per target.
-- Deposit and withdraw renewal funds per target. ETH for ENS, USDC for the policy.
+- Deposit and withdraw renewal funds per target. ENS test USDC for ENS names, Aave test USDC for the policy.
 - Automated renewal through Reactive Lasna with a cron trigger and real destination callbacks.
 - Idempotent renewal execution. A duplicate callback cannot pay twice for the same cycle.
 - Grace-period retry with backoff after a failed renewal.
@@ -147,7 +147,7 @@ An insurer, subscription service, or name registrar wants customers to keep thei
 3. Solyn reads the registry token, owner and expiry from the ENSv2 ETHRegistry.
 4. Solyn rejects the name if the connected wallet is not the owner.
 5. The user sets the renewal window, duration, minimum renewal interval, and maximum cost.
-6. The user deposits ETH into the target vault.
+6. The user deposits the ENS renewal asset, ENS test USDC, into the target vault.
 7. The user reviews the renewal rule and confirms.
 8. The target appears as active with the next check time and the grace deadline.
 9. The user can add a guardian, pause, or withdraw at any time.

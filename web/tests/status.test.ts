@@ -47,6 +47,20 @@ describe("deriveTargetStatus", () => {
     expect(deriveTargetStatus({ ...base, expiry: new Date("2026-12-04T10:00:00.000Z") })).toBe("lapsed");
   });
 
+  it("returns renewed right after a successful renewal", () => {
+    expect(
+      deriveTargetStatus({
+        ...base,
+        lastRenewedAt: new Date(now.getTime() - 10 * 60 * 1000),
+        expiry: new Date(now.getTime() + 300 * 24 * 60 * 60 * 1000),
+      }),
+    ).toBe("renewed");
+  });
+
+  it("returns ownership_changed when the live owner differs", () => {
+    expect(deriveTargetStatus({ ...base, ownershipChanged: true })).toBe("ownership_changed");
+  });
+
   it("returns paused and cancelled", () => {
     expect(deriveTargetStatus({ ...base, active: false })).toBe("paused");
     expect(deriveTargetStatus({ ...base, cancelled: true })).toBe("cancelled");

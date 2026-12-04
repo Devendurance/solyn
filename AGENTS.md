@@ -119,6 +119,7 @@
 - The read-model indexer runs from the VPS cron entry, not GitHub Actions. Keep the VPS repo and `.env.local` current.
 - Pause, cancel, withdraw, and emergency recovery must work without the automation.
 - Use checks-effects-interactions and a reentrancy guard. Use SafeERC20 for token transfers.
+- Verify live and staging contracts on Sourcify after every deployment. Keep `scripts/verify-contracts.sh` current.
 
 ## BACKEND
 
@@ -138,6 +139,8 @@
 - Buttons use inset highlights and soft neutral shadows. Do not use glow, hue gradients or gradient text.
 - Every action waits for a transaction receipt before it reports success.
 - Test the responsive layout at 320, 390, 768 and 1440 widths.
+- `/evidence` must render the origin, Reactive and callback timeline with copyable hashes. Do not replace it with a static table.
+- Keep the Playwright smoke tests and the signed UI deposit script current. The signed deposit evidence must come from the deployed app, not a local mock.
 
 ## SECURITY
 

@@ -57,9 +57,56 @@ The testnet deployment has real ENSv2 and policy renewals, including a real fail
 
 - `forge fmt --check`
 - `forge test`, including the invariant and fork tests
+- targeted mutation smoke test
 - web lint, typecheck, unit tests and production build
+- Playwright smoke tests on the landing, app, new target and evidence pages
 
 `.github/workflows/security.yml` runs Slither as an advisory job.
+
+## Browser smoke tests
+
+Run:
+
+```bash
+cd web
+pnpm exec playwright install chromium
+PLAYWRIGHT_BASE_URL=http://localhost:3400 pnpm test:e2e
+```
+
+The committed Playwright suite covers the landing page, the mobile menu, the app dashboard, the funding health panel, the evidence timeline, the new target tabs and the dedicated evidence page. It uses API route mocks for the app screens and the real server-rendered landing page.
+
+## Signed UI deposit
+
+Run:
+
+```bash
+cd web
+E2E_DEPOSIT_AMOUNT=0.5 pnpm e2e:signed
+```
+
+The script opens the deployed app, connects a local EIP-1193 shim backed by the deployer key, selects a live ENS target and deposits 0.5 ENS test USDC through the app UI. It waits for the approval and deposit receipts, then writes `evidence/e2e-signed-deposit.json` and a screenshot. The key is read from `.keys/deployer.key` and is never placed in the browser page. This spends testnet funds. Do not run it in CI.
+
+## Source verification
+
+Run:
+
+```bash
+./scripts/verify-contracts.sh
+```
+
+The script verifies the live and staging contracts on Sourcify with their constructor arguments. The live results are listed in `evidence/verification.md`.
+
+## Latency
+
+Run:
+
+```bash
+cd web
+pnpm latency
+pnpm latency:api
+```
+
+`pnpm latency` reads the committed loop snapshot, fetches the Reactive and callback block timestamps, and writes `evidence/latency.json`. `pnpm latency:api` measures the production API with five warmup rounds and thirty measured rounds and writes `evidence/api-latency.json`.
 
 ## Targeted mutation testing
 
@@ -123,6 +170,7 @@ The deploy command spends testnet funds and deploys new contracts. Do not run it
 
 - A long staging run across a full natural renewal cycle. The one-cycle canary passed, but it used a compressed 300 second policy term.
 - The V2 scheduler is deployed only to the staging vault. It is not wired into the production indexer or API. The live demo still uses V1. V2 covers dynamic cron tiers, a sorted due queue, pending timeouts, funding heartbeats and cycles. Direct external ENSv2/coverage renewal subscriptions are not wired; the next check reconciles live state instead.
+- The Playwright app tests use mocked API routes. The signed UI deposit covers the real wallet path, but it is not part of CI because it spends testnet funds.
 
 ## Production gate
 

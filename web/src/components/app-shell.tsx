@@ -52,7 +52,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
           );
         })}
-        <Link href="/#proof" className="app-nav-link" onClick={() => setDrawerOpen(false)}>
+        <Link href="/evidence" className="app-nav-link" onClick={() => setDrawerOpen(false)}>
           <ExternalLink size={17} />
           Evidence
         </Link>
@@ -75,9 +75,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             V2 canary: passed one cycle.
           </p>
           <a
-            href="https://github.com/Devendurance/solyn/blob/main/evidence/staging.json"
-            target="_blank"
-            rel="noreferrer"
+            href="/evidence#v2"
             className="hash-link"
             style={{ color: "var(--ion-soft)" }}
           >

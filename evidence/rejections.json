@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-04T18:06:37.269Z",
+  "chainId": 11155111,
+  "contract": "0xb94f900f2a025078e759799d6b35c33d1543f044",
+  "reactive": "0x2d7f8dbe6b70c1ed59c0958f0df2c00419a29974",
+  "targetId": "1",
+  "caller": "0x5424A9849Dd1C8Fbc2328b81942C9477ae979A90",
+  "function": "checkAndRenew(address,uint256)",
+  "transactionHash": "0x4cd71cf7459d2526e55796277ebece660035682d9e1569c6d47b0cac9c32f625",
+  "explorer": "https://sepolia.etherscan.io/tx/0x4cd71cf7459d2526e55796277ebece660035682d9e1569c6d47b0cac9c32f625",
+  "blockNumber": 12271023,
+  "status": "reverted",
+  "expected": "reverted",
+  "simulationError": "The contract function \"checkAndRenew\" reverted with the following signature:\n0xc55ddc97\n\nUnable to decode signature \"0xc55ddc97\" as it was not found on the provided ABI.\nMake sure you are using the correct ABI and that the error exists on it.\nYou can look up the decoded signature here: https://4byte.sourcify.dev/?q=0xc55ddc97.\n \nContract Call:\n  address:   0xb94f900f2a025078e759799d6b35c33d1543f044\n  function:  checkAndRenew(address reactive_, uint256 targetId)\n  args:                   (0x2d7f8dbe6b70c1ed59c0958f0df2c00419a29974, 1)\n  sender:    0x5424A9849Dd1C8Fbc2328b81942C9477ae979A90\n\nDocs: https://viem.sh/docs/contract/decodeErrorResult\nDetails: execution reverted\nVersion: viem@2.58.8",
+  "note": "Direct EOA call to the vault callback. The caller is not the callback proxy, so the vault rejects it with NotAuthorized(address,address). This is the public invalid-caller rejection.",
+  "decodedError": "NotAuthorized(address,address)",
+  "selector": "0xc55ddc97"
+}

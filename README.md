@@ -34,7 +34,7 @@ Solyn removes the manual dependency for renewable on-chain assets and makes ever
 
 ```
 contracts/    Foundry contracts and tests
-web/          Next.js backend and later frontend
+web/          Next.js backend and responsive frontend
 scripts/      deployment and evidence scripts
 deployments/  public deployment records
 evidence/     live loop evidence
@@ -58,7 +58,7 @@ agent-state/  session state
 | ENSv2 ETHRegistrar | `0xabe76f6c8dfced81aa5a2bb8034202a7136b94ca` |
 | ENSv2 ETHRegistry | `0x657ea849311d3d5823348dded7c2aaafb3ede09e` |
 
-The deployed contracts renewed three ENSv2 names and the demo coverage policy through Reactive Lasna. See [evidence/verification.md](evidence/verification.md) for the loop table and [evidence/loops.json](evidence/loops.json) for the full transaction hashes.
+The deployed contracts renewed three ENSv2 names and the demo coverage policy through Reactive Lasna. See [evidence/verification.md](evidence/verification.md) for the loop table, [evidence/loops.json](evidence/loops.json) for the full transaction hashes, and `/evidence` in the app for the full timeline. The live contracts are verified on Sourcify with exact-match metadata.
 
 ### V2 staging canary
 
@@ -78,14 +78,18 @@ The V2 cron requested the callback at [0xc295…e8eb](https://lasna.reactscan.ne
 - Product and technical docs: complete draft.
 - Contracts: deployed and tested. 80 Foundry tests pass, including invariants, an ENSv2 fork test, two-chain cases and the V2 scheduler suite. A targeted mutation test kills 8/8 security regressions.
 - V2 staging canary: one full renewal cycle confirmed on Sepolia and Lasna. The live demo still uses V1.
-- Backend: Next.js API, Drizzle schema, Neon database and bidirectional indexer working.
-- Frontend: responsive landing page, target dashboard and create-target flow. Wallet connect and direct-chain writes are wired.
-- Live evidence: three ENSv2 renewals and multiple policy renewals recorded, including a real failure and recovery.
+- Backend: Next.js API, Drizzle schema, Neon database and bidirectional indexer working. API p95 is 68ms for the list and 384ms for a live target detail.
+- Frontend: responsive landing page, target dashboard, dedicated evidence page and create-target flow. Wallet connect, guardian controls, funding health, full evidence timelines, copyable hashes and direct-chain writes are wired.
+- Tests: 80 Foundry, 25 web unit tests and 8 committed Playwright smoke tests. A real wallet-signed deposit through the deployed app is recorded in `evidence/e2e-signed-deposit.json`.
+- Live evidence: three ENSv2 renewals and multiple policy renewals recorded, including a real failure and recovery, a public invalid-caller rejection and a signed UI deposit.
+- Source verification: all live and staging contracts verified on Sourcify.
 
 ## Live API
 
 The backend is deployed at [https://trysolyn.vercel.app](https://trysolyn.vercel.app).
 
+- App: `https://trysolyn.vercel.app/app`
+- Evidence page: `https://trysolyn.vercel.app/evidence`
 - Health and indexer state: `https://trysolyn.vercel.app/api/health`
 - Targets: `https://trysolyn.vercel.app/api/targets`
 - Evidence: `https://trysolyn.vercel.app/api/evidence`
@@ -104,7 +108,8 @@ cast call 0xb94f900f2a025078e759799d6b35c33d1543f044 'targetExpiry(uint256)(uint
 cast call 0xb94f900f2a025078e759799d6b35c33d1543f044 'targetBalance(uint256)(uint256)' 1 --rpc-url https://ethereum-sepolia-rpc.publicnode.com
 ```
 
-4. Compare every transaction in [evidence/loops.json](evidence/loops.json) against the Sepolia and Lasna explorers.
+4. Open `/evidence` and follow the origin, Reactive and callback steps for each target.
+5. Compare every transaction in [evidence/loops.json](evidence/loops.json) against the Sepolia and Lasna explorers.
 
 The chain is the source of truth. The database and API are a read model.
 
@@ -112,14 +117,17 @@ The chain is the source of truth. The database and API are a read model.
 
 The live testnet run includes a real failure and recovery. The policy target was deliberately underfunded, the vault rejected a renewal with `insufficient_balance`, the reactive contract scheduled a retry, the owner topped up, and the retry renewed the policy. The full sequence is in [evidence/verification.md](evidence/verification.md).
 
+A direct EOA call to the vault callback was rejected on Sepolia at [0x4cd7…f625](https://sepolia.etherscan.io/tx/0x4cd71cf7459d2526e55796277ebece660035682d9e1569c6d47b0cac9c32f625) with `NotAuthorized(address,address)`. A real wallet-signed deposit through the deployed app is recorded at [0x21f0…23cc](https://sepolia.etherscan.io/tx/0x21f026f0447f20ab068c85bbd84ebc172dfa5df19d6c52e0a37afd6bfa8223cc). The target balance moved from 4.486299 to 4.986299 ENS test USDC.
+
 ## Frontend
 
 The app is live at [https://trysolyn.vercel.app](https://trysolyn.vercel.app).
 
 - `/` is the landing page. It reads proof from the database and falls back to the committed live evidence if the database is unavailable.
-- `/app` is the target dashboard. It shows the read model, the live chain state, deposits, withdrawals, pause, resume and cancel.
+- `/app` is the target dashboard. It shows the read model, the live chain state, funding health, deposits, withdrawals, pause, resume, cancel, rule updates and guardian management.
 - `/app/new` creates an ENSv2 target or a reference coverage policy target.
-- Wallet writes go directly from the browser to Sepolia. The API never moves funds.
+- `/evidence` renders the full origin, Reactive and callback timeline, the rejected invalid caller, the V2 canary and copyable hashes.
+- Wallet writes go directly from the browser to Sepolia. The API never moves funds. Guardians can top up and pause. The owner can update the rule and set a guardian.
 - Lenis provides smooth scroll on the landing page. Sections reveal on scroll with a reduced-motion path.
 - The icon set is custom and documented in [ICONS.md](ICONS.md).
 

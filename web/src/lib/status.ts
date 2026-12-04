@@ -73,6 +73,9 @@ export function deriveTargetStatus(input: TargetHealthInput): TargetStatus {
 
   const windowStart = input.expiry.getTime() - input.renewalWindowSeconds * SECOND;
   if (now.getTime() >= windowStart) return "due";
+  if (input.lastRenewedAt && now.getTime() - input.lastRenewedAt.getTime() < 3_600_000) {
+    return "renewed";
+  }
 
   return "active";
 }

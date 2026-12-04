@@ -1,0 +1,121 @@
+{
+  "generatedAt": "2026-12-04T17:57:34.030Z",
+  "method": "Reactive transaction block timestamp on Lasna to callback transaction block timestamp on Sepolia. Excludes time spent waiting for the renewal window.",
+  "samples": 11,
+  "minSeconds": 4,
+  "maxSeconds": 21,
+  "medianSeconds": 12,
+  "p95Seconds": 21,
+  "loops": [
+    {
+      "renewalId": "96dad935-88d4-4e66-acd2-c578d6dee7da",
+      "targetId": "11155111:0xb94f900f2a025078e759799d6b35c33d1543f044:4",
+      "status": "confirmed",
+      "reactiveBlock": 9933201,
+      "callbackBlock": 12269497,
+      "reactiveTimestamp": "2026-12-04T12:26:52.000Z",
+      "callbackTimestamp": "2026-12-04T12:27:12.000Z",
+      "seconds": 20
+    },
+    {
+      "renewalId": "05c4bf21-9ca6-4a3f-b866-fc4ee169cd6f",
+      "targetId": "11155111:0xb94f900f2a025078e759799d6b35c33d1543f044:4",
+      "status": "confirmed",
+      "reactiveBlock": 9933101,
+      "callbackBlock": 12269488,
+      "reactiveTimestamp": "2026-12-04T12:25:06.000Z",
+      "callbackTimestamp": "2026-12-04T12:25:12.000Z",
+      "seconds": 6
+    },
+    {
+      "renewalId": "2e7d2063-9360-4831-98bc-6b9acc9b2f4c",
+      "targetId": "11155111:0xb94f900f2a025078e759799d6b35c33d1543f044:4",
+      "status": "confirmed",
+      "reactiveBlock": 9933001,
+      "callbackBlock": 12269481,
+      "reactiveTimestamp": "2026-12-04T12:23:18.000Z",
+      "callbackTimestamp": "2026-12-04T12:23:24.000Z",
+      "seconds": 6
+    },
+    {
+      "renewalId": "c85a3deb-d430-41d7-a7de-fcfa03ec2bf6",
+      "targetId": "11155111:0xb94f900f2a025078e759799d6b35c33d1543f044:4",
+      "status": "failed",
+      "reactiveBlock": 9932801,
+      "callbackBlock": 12269464,
+      "reactiveTimestamp": "2026-12-04T12:19:43.000Z",
+      "callbackTimestamp": "2026-12-04T12:19:48.000Z",
+      "seconds": 5
+    },
+    {
+      "renewalId": "b5a558f3-97fd-410b-a0f7-ce9045dd8ac9",
+      "targetId": "11155111:0xb94f900f2a025078e759799d6b35c33d1543f044:4",
+      "status": "confirmed",
+      "reactiveBlock": 9932601,
+      "callbackBlock": 12269448,
+      "reactiveTimestamp": "2026-12-04T12:16:03.000Z",
+      "callbackTimestamp": "2026-12-04T12:16:24.000Z",
+      "seconds": 21
+    },
+    {
+      "renewalId": "708055d9-b246-4bbb-9ce4-c9fee3959594",
+      "targetId": "11155111:0xb94f900f2a025078e759799d6b35c33d1543f044:4",
+      "status": "confirmed",
+      "reactiveBlock": 9932401,
+      "callbackBlock": 12269430,
+      "reactiveTimestamp": "2026-12-04T12:12:27.000Z",
+      "callbackTimestamp": "2026-12-04T12:12:36.000Z",
+      "seconds": 9
+    },
+    {
+      "renewalId": "a3baf003-fbfc-45d1-abf8-75d77f8d4793",
+      "targetId": "11155111:0xb94f900f2a025078e759799d6b35c33d1543f044:4",
+      "status": "confirmed",
+      "reactiveBlock": 9932201,
+      "callbackBlock": 12269414,
+      "reactiveTimestamp": "2026-12-04T12:08:48.000Z",
+      "callbackTimestamp": "2026-12-04T12:09:00.000Z",
+      "seconds": 12
+    },
+    {
+      "renewalId": "850209f2-12b8-4df3-94bb-5221d078d687",
+      "targetId": "11155111:0xb94f900f2a025078e759799d6b35c33d1543f044:3",
+      "status": "confirmed",
+      "reactiveBlock": 9932101,
+      "callbackBlock": 12269406,
+      "reactiveTimestamp": "2026-12-04T12:07:00.000Z",
+      "callbackTimestamp": "2026-12-04T12:07:12.000Z",
+      "seconds": 12
+    },
+    {
+      "renewalId": "b56cee26-3cd3-41cc-9525-a9892253810f",
+      "targetId": "11155111:0xb94f900f2a025078e759799d6b35c33d1543f044:2",
+      "status": "confirmed",
+      "reactiveBlock": 9932101,
+      "callbackBlock": 12269406,
+      "reactiveTimestamp": "2026-12-04T12:07:00.000Z",
+      "callbackTimestamp": "2026-12-04T12:07:12.000Z",
+      "seconds": 12
+    },
+    {
+      "renewalId": "33e05a29-117d-4327-b2a2-71fe16a4d6a7",
+      "targetId": "11155111:0xb94f900f2a025078e759799d6b35c33d1543f044:1",
+      "status": "confirmed",
+      "reactiveBlock": 9932101,
+      "callbackBlock": 12269406,
+      "reactiveTimestamp": "2026-12-04T12:07:00.000Z",
+      "callbackTimestamp": "2026-12-04T12:07:12.000Z",
+      "seconds": 12
+    },
+    {
+      "renewalId": "921f90f6-ce07-4f11-b41b-c026bb8e7f3e",
+      "targetId": "11155111:0xb94f900f2a025078e759799d6b35c33d1543f044:4",
+      "status": "confirmed",
+      "reactiveBlock": 9932001,
+      "callbackBlock": 12269396,
+      "reactiveTimestamp": "2026-12-04T12:05:08.000Z",
+      "callbackTimestamp": "2026-12-04T12:05:12.000Z",
+      "seconds": 4
+    }
+  ]
+}

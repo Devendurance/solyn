@@ -91,16 +91,21 @@
 ## Validation
 
 - Production build passes.
-- 23 web tests pass.
-- No console errors on `/`, `/app` or `/app/new`.
+- 25 web unit tests pass.
+- 8 Playwright smoke tests pass on the landing, app, new target and evidence pages.
+- No console errors on `/`, `/app`, `/app/new` or `/evidence`.
 - No horizontal overflow at 320, 390, 768 or 1440 widths.
 - The ENS name check reads the real registry, owner and quote on Sepolia.
 - The app reads live target state from the API and the chain.
-- Wallet connect was exercised with a mocked EIP-1193 provider. A signed transaction was not part of the automated check.
+- A real wallet-signed approve and deposit was executed through the deployed app UI. The target balance moved from 4.486299 to 4.986299 ENS test USDC. Evidence: `evidence/e2e-signed-deposit.json`.
+- The live contracts and the staging V2 contracts are verified on Sourcify with exact-match metadata.
+- The funding health panel shows reserves, debt and estimated renewals.
+- The evidence page renders origin, Reactive and callback timelines with copyable hashes.
+- Guardian and owner controls are separated in the UI and covered by a Playwright test.
 
 ## Honest limits
 
 - The licensed Editorial New and Satoshi files are not in the repository.
-- The live demo uses the V1 scheduler. V2 passed a separate one-cycle staging canary.
+- The live demo uses the V1 scheduler. V2 is deployed to a separate staging canary and is shown on `/evidence#v2`. The live dashboard is not migrated to V2 because that requires a new vault with both adapters and a funded lREACT reserve.
 - The reference coverage policy has a compressed 120 second term.
 - Testnet only. Unaudited.

@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { ArrowUpRight, ExternalLink, Plus, Refresh } from "@/components/icons";
+import { EvidenceTimeline } from "@/components/evidence-timeline";
+import { FundingHealth } from "@/components/funding-health";
 import { TargetActions } from "@/components/target-actions";
 import { useWallet } from "@/components/wallet-provider";
-import type { ApiRenewal, ApiTarget, ApiTargetDetail } from "@/lib/api-types";
+import type { ApiConfig, ApiRenewal, ApiTarget, ApiTargetDetail } from "@/lib/api-types";
 import { shortHash } from "@/lib/format";
 import { formatAmount, formatDate, formatDateTime, statusFor } from "@/lib/target-status";
 
@@ -71,6 +73,7 @@ export function DashboardClient() {
   const { address } = useWallet();
   const [targets, setTargets] = useState<ApiTarget[]>([]);
   const [renewals, setRenewals] = useState<RenewalWithTarget[]>([]);
+  const [config, setConfig] = useState<ApiConfig | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detail, setDetail] = useState<ApiTargetDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -84,16 +87,20 @@ export function DashboardClient() {
     setLoading(true);
     setError(null);
     try {
-      const [targetsResponse, renewalsResponse] = await Promise.all([
+      const [targetsResponse, renewalsResponse, configResponse] = await Promise.all([
         fetch("/api/targets", { cache: "no-store" }),
         fetch("/api/renewals", { cache: "no-store" }),
+        fetch("/api/config", { cache: "no-store" }),
       ]);
       if (!targetsResponse.ok) throw new Error("Could not load targets.");
       if (!renewalsResponse.ok) throw new Error("Could not load renewals.");
+      if (!configResponse.ok) throw new Error("Could not load contract config.");
       const targetsData = (await targetsResponse.json()) as { targets: ApiTarget[] };
       const renewalsData = (await renewalsResponse.json()) as { renewals: RenewalWithTarget[] };
+      const configData = (await configResponse.json()) as ApiConfig;
       setTargets(targetsData.targets);
       setRenewals(renewalsData.renewals);
+      setConfig(configData);
       setSelectedId(
         (current) =>
           current ??
@@ -159,6 +166,24 @@ export function DashboardClient() {
       }, 120);
     }
   }
+
+  const recovery = useMemo(() => {
+    if (!detail) return null;
+    const ordered = [...detail.renewals].sort(
+      (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
+    );
+    let failedAt: string | null = null;
+    for (const renewal of ordered) {
+      if (renewal.status === "failed") failedAt = renewal.createdAt;
+      if (renewal.status === "confirmed" && failedAt) {
+        return {
+          failedAt,
+          confirmedAt: renewal.confirmedAt ?? renewal.createdAt,
+        };
+      }
+    }
+    return null;
+  }, [detail]);
 
   const filtered = useMemo(() => {
     if (filter === "all") return targets;
@@ -368,7 +393,18 @@ export function DashboardClient() {
                       {shortHash(detail.live?.owner ?? detail.target.owner, 5)}
                     </strong>
                   </div>
+                  <div className="detail-metric">
+                    <span>Last renewed</span>
+                    <strong>{formatDate(detail.live?.lastRenewedAt ?? detail.target.lastRenewedAt)}</strong>
+                  </div>
                 </div>
+
+                {recovery ? (
+                  <div className="notice notice-ok" style={{ marginTop: 14 }}>
+                    Recovered after a failed attempt. First failed {formatDateTime(recovery.failedAt)}, then
+                    confirmed {formatDateTime(recovery.confirmedAt)}.
+                  </div>
+                ) : null}
 
                 {detail.live?.warnings?.length ? (
                   <div className="notice notice-warn" style={{ marginTop: 14 }}>
@@ -379,6 +415,15 @@ export function DashboardClient() {
                   <div className="notice notice-warn" style={{ marginTop: 14 }}>
                     Live read degraded: {detail.liveError}
                   </div>
+                ) : null}
+
+                {detail.live ? (
+                  <FundingHealth
+                    target={detail.target}
+                    live={detail.live}
+                    config={config}
+                    onDone={(message) => setToast(message)}
+                  />
                 ) : null}
 
                 <div className="detail-section">
@@ -397,6 +442,16 @@ export function DashboardClient() {
                       }
                     }}
                   />
+                </div>
+
+                <div className="detail-section">
+                  <details className="evidence-disclosure" open>
+                    <summary>
+                      Full evidence timeline
+                      <span>{detail.evidence.length} steps</span>
+                    </summary>
+                    <EvidenceTimeline steps={detail.evidence} />
+                  </details>
                 </div>
 
                 <div className="detail-section">

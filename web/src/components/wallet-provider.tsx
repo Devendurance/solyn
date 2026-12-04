@@ -1,6 +1,6 @@
 "use client";
 
-import type { Account, Chain, EIP1193Provider, Transport, WalletClient } from "viem";
+import type { Account, AddEthereumChainParameter, Chain, EIP1193Provider, Transport, WalletClient } from "viem";
 import {
   createContext,
   useCallback,
@@ -12,7 +12,7 @@ import {
 } from "react";
 import { createWalletClient, custom } from "viem";
 
-import { sepolia } from "@/lib/chains";
+import { lasna, sepolia } from "@/lib/chains";
 
 type EthereumProvider = EIP1193Provider & {
   on?: (event: string, listener: (...args: unknown[]) => void) => void;
@@ -31,15 +31,17 @@ type WalletContextValue = {
   isConnecting: boolean;
   error: string | null;
   isSepolia: boolean;
+  isLasna: boolean;
   connect: () => Promise<void>;
   disconnect: () => void;
   switchToSepolia: () => Promise<void>;
+  switchToLasna: () => Promise<void>;
   getWalletClient: () => WalletClient<Transport, Chain, Account> | null;
+  getLasnaWalletClient: () => WalletClient<Transport, Chain, Account> | null;
 };
 
 const WalletContext = createContext<WalletContextValue | null>(null);
 
-const SEPOLIA_HEX = "0xaa36a7";
 
 function parseChainId(value: unknown): number | null {
   if (typeof value !== "string") return null;
@@ -86,31 +88,42 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     };
   }, [readState]);
 
-  const switchToSepolia = useCallback(async () => {
+  const switchToChain = useCallback(async (chainId: number, params: Omit<AddEthereumChainParameter, "chainId">) => {
     const provider = window.ethereum;
     if (!provider) throw new Error("No Ethereum wallet found.");
+    const hex = `0x${chainId.toString(16)}`;
     try {
       await provider.request({
         method: "wallet_switchEthereumChain",
-        params: [{ chainId: SEPOLIA_HEX }],
+        params: [{ chainId: hex }],
       });
     } catch (switchError) {
       const code = (switchError as { code?: number }).code;
       if (code !== 4902) throw switchError;
       await provider.request({
         method: "wallet_addEthereumChain",
-        params: [
-          {
-            chainId: SEPOLIA_HEX,
-            chainName: "Ethereum Sepolia",
-            nativeCurrency: { name: "Sepolia Ether", symbol: "ETH", decimals: 18 },
-            rpcUrls: ["https://ethereum-sepolia-rpc.publicnode.com"],
-            blockExplorerUrls: ["https://sepolia.etherscan.io"],
-          },
-        ],
+        params: [{ ...params, chainId: hex }],
       });
     }
   }, []);
+
+  const switchToSepolia = useCallback(async () => {
+    await switchToChain(sepolia.id, {
+      chainName: "Ethereum Sepolia",
+      nativeCurrency: { name: "Sepolia Ether", symbol: "ETH", decimals: 18 },
+      rpcUrls: ["https://ethereum-sepolia-rpc.publicnode.com"],
+      blockExplorerUrls: ["https://sepolia.etherscan.io"],
+    });
+  }, [switchToChain]);
+
+  const switchToLasna = useCallback(async () => {
+    await switchToChain(lasna.id, {
+      chainName: "Reactive Lasna",
+      nativeCurrency: { name: "Lasna REACT", symbol: "lREACT", decimals: 18 },
+      rpcUrls: ["https://lasna-rpc.rnk.dev/"],
+      blockExplorerUrls: ["https://lasna.reactscan.net"],
+    });
+  }, [switchToChain]);
 
   const connect = useCallback(async () => {
     setError(null);
@@ -152,6 +165,16 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     }) as WalletClient<Transport, Chain, Account>;
   }, [address]);
 
+  const getLasnaWalletClient = useCallback(() => {
+    const provider = window.ethereum;
+    if (!provider || !address) return null;
+    return createWalletClient({
+      account: address,
+      chain: lasna,
+      transport: custom(provider),
+    }) as WalletClient<Transport, Chain, Account>;
+  }, [address]);
+
   const value = useMemo<WalletContextValue>(
     () => ({
       address,
@@ -159,12 +182,26 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       isConnecting,
       error,
       isSepolia: chainId === sepolia.id,
+      isLasna: chainId === lasna.id,
       connect,
       disconnect,
       switchToSepolia,
+      switchToLasna,
       getWalletClient,
+      getLasnaWalletClient,
     }),
-    [address, chainId, isConnecting, error, connect, disconnect, switchToSepolia, getWalletClient],
+    [
+      address,
+      chainId,
+      isConnecting,
+      error,
+      connect,
+      disconnect,
+      switchToSepolia,
+      switchToLasna,
+      getWalletClient,
+      getLasnaWalletClient,
+    ],
   );
 
   return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>;

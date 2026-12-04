@@ -16,6 +16,7 @@ import {
   Shield,
 } from "@/components/icons";
 import { formatAmount, formatDate, getLandingData, truncateHash } from "@/lib/landing";
+import { invalidCallerRejection } from "@/lib/rejection";
 
 export const dynamic = "force-dynamic";
 
@@ -406,19 +407,12 @@ export default async function HomePage() {
                     A real failure and recovery are public. Duplicate and invalid callbacks are rejected
                     on chain.
                   </p>
-                  <a
-                    href="https://github.com/Devendurance/solyn/blob/main/evidence/verification.md"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn-ghost"
-                  >
+                  <Link href="/evidence" className="btn btn-ghost">
                     Read the full evidence
                     <ArrowUpRight size={15} />
-                  </a>
+                  </Link>
                   <a
-                    href="https://github.com/Devendurance/solyn/blob/main/evidence/staging.json"
-                    target="_blank"
-                    rel="noreferrer"
+                    href="/evidence#v2"
                     className="hash-link"
                   >
                     V2 staging canary passed one cycle
@@ -466,6 +460,24 @@ export default async function HomePage() {
                     </div>
                   );
                 })}
+                <div className="evidence-row">
+                  <span className="mono" style={{ color: "var(--coral)" }}>
+                    Rejected
+                  </span>
+                  <span>
+                    <span style={{ display: "block", color: "var(--ivory)" }}>Direct EOA callback</span>
+                    <span className="chain">{invalidCallerRejection.reason}</span>
+                  </span>
+                  <a
+                    className="hash-link"
+                    href={invalidCallerRejection.explorer}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="View the rejected invalid caller transaction"
+                  >
+                    {truncateHash(invalidCallerRejection.transactionHash)}
+                  </a>
+                </div>
                 <div className="evidence-foot">
                   <span>Sepolia + Lasna</span>
                   <a
