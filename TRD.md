@@ -627,7 +627,7 @@ The evidence API returns a chain of records, not a single status field. The app 
 - Store the direct connection string in Vercel as `DATABASE_URL_UNPOOLED`.
 - Run migrations in a controlled job, not at request time.
 - Deploy the app to Vercel under the `solyn` project.
-- Configure the cron endpoint if the plan supports the required frequency. Otherwise use a GitHub Actions schedule or a local indexer for the demo.
+- Run the indexer from cron on the VPS every five minutes. The cron entry and wrapper live in `scripts/indexer-cron.sh`.
 
 ## 13. Observability
 

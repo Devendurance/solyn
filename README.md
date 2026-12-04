@@ -68,7 +68,7 @@ The backend is deployed at [https://solyn-liart.vercel.app](https://solyn-liart.
 - Evidence: `https://solyn-liart.vercel.app/api/evidence`
 - Config: `https://solyn-liart.vercel.app/api/config`
 
-A GitHub Action runs the indexer every five minutes. The on-chain automation does not depend on the API or the indexer.
+A cron job on the VPS runs the indexer every five minutes. The on-chain automation does not depend on the API or the indexer.
 
 ## Reliability evidence
 

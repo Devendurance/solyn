@@ -31,5 +31,5 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 ## Known issues
 
 - The deployment scripts are a working development path, not yet consolidated into one clean reproducible script.
-- The API is deployed to Vercel. The GitHub Action is scheduled every five minutes.
+- The API is deployed to Vercel. The VPS cron runs the indexer every five minutes.
 - The indexer is current as of the last manual run.
