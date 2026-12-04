@@ -70,6 +70,14 @@ imagery/
   hero-ribbon-preview.jpg      dark background preview
   footer-engraving.png         generated footer engraving
 
+exports/frontend/
+  landing-desktop-hero.png
+  landing-desktop-full.png
+  landing-mobile-hero.png
+  app-desktop.png
+  app-mobile.png
+  new-target-desktop.png
+
 exports/figma/
   figma-brand-cover.png
   figma-brand-identity.png
