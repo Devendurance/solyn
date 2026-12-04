@@ -1,6 +1,6 @@
 export const stagingCanary = {
   status: "passed",
-  note: "Separate V2 staging canary. Live demo still uses V1. The target was paused after one compressed cycle.",
+  note: "Separate V2 staging canary. The live app uses the live V2 vault. This staging target was paused after one compressed cycle.",
   contracts: {
     vault: "0xa6c493a2c33d622a401662b5682ab63f837207c5",
     reactive: "0x45c99212476cdecf89ab6843dc579e76ea31457b",

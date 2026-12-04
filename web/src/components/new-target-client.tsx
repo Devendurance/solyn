@@ -699,12 +699,12 @@ export function NewTargetClient() {
                 <div className="notice" style={{ flexDirection: "column", alignItems: "stretch", gap: 8 }}>
                   <div className="row" style={{ justifyContent: "space-between" }}>
                     <strong style={{ fontSize: 13, color: "var(--ink)" }}>Reference coverage policy</strong>
-                    <span className="chip chip-light chip-warn">120 second term</span>
+                    <span className="chip chip-light chip-warn">{policyInfo ? Number(policyInfo.term) : 300} second term</span>
                   </div>
                   <p>
-                    This is the live reference policy contract. It is a compressed demo: the term is 120
-                    seconds, so you can watch a full renewal in the app. The premium and grace are read
-                    from chain.
+                    This is the live reference policy contract. It is a compressed demo: the term is{" "}
+                    {policyInfo ? Number(policyInfo.term) : 300} seconds, so you can watch a full renewal
+                    in the app. The premium and grace are read from chain.
                   </p>
                   {policyInfo ? (
                     <div className="detail-metrics" style={{ marginTop: 4 }}>
