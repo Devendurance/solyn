@@ -2,7 +2,7 @@
 
 ## What we are doing
 
-Solyn is live on testnet. Contracts, live loops, indexer, database and API work. The brand system, logo and landing design are complete in Figma. The app frontend is next.
+Solyn is live on testnet. Contracts, live loops, indexer, database and API work. The responsive frontend is built and deployed, with wallet connect, target dashboard and create-target flows.
 
 ## Done
 
@@ -13,6 +13,9 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 - Deployed a separate V2 staging vault and scheduler. One full renewal cycle confirmed, then paused to conserve funds.
 - Built the brand system, logo, landing design and Figma file. Added `DESIGN.md`, `brand/` and `solyn-brand-kit.zip`.
 - Added a five-screen mobile flow at 390 px: hero, problem, solution, proof and footer. Added the `Mobile / Flow` board in Figma and mobile screenshots in the brand kit.
+- Built the Next.js frontend: landing page, target dashboard, create ENS and policy flows, wallet connect, direct-chain writes, Lenis smooth scroll and reveal-on-scroll.
+- Added custom icons, a skip link, responsive checks at 320, 390, 768 and 1440, and 23 web tests.
+- Deployed the frontend to `https://trysolyn.vercel.app`.
 - Changed the production alias to `https://trysolyn.vercel.app`.
 - Deployed SolynVault, SolynReactive, SolynENSv2Adapter, CarePolicy and EthReserve.
 - Renewed three ENSv2 names and the coverage policy through Reactive Lasna.
@@ -22,15 +25,15 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 
 ## Next
 
-1. Get the user's approval on the Figma direction and the font substitution.
-2. Build the landing page and app shell in Next.js from `DESIGN.md`.
-3. Wire wallet connect, target creation, deposits, pause, cancel and withdraw.
-4. Complete the demo video and final judging audit.
+1. Review the live frontend on desktop and mobile.
+2. Run one real wallet-signed create or deposit flow on the deployed app.
+3. Record the demo video and capture the final screenshots.
+4. Final judging audit of README, evidence and claims.
 5. DoraHacks submission.
 
 ## Blockers
 
-- Frontend code is waiting for design approval. The design system and Figma mockup are complete.
+- The production font files (Editorial New, Satoshi) are not in the repository. The app uses Instrument Serif and DM Sans.
 - Sepolia has about 0.99 ETH. Lasna gas is low at about 0.15 lREACT. The staging reactive reserve holds about 0.14 lREACT.
 - Neon project is temporary and expires 2026-12-07. The user must claim it or supply a permanent Neon database.
 

@@ -130,6 +130,15 @@
 - Database changes use `db:generate` then `db:migrate`. Never use `drizzle push`.
 - Tests must cover the indexer mappings, API contracts, and failure states.
 
+## FRONTEND
+
+- Reads use the API read model. Writes go through the user's wallet. Never move funds from a server route.
+- The landing uses Lenis smooth scroll and reveal-on-scroll with a reduced-motion path.
+- Use the custom icon set in `web/src/components/icons.tsx`. Do not add emoji icons.
+- Buttons use inset highlights and soft neutral shadows. Do not use glow, hue gradients or gradient text.
+- Every action waits for a transaction receipt before it reports success.
+- Test the responsive layout at 320, 390, 768 and 1440 widths.
+
 ## SECURITY
 
 - Do not add admin powers that can move user funds.

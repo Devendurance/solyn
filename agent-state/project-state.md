@@ -39,6 +39,7 @@
 - Two policy renewals confirmed at 12:05:12 and 12:09:00 UTC.
 - Evidence files: `evidence/verification.md`, `evidence/loops.json`.
 - 80 Foundry tests pass, including invariants, an ENSv2 fork test, two-chain cases and 16 V2 scheduler tests. Targeted mutation test kills 8/8 security regressions.
+- 23 web tests pass. Frontend lint, typecheck and production build pass.
 - Backend typecheck, lint, tests and production build pass.
 - Neon database indexed with 15 reactive events, 16 vault events, 4 policy events.
 
@@ -53,11 +54,11 @@
 ## Status
 
 - Product, technical docs, contracts, live loops, indexer, database and API are working.
-- API deployed to Vercel: `https://trysolyn.vercel.app`.
+- API and frontend deployed to Vercel: `https://trysolyn.vercel.app`.
 - VPS cron indexes every five minutes, reconciles every fifteen minutes and runs the live canary four times an hour.
 - Live failure and recovery confirmed: insufficient balance, retry, top-up, successful renewal.
 - V2 scheduler is deployed to a separate staging canary and passed one full renewal cycle. The live demo still uses V1.
-- Brand system, logo, desktop landing design, mobile flow and Figma mockup are complete. App frontend is next.
+- Brand system, logo, desktop landing design, mobile flow, Figma mockup, responsive frontend and wallet flows are complete.
 - Final submission docs/video and frontend are next.
 
 ## Funding

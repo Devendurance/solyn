@@ -4,7 +4,7 @@ Solyn is a non-custodial renewal safety net for on-chain commitments that are ex
 
 The first targets are ENSv2 names and a reference on-chain coverage policy. A user funds a vault, sets a renewal window, and leaves it alone. A Reactive contract on Lasna owns the schedule and retry state machine. The vault renews the target on Sepolia, verifies the live expiry, and records the proof. If a renewal fails, Solyn retries through the grace period and shows exactly what needs to be fixed.
 
-Status: contracts, live loops, indexer and API are working on testnet. The brand system and landing design are complete in Figma. The app frontend is next. Testnet only.
+Status: contracts, live loops, indexer and API are working on testnet. The responsive frontend is built and connected to the read model and the wallet. Testnet only.
 
 ## Why
 
@@ -21,6 +21,9 @@ Solyn removes the manual dependency for renewable on-chain assets and makes ever
 - [AGENTS.md](AGENTS.md): operating rules.
 - [docs/testing.md](docs/testing.md): invariant, fork, two-chain and live testing layers.
 - [docs/security.md](docs/security.md): access-control matrix, invariants and known limitations.
+- [docs/frontend-architecture.md](docs/frontend-architecture.md): pages, data flow, wallet writes and create-target flows.
+- [docs/frontend-review.md](docs/frontend-review.md): design audit, responsive checks and validation evidence.
+- [ICONS.md](ICONS.md): the custom icon rules and sizes.
 - [DESIGN.md](DESIGN.md): approved design system, type, color, motion and build rules.
 - [brand/README.md](brand/README.md): logo rationale, asset map and usage notes.
 - [solyn-brand-kit.zip](solyn-brand-kit.zip): logo, imagery, Figma exports and reference files.
@@ -76,7 +79,7 @@ The V2 cron requested the callback at [0xc295…e8eb](https://lasna.reactscan.ne
 - Contracts: deployed and tested. 80 Foundry tests pass, including invariants, an ENSv2 fork test, two-chain cases and the V2 scheduler suite. A targeted mutation test kills 8/8 security regressions.
 - V2 staging canary: one full renewal cycle confirmed on Sepolia and Lasna. The live demo still uses V1.
 - Backend: Next.js API, Drizzle schema, Neon database and bidirectional indexer working.
-- Frontend: design system and landing design complete in Figma. The app UI is next.
+- Frontend: responsive landing page, target dashboard and create-target flow. Wallet connect and direct-chain writes are wired.
 - Live evidence: three ENSv2 renewals and multiple policy renewals recorded, including a real failure and recovery.
 
 ## Live API
@@ -109,4 +112,22 @@ The chain is the source of truth. The database and API are a read model.
 
 The live testnet run includes a real failure and recovery. The policy target was deliberately underfunded, the vault rejected a renewal with `insufficient_balance`, the reactive contract scheduled a retry, the owner topped up, and the retry renewed the policy. The full sequence is in [evidence/verification.md](evidence/verification.md).
 
-The frontend implementation is the next checkpoint. `DESIGN.md` and the Figma file are the source of truth.
+## Frontend
+
+The app is live at [https://trysolyn.vercel.app](https://trysolyn.vercel.app).
+
+- `/` is the landing page. It reads proof from the database and falls back to the committed live evidence if the database is unavailable.
+- `/app` is the target dashboard. It shows the read model, the live chain state, deposits, withdrawals, pause, resume and cancel.
+- `/app/new` creates an ENSv2 target or a reference coverage policy target.
+- Wallet writes go directly from the browser to Sepolia. The API never moves funds.
+- Lenis provides smooth scroll on the landing page. Sections reveal on scroll with a reduced-motion path.
+- The icon set is custom and documented in [ICONS.md](ICONS.md).
+
+Run it locally:
+
+```bash
+cd web
+pnpm dev
+```
+
+The V2 scheduler is deployed to a separate staging canary and passed one full renewal cycle. The live demo still uses V1. Do not present the staging canary as the production scheduler.

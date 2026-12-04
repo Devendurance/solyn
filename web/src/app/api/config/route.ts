@@ -27,7 +27,8 @@ export async function GET() {
       ens: true,
       policy: true,
       indexer: true,
-      frontend: false,
+      frontend: true,
+      v2Staging: true,
     },
   });
 }

@@ -36,6 +36,10 @@
 - Cron10 burns lREACT quickly. Use Cron100 for unattended operation.
 - The reactive contract's own `balance` can be zero while `SYSTEM.reserves` holds the credit. Read both.
 - The indexer must process the reactive contract before the vault so `CheckRequested` events can link to `Renewed` callbacks. Reactive event row IDs use the Sepolia vault address, not the Lasna reactive address.
+- Frontend reads use `/api/*`. Writes go through the user's injected wallet. Never move funds in a server route.
+- Landing motion uses Lenis plus IntersectionObserver reveals. Both are disabled under `prefers-reduced-motion`.
+- Use the custom icons in `web/src/components/icons.tsx`. Do not add emoji or a second icon set.
+- The app uses Instrument Serif and DM Sans as open stand-ins for Editorial New and Satoshi.
 - The vault supports multiple ERC20 assets. Do not restrict deposits to Aave USDC.
 - The indexer's target balance starts at zero and is updated by `Deposited`. Do not seed it from the live vault balance, or the deposit event will double count.
 - Public RPCs are load balanced and can lag by a block. Add a small delay or retry after a deployment transaction before simulating the next call.

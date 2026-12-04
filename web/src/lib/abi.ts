@@ -110,3 +110,34 @@ export const payerAbi = parseAbi([
   "function debt(address account) view returns (uint256)",
   "function reserves(address account) view returns (uint256)",
 ]);
+
+export const vaultWriteAbi = parseAbi([
+  "function addTarget(address adapter, bytes32 targetKey, address asset, uint256 renewalWindow, uint256 renewalDuration, uint256 minRenewalInterval, uint256 gracePeriod, uint256 maxCost, bytes data, address guardian) payable returns (uint256)",
+  "function deposit(uint256 targetId, uint256 amount)",
+  "function depositETH(uint256 targetId) payable",
+  "function withdraw(uint256 targetId, uint256 amount)",
+  "function pause(uint256 targetId)",
+  "function resume(uint256 targetId)",
+  "function cancel(uint256 targetId)",
+  "function targetCount() view returns (uint256)",
+]);
+
+export const erc20WriteAbi = parseAbi([
+  "function approve(address spender, uint256 amount) returns (bool)",
+  "function allowance(address owner, address spender) view returns (uint256)",
+  "function balanceOf(address account) view returns (uint256)",
+  "function decimals() view returns (uint8)",
+  "function symbol() view returns (string)",
+]);
+
+export const policyWriteAbi = parseAbi([
+  "function purchase() returns (bytes32)",
+  "function PREMIUM() view returns (uint256)",
+  "function TERM() view returns (uint256)",
+  "function GRACE_PERIOD() view returns (uint256)",
+  "function coverageLabel() view returns (string)",
+]);
+
+export const faucetAbi = parseAbi(["function mint(address token, address to, uint256 amount)"]);
+
+export const ensTokenFaucetAbi = parseAbi(["function mint(address to, uint256 amount)"]);
