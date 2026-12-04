@@ -200,7 +200,7 @@ export function DashboardClient() {
     const active = targets.filter((target) => target.active && !target.cancelled).length;
     const attention = targets.filter((target) => {
       const status = statusFor(target).label;
-      return status === "Renewal due" || status === "In grace" || status === "Lapsed";
+      return status === "In grace" || status === "Lapsed" || status === "At risk" || status === "Retrying";
     }).length;
     const nextTarget =
       [...targets]
