@@ -24,6 +24,8 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 - Balanced the evidence page to the latest four steps per target and added `?target=` deep links to the full trail in the app.
 - Redeployed production twice after the evidence and polish changes. Latest deployment: `solyn-j6ebm6dpo-endy-s-winning-szn.vercel.app`.
 - Migrated the live app to a new V2 vault and V2 scheduler. The three ENS targets moved with their balances, a fresh policy is renewing every 300 seconds, and the first V2 renewal is public.
+- Recorded a real wallet-signed 0.5 USDC deposit on V2 target 2 (4.986299 to 5.486299) and refreshed the screenshots.
+- Fixed the Vercel Git build by setting the project root directory to `web`. Latest production deployment: `solyn-hiz48vggi-endy-s-winning-szn.vercel.app` (commit `7d2d6f9`).
 - Kept the V1 targets as `V1 archive` records in `/evidence`. `/api/targets` filters to the current V2 vault by default.
 - Changed the production alias to `https://trysolyn.vercel.app`.
 - Deployed SolynVault, SolynReactive, SolynENSv2Adapter, CarePolicy and EthReserve.
@@ -34,11 +36,10 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 
 ## Next
 
-1. Deploy the archive-aware frontend and the new V2 env vars to production.
-2. Review the V2 signed deposit evidence and the V1 archive in the live app.
-3. Record the demo video and capture the final screenshots.
-4. Final judging audit of README, evidence and claims.
-5. DoraHacks submission.
+1. Record the demo video.
+2. Final judging audit of README, evidence and claims.
+3. DoraHacks submission.
+4. The user's own wallet-signed create or deposit on the deployed app.
 
 ## Blockers
 
@@ -46,7 +47,7 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 - The old Neon project `solyn` (endpoint `ep-falling-sunset-bd2inws4`) is stale. The app, local `.env.local` and VPS indexer use `solyn-live`. Delete the old project after approval.
 - The live V2 policy uses a compressed 300 second term. A natural-term V2 run is still a production gate.
 - The V1 reactive reserve, about 3.76 lREACT, is stranded because the V1 contract has no withdraw function. It is testnet only.
-- The old Neon project `solyn` is stale and unused. The live project is `solyn-live`.
+- The old Neon project `solyn` is stale and unused. The live project is `solyn-live`. Deletion is pending user approval.
 - Sepolia has about 0.99 ETH. Lasna gas is low at about 0.15 lREACT. The staging reactive reserve holds about 0.14 lREACT.
 - The live database is the Neon project `solyn-live` (`muddy-tooth-24128999`), endpoint `ep-shiny-meadow-bduen4aa`. The older `solyn` project (`lucky-star-43775296`) is stale and unused. There is no 2026-12-07 expiry. Both projects belong to the Neon org `org-damp-morning-20232305`.
 

@@ -45,7 +45,7 @@
 - Evidence files: `evidence/verification.md`, `evidence/loops.json`, `evidence/rejections.json`, `evidence/latency.json`, `evidence/api-latency.json`, `evidence/e2e-signed-deposit.json`.
 - 80 Foundry tests pass, including invariants, an ENSv2 fork test, two-chain cases and 16 V2 scheduler tests. Targeted mutation test kills 8/8 security regressions.
 - 25 web tests and 8 Playwright smoke tests pass. Frontend lint, typecheck and production build pass.
-- A real wallet-signed deposit through the deployed V2 app moved the target balance from 4.986299 to 5.486299 ENS test USDC.
+- A real wallet-signed deposit through the deployed V2 app moved the target balance from 4.986299 to 5.486299 ENS test USDC. The policy target was topped up to 51 USDC for the live demo.
 - Full-loop latency: median 12s, p95 21s across 11 samples. API p95: 68ms list, 384ms detail.
 - All live and staging contracts verified on Sourcify.
 - `/evidence` shows the latest four steps per target, the V1 archive, the rejection record, the live V2 cutover, the earlier V2 canary and deep links to the full trail in `/app?target=...`.
@@ -63,7 +63,7 @@
 ## Status
 
 - Product, technical docs, contracts, live loops, indexer, database and API are working.
-- API and frontend deployed to Vercel: `https://trysolyn.vercel.app`. Latest production deployment: `solyn-j6ebm6dpo-endy-s-winning-szn.vercel.app`.
+- API and frontend deployed to Vercel: `https://trysolyn.vercel.app`. Latest production deployment: `solyn-hiz48vggi-endy-s-winning-szn.vercel.app` (commit `7d2d6f9`).
 - Live database: Neon project `solyn-live` (`muddy-tooth-24128999`), endpoint `ep-shiny-meadow-bduen4aa`, org `org-damp-morning-20232305`. The older `solyn` project is unused.
 - VPS cron indexes every five minutes, reconciles every fifteen minutes and runs the live canary four times an hour.
 - Live failure and recovery confirmed: insufficient balance, retry, top-up, successful renewal.
