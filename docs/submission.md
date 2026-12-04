@@ -139,4 +139,8 @@ Narration: "Solyn is testnet only, unaudited, and non-custodial. The contracts, 
 
 ## Operational note before the video
 
-The live V2 policy target has a 300 second term and is funded with test USDC. It will keep renewing for a few hours, then it will run out and show a failed state. Record the video while it is active. After the video, pause the policy target and label the cycle complete, or top up the target and the Lasna reserve for a longer run. Do not leave it to lapse during the judging period.
+The live V2 policy target has a 300 second term and is funded with test USDC. At the last check it had 29 USDC and the Lasna reserve had 3.24 lREACT. The policy spends about 12 USDC per hour and the reserve spends about 0.97 lREACT per hour. That is roughly 2.4 hours of policy balance and 3.3 hours of reserve.
+
+For 24 hours of live demo, top up the policy target by about 300 USDC and the Lasna reserve by about 20 lREACT. For the full judging period, the policy would need about 4,050 USDC and the reserve about 330 lREACT. The reserve is the real constraint, not the USDC.
+
+Record the video now. After the video, pause the policy target and label the cycle complete, or fund the 24 hour buffer. Do not let it lapse during judging.

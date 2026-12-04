@@ -86,6 +86,19 @@ E2E_DEPOSIT_AMOUNT=0.5 pnpm e2e:signed
 
 The script opens the deployed app, connects a local EIP-1193 shim backed by the deployer key, selects a live ENS target and deposits 0.5 ENS test USDC through the app UI. It waits for the approval and deposit receipts, then writes `evidence/e2e-signed-deposit.json` and a screenshot. The key is read from `.keys/deployer.key` and is never placed in the browser page. This spends testnet funds. Do not run it in CI.
 
+## Production alias
+
+`trysolyn.vercel.app` is a pinned Vercel alias, not the project's default production domain. `.github/workflows/alias.yml` runs when Vercel reports a successful status for `main`, finds the matching production deployment and reassigns the alias.
+
+One-time setup: add a `VERCEL_TOKEN` repository secret with access to the `endy-s-winning-szn` scope. Without the secret the workflow skips and the alias stays unchanged.
+
+Manual fallback:
+
+```bash
+cd web
+vercel alias set <deployment-url> trysolyn.vercel.app
+```
+
 ## Source verification
 
 Run:

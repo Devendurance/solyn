@@ -47,7 +47,7 @@
 - The V2 staging reserve was topped up after the canary. The live dashboard is V2.
 - The live database is the Neon project `solyn-live` (`muddy-tooth-24128999`), endpoint `ep-shiny-meadow-bduen4aa`. The older `solyn` project (`lucky-star-43775296`) is stale. Do not point the app at the old project.
 - The live app uses the V2 vault `0x922e...d949` and V2 reactive `0x7304...d32b`. The V1 vault `0xb94f...f044` is the archive.
-- `trysolyn.vercel.app` is a pinned alias. Reassign it after each production deployment.
+- `trysolyn.vercel.app` is a pinned alias. `.github/workflows/alias.yml` reassigns it after a successful Vercel status on `main` when the `VERCEL_TOKEN` repo secret is set. Manual fallback: `vercel alias set <deployment> trysolyn.vercel.app`.
 - `/api/targets` returns current-vault targets only. Use `?includeArchived=1` for the V1 archive.
 - The V1 reactive reserve is stranded because `SolynReactive` has no withdraw function. Do not promise to recover it.
 - The vault supports multiple ERC20 assets. Do not restrict deposits to Aave USDC.
