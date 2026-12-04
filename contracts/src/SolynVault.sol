@@ -101,7 +101,7 @@ contract SolynVault is AbstractCallback, ReentrancyGuard, ISolynVault {
     ) external payable nonReentrant returns (uint256 targetId) {
         if (!allowedAdapters[adapter]) revert AdapterNotAllowed();
         if (targetKey == bytes32(0)) revert InvalidTarget();
-        if (asset != address(0) && asset != USDC) revert AssetNotSupported();
+        if (asset != address(0) && asset.code.length == 0) revert AssetNotSupported();
         if (
             renewalWindow == 0 || renewalDuration == 0 || gracePeriod == 0 || maxCost == 0
                 || minRenewalInterval > renewalDuration
@@ -141,6 +141,7 @@ contract SolynVault is AbstractCallback, ReentrancyGuard, ISolynVault {
 
         if (msg.value > 0) {
             ETH_RESERVE.deposit{ value: msg.value }(targetId);
+            emit Deposited(targetId, msg.sender, address(0), msg.value);
         }
 
         emit TargetAdded(
@@ -163,12 +164,12 @@ contract SolynVault is AbstractCallback, ReentrancyGuard, ISolynVault {
     function deposit(uint256 targetId, uint256 amount) external nonReentrant {
         Target storage t = _target(targetId);
         if (amount == 0) revert ZeroAmount();
-        if (t.asset != USDC) revert AssetNotSupported();
+        if (t.asset == address(0)) revert AssetNotSupported();
 
-        IERC20(USDC).safeTransferFrom(msg.sender, address(this), amount);
+        IERC20(t.asset).safeTransferFrom(msg.sender, address(this), amount);
         t.balance += amount;
 
-        emit Deposited(targetId, msg.sender, USDC, amount);
+        emit Deposited(targetId, msg.sender, t.asset, amount);
     }
 
     /// @notice Adds ETH to a target. Anyone may top up a target.

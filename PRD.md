@@ -14,7 +14,7 @@ A user adds a renewable target, such as an ENS name or an on-chain coverage poli
 
 The launch product supports two target types:
 
-1. ENS names on Ethereum Sepolia. This is the real external integration and the proof that Solyn can renew a live on-chain asset.
+1. ENSv2 names on Ethereum Sepolia through the current ETHRegistrar and ETHRegistry. This is the real external integration and the proof that Solyn can renew a live on-chain asset.
 2. A reference on-chain coverage policy on Ethereum Sepolia. This is a real renewable service with a USDC premium, a coverage period, and a grace period. It carries the high-stakes story and gives the demo a short, observable renewal cycle.
 
 The same vault and reactive engine support any future target that implements the `IRenewable` interface.
@@ -143,8 +143,8 @@ An insurer, subscription service, or name registrar wants customers to keep thei
 ### 6.1 Add an ENS name
 
 1. Connect a wallet on Ethereum Sepolia.
-2. Enter an ENS name.
-3. Solyn reads the name owner and expiry from ENS.
+2. Enter an ENSv2 name.
+3. Solyn reads the registry token, owner and expiry from the ENSv2 ETHRegistry.
 4. Solyn rejects the name if the connected wallet is not the owner.
 5. The user sets the renewal window, duration, minimum renewal interval, and maximum cost.
 6. The user deposits ETH into the target vault.
@@ -203,7 +203,7 @@ An insurer, subscription service, or name registrar wants customers to keep thei
 
 ### 7.2 ENS targets
 
-- FR-10: The app resolves the ENS name owner and expiry from Sepolia.
+- FR-10: The app resolves the ENSv2 registry token, owner and expiry from Sepolia.
 - FR-11: The vault verifies the target owner matches the configured owner before renewal.
 - FR-12: The vault renews through the ENS controller with the exact quoted cost.
 - FR-13: The vault never takes ownership of the ENS name.
@@ -285,7 +285,7 @@ The on-chain state and the derived UI state must agree. If they disagree, the ch
 
 ### AC-01 Normal ENS renewal
 
-Given an owned ENS name inside its renewal window, a funded target, a funded callback reserve, and an active Reactive contract, when the cron tick fires, then a real callback renews the name, the ENS expiry increases, the vault stores the new expiry, and the evidence timeline links the ENS transaction, the Reactive transaction, and the callback transaction.
+Given an owned ENSv2 name inside its renewal window, a funded target, a funded callback reserve, and an active Reactive contract, when the cron tick fires, then a real callback renews the name through the ETHRegistrar, the ETHRegistry expiry increases, the vault stores the new expiry, and the evidence timeline links the ENS transaction, the Reactive transaction, and the callback transaction.
 
 ### AC-02 Normal policy renewal
 
@@ -366,7 +366,7 @@ Given any renewal row in the API, when a judge opens the linked transactions, th
 
 | Risk | Mitigation |
 |---|---|
-| ENS Sepolia controller ABI or addresses change | Verify against the current ENS deployment before deploy. Keep the adapter isolated. Use the reference policy as a fallback live target. |
+| ENSv2 registrar or registry behavior changes | Verify against the current ENSv2 deployment before deploy. Keep the adapter isolated. Use the reference policy as a fallback live target. |
 | ENS minimum renewal is 28 days | Use a compressed demo window with a minimum renewal interval. Label it. Test the full countdown logic with a mock clock. |
 | Sepolia funding arrives late | Build and test contracts against local mocks. Deploy as soon as funds arrive. |
 | Reactive callback fees or REACT run out | Show both reserves. Add top-up flows. Keep a buffer. |

@@ -2,9 +2,9 @@
 
 Solyn is a non-custodial renewal safety net for on-chain commitments that are expensive or impossible to replace.
 
-The first targets are ENS names and a reference on-chain coverage policy. A user funds a vault, sets a renewal window, and leaves it alone. A Reactive contract on Lasna owns the schedule and retry state machine. The vault renews the target on Sepolia, verifies the live expiry, and records the proof. If a renewal fails, Solyn retries through the grace period and shows exactly what needs to be fixed.
+The first targets are ENSv2 names and a reference on-chain coverage policy. A user funds a vault, sets a renewal window, and leaves it alone. A Reactive contract on Lasna owns the schedule and retry state machine. The vault renews the target on Sepolia, verifies the live expiry, and records the proof. If a renewal fails, Solyn retries through the grace period and shows exactly what needs to be fixed.
 
-Status: build in progress. Testnet only.
+Status: contracts, live loops, indexer and API are working on testnet. Frontend is paused for design input. Testnet only.
 
 ## Why
 
@@ -37,12 +37,26 @@ agent-state/  session state
 - Settlement: Ethereum Sepolia, chain ID 11155111.
 - Automation: Reactive Lasna, chain ID 5318007.
 
+## Live testnet deployment
+
+| Contract | Address |
+|---|---|
+| SolynVault (Sepolia) | `0xb94f900f2a025078e759799d6b35c33d1543f044` |
+| SolynReactive (Lasna) | `0x2d7f8dbe6b70c1ed59c0958f0df2c00419a29974` |
+| SolynENSv2Adapter (Sepolia) | `0x042e43a3af79dfee0baf730087514b9f82ae1e96` |
+| CarePolicy (Sepolia) | `0x6a947b418493688ab24d348b691fdf5196cb541a` |
+| EthReserve (Sepolia) | `0x417332f25f55f5996cb1fe3ca9a655b42573da78` |
+| ENSv2 ETHRegistrar | `0xabe76f6c8dfced81aa5a2bb8034202a7136b94ca` |
+| ENSv2 ETHRegistry | `0x657ea849311d3d5823348dded7c2aaafb3ede09e` |
+
+The deployed contracts renewed three ENSv2 names and the demo coverage policy through Reactive Lasna. See [evidence/verification.md](evidence/verification.md) for the loop table and [evidence/loops.json](evidence/loops.json) for the full transaction hashes.
+
 ## Build status
 
 - Product and technical docs: complete draft.
-- Contracts: not started.
-- Backend: not started.
-- Frontend: paused for design input.
-- Live evidence: none yet.
+- Contracts: deployed and tested. 57 Foundry tests pass.
+- Backend: Next.js API, Drizzle schema, Neon database and bidirectional indexer working.
+- Frontend: paused until DESIGN.md is updated.
+- Live evidence: three ENSv2 renewals and two policy renewals recorded.
 
-No transaction hashes or contract addresses will be published until they are real and verified on-chain.
+The current API is a local backend instance. The production Vercel deployment and the frontend are the next checkpoints.

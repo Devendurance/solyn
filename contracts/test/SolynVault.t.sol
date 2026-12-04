@@ -13,9 +13,11 @@ import { MockCallbackProxy } from "./mocks/MockCallbackProxy.sol";
 
 contract SolynVaultTest is Test {
     MockERC20 internal usdc;
+    MockERC20 internal ensUsdc;
     EthReserve internal reserve;
     MockRenewable internal ethTarget;
     MockRenewable internal usdcTarget;
+    MockRenewable internal ensTarget;
     MockCallbackProxy internal proxy;
     SolynVault internal vault;
 
@@ -32,15 +34,18 @@ contract SolynVaultTest is Test {
 
     function setUp() public {
         usdc = new MockERC20("USD Coin", "USDC");
+        ensUsdc = new MockERC20("ENS USD Coin", "USDC");
         reserve = new EthReserve();
         proxy = new MockCallbackProxy();
 
         ethTarget = new MockRenewable(address(0), ETH_COST, block.timestamp + 30 days, address(this));
         usdcTarget = new MockRenewable(address(usdc), USDC_COST, block.timestamp + 30 days, address(this));
+        ensTarget = new MockRenewable(address(ensUsdc), 2e6, block.timestamp + 30 days, address(this));
 
-        address[] memory adapters = new address[](2);
+        address[] memory adapters = new address[](3);
         adapters[0] = address(ethTarget);
         adapters[1] = address(usdcTarget);
+        adapters[2] = address(ensTarget);
 
         vault = new SolynVault(IPayable(payable(address(proxy))), REACTIVE, address(usdc), address(reserve), adapters);
         reserve.setVault(address(vault));
@@ -48,6 +53,8 @@ contract SolynVaultTest is Test {
         vm.deal(address(this), 100 ether);
         usdc.mint(address(this), 100e6);
         usdc.approve(address(vault), type(uint256).max);
+        ensUsdc.mint(address(this), 100e6);
+        ensUsdc.approve(address(vault), type(uint256).max);
     }
 
     function _addEthTarget(uint256 value) internal returns (uint256 id) {
@@ -79,6 +86,24 @@ contract SolynVaultTest is Test {
         assertGt(vault.targetExpiry(id), oldExpiry);
         assertEq(vault.targetBalance(id), 1 ether - ETH_COST);
         assertEq(reserve.balanceOf(id), 1 ether - ETH_COST);
+    }
+
+    function testAddAndRenewSecondErc20() public {
+        uint256 id = vault.addTarget(
+            address(ensTarget), KEY_2, address(ensUsdc), 30 days, 30 days, 29 days, 7 days, 2e6, "", GUARDIAN
+        );
+        vault.deposit(id, 10e6);
+        uint256 oldExpiry = vault.targetExpiry(id);
+
+        vm.prank(address(proxy));
+        vault.checkAndRenew(REACTIVE, id);
+
+        assertEq(ensTarget.renewCount(), 1);
+        assertEq(ensTarget.lastPaid(), 2e6);
+        assertGt(vault.targetExpiry(id), oldExpiry);
+        assertEq(vault.targetBalance(id), 8e6);
+        assertEq(ensUsdc.balanceOf(address(ensTarget)), 2e6);
+        assertEq(usdc.balanceOf(address(ensTarget)), 0);
     }
 
     function testAddAndRenewUsdc() public {

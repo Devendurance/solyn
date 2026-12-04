@@ -40,3 +40,8 @@ build/
 Thumbs.db
 .idea/
 .vscode/
+.neon
+
+# Neon CLI project metadata
+.neon
+web/.neon

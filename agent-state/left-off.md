@@ -2,31 +2,36 @@
 
 ## What we are doing
 
-Building Solyn, a renewal safety net for ENS names and on-chain coverage policies. Backend first. Frontend paused until `DESIGN.md` is updated.
+Solyn is live on testnet. Contracts, live loops, indexer, database and API work. The frontend is paused until the user updates `DESIGN.md`.
 
 ## Done
 
 - Locked product direction and name.
-- Wrote PRD, TRD, architecture, project plan, AGENTS, and design placeholder.
-- Created agent state files.
-- Generated testnet deployer wallet and stored the key locally.
+- Wrote PRD, TRD, architecture, project plan, AGENTS and design placeholder.
+- Built and tested 57 Foundry tests, including ENSv2, multi-asset vault and full loop tests.
+- Deployed SolynVault, SolynReactive, SolynENSv2Adapter, CarePolicy and EthReserve.
+- Renewed three ENSv2 names and the coverage policy through Reactive Lasna.
+- Built Next.js API, Drizzle schema, Neon database and two-way event indexer.
+- Indexed live events and served target state, health and evidence.
+- Wrote `evidence/verification.md` and `evidence/loops.json`.
 
 ## Next
 
-1. Initialize git and create the public repository.
-2. Commit and push the docs.
-3. Scaffold contracts and vendor the Reactive Omni library.
-4. Implement the vault, reactive contract, adapters, and mocks.
-5. Run local tests.
+1. Commit and push the contracts, backend, deployments and evidence.
+2. Deploy the API to Vercel and configure the indexer schedule.
+3. Pause for the user to update `DESIGN.md`.
+4. Build the frontend against the API and live chain reads.
+5. Complete the README, verification guide and demo video.
+6. Final judging audit and DoraHacks submission.
 
 ## Blockers
 
-- Sepolia ETH has not been sent yet. Address `0x5424A9849Dd1C8Fbc2328b81942C9477ae979A90` on Ethereum Sepolia. 0.2 SepETH recommended.
-- Neon and Vercel access still need to be verified.
-- Frontend deliberately paused.
+- Frontend is intentionally paused pending `DESIGN.md`.
+- Sepolia ETH is low after deployment. More may be needed for a redeploy or extended live demo.
+- Neon project is temporary and expires 2026-12-07. The user must claim it or supply a permanent Neon database.
 
 ## Known issues
 
-- The architecture diagram has one typo in a Mermaid state name that needs fixing.
-- The exact ENS base registrar and name wrapper addresses must be verified before deployment.
-- The exact cron topic and callback gas limits must be verified against the current Reactive docs.
+- The deployment scripts are a working development path, not yet consolidated into one clean reproducible script.
+- The API is running locally. Vercel deployment is pending.
+- The indexer is run manually. A scheduled job is pending.

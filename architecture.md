@@ -16,9 +16,9 @@ User and app
     | add target, fund, pause, cancel
     v
 Ethereum Sepolia
-    SolynVault -----> ENSAdapter -----> ENS controller
+    SolynVault -----> SolynENSv2Adapter -----> ENSv2 registrar
          |                |
-         |                +-------------> ENS base registrar
+         |                +-------------> ENSv2 registry
          |
          +----------> CarePolicy (USDC premium)
 
@@ -80,7 +80,8 @@ The read layer is optional for execution. If it goes offline, the vault and Reac
 | `SolynVault` | Sepolia | Tracks per-target balances, stores rules, authenticates callbacks, verifies live state, executes renewals through adapters, emits canonical events. |
 | `EthReserve` | Sepolia | Holds ETH renewal funds separately from the vault's callback fee balance. Only the wired vault can deposit or withdraw. |
 | `SolynReactive` | Lasna | Subscribes to vault events and cron, tracks per-target renewal state, requests checks, schedules retries, stops on pause or cancel. |
-| `ENSAdapter` | Sepolia | Reads ENS expiry and owner, quotes the controller price, renews the name, returns the new expiry. |
+| `SolynENSv2Adapter` | Sepolia | Reads the ENSv2 registry token expiry and owner, quotes the registrar price, renews the name, returns the new expiry. |
+| `ENSAdapter` | Sepolia | Legacy ENSv1 adapter. Kept for v1 names where the v1 controller is authorized. |
 | `CarePolicy` | Sepolia | Reference renewable coverage policy with a USDC premium, coverage period, grace period, and renewal function. |
 | `IRenewable` | Sepolia | Shared interface for ENS and policy adapters. |
 | `MockSystem` | Test | Simulates Reactive system subscriptions and callback delivery for Foundry tests. |
@@ -96,7 +97,7 @@ Target
   owner              the wallet that controls the rule
   guardian           optional wallet that can deposit and pause
   adapter            allowlisted contract that knows how to renew
-  targetKey          ENS labelhash or policy ID
+  targetKey          ENSv2 registry token ID or policy ID
   asset              ETH or USDC
   expiry             live expiry from the target
   renewalWindow      how early to renew
@@ -227,28 +228,28 @@ A pause or cancel must take effect before an in-flight callback. The vault check
 
 ### 9.1 Target setup
 
-1. The app resolves the name owner and expiry from the ENS base registrar on Sepolia.
+1. The app resolves the ENSv2 name owner and expiry from the `ETHRegistry` on Sepolia.
 2. The user must be the owner.
-3. The app computes the labelhash `keccak256(bytes(label))` and ABI-encodes the label as `data`.
-4. The vault stores the labelhash, the label data, the renewal window, the duration, the minimum renewal interval, the grace period, and the maximum cost.
-5. The user deposits ETH.
+3. The app reads the registry token ID with `findTokenId(label)` and ABI-encodes the label as `data`.
+4. The vault stores the token ID, the label data, the renewal window, the duration, the minimum renewal interval, the grace period, and the maximum cost.
+5. The user deposits the ENS test USDC payment token.
 
 ### 9.2 Renewal
 
 1. The reactive contract requests `checkAndRenew`.
-2. The vault calls `ENSAdapter.expiryOf(labelhash)` and `ownerOf(labelhash)`.
-3. The vault calls `ENSAdapter.quote(labelhash, duration, data)`.
-4. The adapter computes the cost with `ETHRegistrarController.rentPrice(label, duration)`.
+2. The vault calls `SolynENSv2Adapter.expiryOf(tokenId)` and `ownerOf(tokenId)`.
+3. The vault calls `SolynENSv2Adapter.quote(tokenId, duration, data)`.
+4. The adapter verifies `ETHRegistry.findTokenId(label) == tokenId` and quotes `ETHRegistrar.getRenewPrice(label, duration, paymentToken)`.
 5. The vault checks the cost against `maxCost` and the balance.
-6. The vault calls `ENSAdapter.renew{value: cost}(labelhash, duration, data)`.
-7. The adapter calls `ETHRegistrarController.renew{value: cost}(label, duration, bytes32(0))`.
-8. The vault reads the new expiry from the base registrar and stores it.
+6. The vault approves the ENS test USDC and calls `SolynENSv2Adapter.renew(tokenId, duration, data)`.
+7. The adapter approves the registrar and calls `ETHRegistrar.renew(RenewData, paymentToken)`.
+8. The vault reads the new expiry from the `ETHRegistry` and stores it.
 
-The ENS controller allows anyone to renew a name. Solyn never receives the name NFT. If the user transfers the name, the vault stops on the next check because the owner no longer matches. The demo uses an unwrapped `.eth` name. Wrapped names need a wrapper-aware adapter and are P1.
+The `ETHRegistry` owner remains the user. Solyn never receives the name NFT. If the user transfers the name, the vault stops on the next check because the owner no longer matches.
 
-### 9.3 Demo timing
+ENSv2 enforces a minimum renewal duration of 28 days and a 28-day grace period. The live demo uses a compressed window that triggers one real renewal after setup and a minimum renewal interval that prevents repeated renewals. The app labels this configuration. The full countdown, grace, and retry logic is tested with a mock clock.
 
-ENS enforces a minimum renewal duration of 28 days. The live demo uses a compressed renewal window that triggers one real renewal immediately and a minimum renewal interval that prevents repeated renewals. The app labels this configuration. The full countdown, grace, and retry logic is tested with a mock clock.
+The legacy `ENSAdapter` remains for ENSv1 names. On Sepolia the v1 controller is not authorized after the ENSv2 migration, so it is not wired to the live vault.
 
 ## 10. Policy integration
 
@@ -396,7 +397,7 @@ flowchart LR
         USDC[Test USDC]
         VAULT[SolynVault]
         RESERVE[EthReserve]
-        ADAPTER[ENSAdapter]
+        ADAPTER[SolynENSv2Adapter]
         PROXY[Callback Proxy]
     end
     subgraph Lasna

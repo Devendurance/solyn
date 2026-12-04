@@ -3,7 +3,7 @@
 ## Product
 
 - Solyn is a non-custodial renewal safety net for on-chain commitments.
-- Launch targets: ENS names and a reference on-chain coverage policy.
+- Launch targets: ENSv2 names and a reference on-chain coverage policy.
 - Core promise: the user does not have to remember, and the system does not pretend a renewal happened when it did not.
 - Track: Reactive Omni Buildathon, Set It and Forget It.
 - Deadline: 2026-12-05 20:00 UTC.
@@ -11,33 +11,50 @@
 ## Architecture
 
 - Settlement and target layer: Ethereum Sepolia.
-- Automation layer: Reactive Lasna.
+- Automation layer: Reactive Lasna with Cron100.
 - Read layer: Next.js API, Drizzle, Neon Postgres, viem indexer.
-- Contracts: `SolynVault`, `SolynReactive`, `ENSAdapter`, `CarePolicy`, `IRenewable`.
-- The vault holds renewal funds and enforces live expiry, ownership, quote, balance, and maximum cost.
+- Contracts: `SolynVault`, `SolynReactive`, `SolynENSv2Adapter`, `CarePolicy`, `EthReserve`, legacy `ENSAdapter`.
+- The vault holds ETH in `EthReserve` and supports multiple ERC20 assets for policy and ENS renewals.
 - The reactive contract owns the schedule and retry state machine.
 - The indexer is read-only and cannot trigger renewals.
+
+## Live deployment
+
+- Vault: `0xb94f900f2a025078e759799d6b35c33d1543f044`
+- Reactive: `0x2d7f8dbe6b70c1ed59c0958f0df2c00419a29974`
+- ENSv2 adapter: `0x042e43a3af79dfee0baf730087514b9f82ae1e96`
+- Policy: `0x6a947b418493688ab24d348b691fdf5196cb541a`
+- EthReserve: `0x417332f25f55f5996cb1fe3ca9a655b42573da78`
+- ENSv2 registrar: `0xabe76f6c8dfced81aa5a2bb8034202a7136b94ca`
+- ENSv2 registry: `0x657ea849311d3d5823348dded7c2aaafb3ede09e`
+- ENSv2 payment token: `0x16f95d91dba7da3aca778ec053df0ff6c6a8aa8e`
+
+## Evidence
+
+- Three ENSv2 renewals confirmed at 12:07:12 UTC.
+- Two policy renewals confirmed at 12:05:12 and 12:09:00 UTC.
+- Evidence files: `evidence/verification.md`, `evidence/loops.json`.
+- 57 Foundry tests pass.
+- Backend typecheck, lint, tests and production build pass.
+- Neon database indexed with 15 reactive events, 16 vault events, 4 policy events.
 
 ## Decisions
 
 - Backend first. Frontend stays paused until the user updates `DESIGN.md`.
-- ENS is the real external integration. The care policy is a real reference service for the high-stakes story.
-- Demo timing uses compressed policy terms and a compressed ENS window because ENS requires a 28-day minimum renewal.
-- Sepolia only for settlement. No Base Sepolia dependency.
-- Testnet only. No mainnet funds.
+- ENSv2 is the live ENS integration. ENSv1 controller is not authorized on Sepolia.
+- Cron100 is the demo and production default.
+- The policy is a reference renewable service for the coverage story.
+- Testnet only.
 
 ## Status
 
-- Product direction locked.
-- PRD, TRD, architecture, project plan, AGENTS, and design placeholder written.
-- Repository initialized next.
-- Contracts not started.
-- Backend not started.
+- Product, technical docs, contracts, live loops, indexer, database and API are working.
 - Frontend paused by design.
+- Vercel deployment and final submission docs/video are next.
 
 ## Funding
 
-- Deployer address: `0x5424A9849Dd1C8Fbc2328b81942C9477ae979A90`.
-- Network: Ethereum Sepolia, chain ID 11155111.
-- Recommended amount: 0.2 SepETH.
-- Private key: local `.keys/deployer.key`, ignored by git, never printed.
+- Deployer: `0x5424A9849Dd1C8Fbc2328b81942C9477ae979A90`.
+- Private key: local `.keys/deployer.key`, ignored, never printed.
+- Reactive reserves: about 7.67 lREACT at last check.
+- Sepolia ETH is low after deployment. Fund more before a long demo or redeploy.

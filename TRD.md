@@ -53,6 +53,7 @@ Pin all dependency versions in lockfiles.
 │   │   ├── SolynReactive.sol
 │   │   ├── EthReserve.sol
 │   │   ├── adapters/ENSAdapter.sol
+│   │   ├── adapters/SolynENSv2Adapter.sol
 │   │   ├── targets/CarePolicy.sol
 │   │   ├── interfaces/IRenewable.sol
 │   │   └── interfaces/ISolynVault.sol
@@ -93,7 +94,10 @@ Pin all dependency versions in lockfiles.
 | Lasna faucet on Sepolia | `0x9b9BB25f1A81078C544C829c5EB7822d747Cf434` |
 | Test USDC on Sepolia | `0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8` |
 | Aave Sepolia faucet | `0xC959483DBa39aa9E78757139af0e9a2EDEb3f42D` |
-| ENS Sepolia controller | `0xfb3cE5D01e0f33f41DbB39035dB9745962F1f968` |
+| ENSv2 ETHRegistrar | `0xabe76f6c8dfced81aa5a2bb8034202a7136b94ca` |
+| ENSv2 ETHRegistry | `0x657ea849311d3d5823348dded7c2aaafb3ede09e` |
+| ENSv2 payment token | `0x16f95d91dba7da3aca778ec053df0ff6c6a8aa8e` |
+| ENSv1 controller (legacy) | `0xfb3cE5D01e0f33f41DbB39035dB9745962F1f968` |
 | ENS Sepolia base registrar | `0x57f1887a8bf19b14fc0df6fd9b2acc9af147ea85` |
 | ENS Sepolia registry | `0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e` |
 | ENS Sepolia public resolver | `0xE99638b40E4Fff0129D56f03b55b6bbC4BBE49b5` |
@@ -121,7 +125,7 @@ The `data` field carries adapter-specific parameters. For ENS, it carries the AB
 
 Responsibilities:
 
-- Track per-target balances. ETH renewal funds live in `EthReserve`; USDC renewal funds live in the vault.
+- Track per-target balances. ETH renewal funds live in `EthReserve`; ERC20 renewal funds live in the vault. The vault supports multiple ERC20 assets, including Aave test USDC for the policy and ENS test USDC for names.
 - Store target configuration and lifecycle.
 - Authenticate callbacks through both the callback proxy and the reactive sender.
 - Verify the target owner and live expiry.
@@ -302,22 +306,23 @@ Access control:
 - `coverDebt()` is public.
 - There is no admin function that can move user funds.
 
-### 5.4 `ENSAdapter`
+### 5.4 `SolynENSv2Adapter`
+
+The live ENS integration targets ENSv2 on Ethereum Sepolia.
 
 Responsibilities:
 
-- Verify the ENS labelhash. The target key is `keccak256(bytes(label))` for a `.eth` second-level name.
-- Read the expiry from the ENS base registrar with `nameExpires(uint256(labelhash))`.
-- Read the owner from the base registrar with `ownerOf(uint256(labelhash))`.
-- Quote the renewal cost from the ENS controller with `rentPrice(label, duration)`.
-- Renew the name with the exact quoted value through `renew(label, duration, bytes32(0))`.
-- Return the new expiry.
+- Read the name expiry from the ENSv2 `ETHRegistry` with `getExpiry(uint256 tokenId)`.
+- Read the name owner from the `ETHRegistry` with `getOwner(uint256 tokenId)`.
+- Quote the renewal price from the ENSv2 `ETHRegistrar` with `getRenewPrice(label, duration, paymentToken)`.
+- Pull the ENS test USDC payment token from the vault, approve the registrar, and call `renew(RenewData, paymentToken)`.
+- Return the new expiry from the registry.
 
-The adapter must reject a name whose `keccak256(bytes(label))` does not match `targetKey`. The `data` field carries the ABI-encoded label string.
+The target key is the `ETHRegistry` token ID. The `data` field carries the ABI-encoded label string. The adapter verifies that `ETHRegistry.findTokenId(label)` equals the target key before quoting or renewing. The vault target asset is the ENS test USDC configured at deployment.
 
-The demo uses an unwrapped `.eth` name on Sepolia. The base registrar owner is the user. Wrapped names require a wrapper-aware adapter and are P1.
+The legacy `ENSAdapter` remains in the repository for ENSv1 names. The Sepolia ENSv1 controller is no longer authorized after the ENSv2 migration, so the live demo uses ENSv2.
 
-The ENS controller's minimum renewal duration is 28 days. The demo config uses a renewal window that triggers a real renewal immediately after setup and a minimum renewal interval that prevents repeated renewals. The app labels this as a compressed demo configuration.
+The ENSv2 minimum registration and renewal duration is 28 days. The demo config uses a renewal window that triggers a real renewal immediately after setup and a minimum renewal interval that prevents repeated renewals. The app labels this as a compressed demo configuration.
 
 ### 5.5 `CarePolicy`
 
@@ -584,7 +589,7 @@ The evidence API returns a chain of records, not a single status field. The app 
 1. Verify network addresses.
 2. Deploy `SolynReactive` on Lasna with the Sepolia chain ID and cron topic.
 3. Deploy `EthReserve` on Sepolia.
-4. Deploy `ENSAdapter` and `CarePolicy` on Sepolia.
+4. Deploy `SolynENSv2Adapter` and `CarePolicy` on Sepolia.
 5. Deploy `SolynVault` on Sepolia with the callback proxy, reactive address, USDC address, `EthReserve`, and adapter allowlist.
 6. Call `EthReserve.setVault(vault)` once.
 7. Call `SolynReactive.setVault(vault)` once.
@@ -608,6 +613,10 @@ The evidence API returns a chain of records, not a single status field. The app 
 | `NEXT_PUBLIC_SEPOLIA_RPC_URL` | frontend | Later, public RPC only |
 | `NEXT_PUBLIC_LASNA_RPC_URL` | frontend | Later, public RPC only |
 | `NEXT_PUBLIC_VAULT_ADDRESS` | frontend | Later |
+| `ENS_V2_ADAPTER_ADDRESS` | backend, frontend | Later |
+| `ENS_V2_REGISTRAR_ADDRESS` | backend, frontend | Later |
+| `ENS_V2_REGISTRY_ADDRESS` | backend, frontend | Later |
+| `ENS_PAYMENT_TOKEN_ADDRESS` | backend, frontend | Later |
 | `NEXT_PUBLIC_REACTIVE_ADDRESS` | frontend | Later |
 
 ### 12.3 Vercel and Neon

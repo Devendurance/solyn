@@ -112,6 +112,9 @@
 - Callback methods must check both the callback proxy and the authorized reactive contract.
 - Every renewal action must be idempotent and bounded by the user's configured maximum cost.
 - The vault must never hold or transfer ownership of the user's ENS name. It only pays the renewal.
+- The live ENS target is ENSv2. Use `SolynENSv2Adapter` with the ETHRegistrar and ETHRegistry. The Sepolia ENSv1 controller is not authorized after the migration.
+- The vault supports multiple ERC20 assets per target. Do not restrict deposits to one token.
+- Use Cron100 for unattended operation. Cron10 is too expensive for a long-running demo.
 - Pause, cancel, withdraw, and emergency recovery must work without the automation.
 - Use checks-effects-interactions and a reentrancy guard. Use SafeERC20 for token transfers.
 

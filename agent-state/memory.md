@@ -8,10 +8,15 @@
 - Sepolia callback proxy: `0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4`.
 - Lasna L1 faucet on Sepolia: `0x9b9BB25f1A81078C544C829c5EB7822d747Cf434`, function `request(address)`.
 - Aave Sepolia faucet: `0xC959483DBa39aa9E78757139af0e9a2EDEb3f42D`, function `mint(token, to, amount)`.
-- Test USDC on Sepolia: `0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8`.
-- ENS Sepolia controller: `0xfb3cE5D01e0f33f41DbB39035dB9745962F1f968`.
-- ENS minimum registration and renewal duration: 28 days.
-- ENS grace period: 90 days for ENSv1 names, 28 days for ENSv2 names. Verify the target before relying on it.
+- Aave test USDC on Sepolia: `0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8`.
+- ENSv2 ETHRegistrar: `0xabe76f6c8dfced81aa5a2bb8034202a7136b94ca`.
+- ENSv2 ETHRegistry: `0x657ea849311d3d5823348dded7c2aaafb3ede09e`.
+- ENSv2 test payment token: `0x16f95d91dba7da3aca778ec053df0ff6c6a8aa8e`.
+- ENSv2 minimum register and renew duration: 28 days.
+- ENSv2 grace period: 28 days.
+- ENSv1 controller `0xfb3c...` exists but is not authorized on the base registrar. Do not use it for new Sepolia registrations.
+- The ENSv2 target key is the `ETHRegistry` token ID. The data field is `abi.encode(string label)`.
+- The ENSv2 registry methods are `findTokenId`, `findOwner`, `findExpiry`, `getExpiry(uint256)`, `getOwner(uint256)`.
 
 ## Conventions
 
@@ -26,14 +31,16 @@
 
 ## Gotchas
 
-- The ENS controller's `renew(string,uint256)` is payable and requires the exact or greater rent price.
-- The ENS `.eth` target key is the labelhash `keccak256(bytes(label))`, not the full namehash. The controller renews `label.eth` and the base registrar token ID is the labelhash.
-- The reactive contract's callback payload must reserve the first argument as an `address` placeholder. The proxy overwrites it with the reactive sender.
-- Callback fees are billed to the destination contract, not the reactive contract.
-- A contract in debt stops receiving reactive calls or callbacks. Show debt and reserves in the app.
-- The Reactive cron topics live on the legacy system address. Verify the current topic values before deployment.
-- Sepolia and Lasna use different RPCs and explorers.
-- Public RPCs may limit `getLogs` ranges. Chunk requests and persist the cursor.
+- The ENSv2 registrar `register` and `renew` take a payment token, not ETH. The adapter pulls the token from the vault.
+- The `ETHRegistry` `findTokenId(label)` returns the real token ID. The event `NameRegistered` tokenId is a different resource ID.
+- Cron10 burns lREACT quickly. Use Cron100 for unattended operation.
+- The reactive contract's own `balance` can be zero while `SYSTEM.reserves` holds the credit. Read both.
+- The indexer must process the reactive contract before the vault so `CheckRequested` events can link to `Renewed` callbacks. Reactive event row IDs use the Sepolia vault address, not the Lasna reactive address.
+- The vault supports multiple ERC20 assets. Do not restrict deposits to Aave USDC.
+- The indexer's target balance starts at zero and is updated by `Deposited`. Do not seed it from the live vault balance, or the deposit event will double count.
+- Public RPCs are load balanced and can lag by a block. Add a small delay or retry after a deployment transaction before simulating the next call.
+- Lasna transactions require a priority fee of at least 1 wei. Use `maxPriorityFeePerGas: 1n`.
+- The ENSv2 migration on Sepolia changed the controller and base registrar wiring. Verify the current registrar and registry before any new registration.
 
 ## Commands
 
@@ -43,6 +50,8 @@
 - `cd web && pnpm lint`
 - `cd web && pnpm typecheck`
 - `cd web && pnpm build`
+- `cd web && pnpm indexer`
+- `cd web && pnpm tsx scripts/collect-evidence.ts`
 
 ## Secrets
 

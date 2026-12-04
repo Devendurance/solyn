@@ -1,0 +1,53 @@
+# Solyn Live Evidence
+
+Generated: 2026-12-04T12:12:22.932Z
+
+Network: Ethereum Sepolia (11155111) and Reactive Lasna (5318007). Testnet only.
+
+## Contracts
+
+| Contract | Address |
+|---|---|
+| reactive | `0x2d7f8dbe6b70c1ed59c0958f0df2c00419a29974` |
+| vault | `0xb94f900f2a025078e759799d6b35c33d1543f044` |
+| reserve | `0x417332f25f55f5996cb1fe3ca9a655b42573da78` |
+| ensV2Adapter | `0x042e43a3af79dfee0baf730087514b9f82ae1e96` |
+| policy | `0x6a947b418493688ab24d348b691fdf5196cb541a` |
+| aaveUsdc | `0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8` |
+| ensPaymentToken | `0x16f95d91dba7da3aca778ec053df0ff6c6a8aa8e` |
+| ensV2Registrar | `0xabe76f6c8dfced81aa5a2bb8034202a7136b94ca` |
+| ensV2Registry | `0x657ea849311d3d5823348dded7c2aaafb3ede09e` |
+| callbackProxy | `0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4` |
+
+## Renewal loops
+
+| Target | Kind | Reactive check | Callback | Amount | Old expiry | New expiry | Reactive to callback |
+|---|---|---|---|---|---|---|---|
+| Coverage policy 000000 | policy | [0xe6c2d676...e718a5](https://lasna.reactscan.net/tx/0xe6c2d67673664080e6abf3750199468d2ad3b2bbcfdb06f7eaa8446df4e718a5) | [0xe3f2dc04...5ba7b5](https://sepolia.etherscan.io/tx/0xe3f2dc0496811c6eccb418bc7555e76375b4455cc2f220a426c8f129e95ba7b5) | 1000000 | 2026-12-04T12:07:12.000Z | 2026-12-04T12:11:00.000Z | 12s |
+| solyn-v2-101.eth | ens | [0x52cde5a5...5cefd6](https://lasna.reactscan.net/tx/0x52cde5a5b557a67466112e3af22e195a1cba77f88eef57e926e6c08d285cefd6) | [0x828e9415...f3f9d4](https://sepolia.etherscan.io/tx/0x828e94158656ecaed50b4a02966c24291b71140efc3bde8d10bf6ff94ff3f9d4) | 613701 | 2027-01-29T11:43:48.000Z | 2027-02-26T11:43:48.000Z | 12s |
+| solyn-v2-202.eth | ens | [0x52cde5a5...5cefd6](https://lasna.reactscan.net/tx/0x52cde5a5b557a67466112e3af22e195a1cba77f88eef57e926e6c08d285cefd6) | [0x2aaa6648...df1a4f](https://sepolia.etherscan.io/tx/0x2aaa66480341ab92543cdf4fc50ce052be9b740a727fcf483d7717f700df1a4f) | 613701 | 2027-01-29T11:52:48.000Z | 2027-02-26T11:52:48.000Z | 12s |
+| solyn-v2-303.eth | ens | [0x52cde5a5...5cefd6](https://lasna.reactscan.net/tx/0x52cde5a5b557a67466112e3af22e195a1cba77f88eef57e926e6c08d285cefd6) | [0x77c43dc3...d04a23](https://sepolia.etherscan.io/tx/0x77c43dc33911a17f0f6bd9afb2a398554d7d3ec926be1bd143b1db5d56d04a23) | 613701 | 2027-01-29T11:53:24.000Z | 2027-02-26T11:53:24.000Z | 12s |
+| Coverage policy 000000 | policy | [0x777a4135...adb463](https://lasna.reactscan.net/tx/0x777a41356601844bac8be92cfd7e6b7b84d2e00d14db35e29983f9582dadb463) | [0xdd2f13cb...3566ee](https://sepolia.etherscan.io/tx/0xdd2f13cbc8f722700b1bc049b658c02f238bbd4be9763fe1fe3165f8be3566ee) | 1000000 | 2026-12-04T12:05:00.000Z | 2026-12-04T12:07:12.000Z | 4s |
+
+## Target records
+
+| Target | Status | Balance | Expiry | Origin transaction |
+|---|---|---|---|---|
+| Coverage policy 000000 | renewed | 6000000 | 2026-12-04T12:11:00.000Z | [0x427c6667...52ece0](https://sepolia.etherscan.io/tx/0x427c6667d84c6178a599fc46226dc8f58fee2276a24d2075b8affe9c4552ece0) |
+| solyn-v2-202.eth | renewed | 4386299 | 2027-02-26T11:52:48.000Z | [0xb1fa4fe6...6d0843](https://sepolia.etherscan.io/tx/0xb1fa4fe67cbde1a3c3a1c932b45636738e29f2602ef378a8355ffeb8246d0843) |
+| solyn-v2-303.eth | renewed | 4386299 | 2027-02-26T11:53:24.000Z | [0x38ed25c5...d862d2](https://sepolia.etherscan.io/tx/0x38ed25c59ad1d0637a3b30398dfadb917e422637df08a149974904c845d862d2) |
+| solyn-v2-101.eth | renewed | 4386299 | 2027-02-26T11:43:48.000Z | [0xb02b38d8...fd1fdb](https://sepolia.etherscan.io/tx/0xb02b38d8314875c201a0b8a099bee9e7f18ff057edf184a9ae5ef24f60fd1fdb) |
+
+## Verify on chain
+
+```bash
+export SEPOLIA_RPC=https://ethereum-sepolia-rpc.publicnode.com
+export LASNA_RPC=https://lasna-rpc.rnk.dev/
+cast call 0xb94f900f2a025078e759799d6b35c33d1543f044 'targetExpiry(uint256)(uint256)' 1 --rpc-url $SEPOLIA_RPC
+cast call 0x657ea849311d3d5823348dded7c2aaafb3ede09e 'getExpiry(uint256)(uint64)' 33487922086239221360992538884679258633944118030516793991743308665888635355136 --rpc-url $SEPOLIA_RPC
+cast call 0x2d7f8dbe6b70c1ed59c0958f0df2c00419a29974 'targetNextCheck(uint256)(uint256)' 1 --rpc-url $LASNA_RPC
+```
+
+The full evidence payload, including every transaction hash and explorer link, is in [loops.json](loops.json).
+
+All timestamps are UTC. The reactive-to-callback time is measured from the reactive check event block timestamp to the callback confirmation block timestamp. It excludes the time the target spent waiting for its renewal window.
