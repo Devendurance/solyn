@@ -21,21 +21,21 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 
 ## Next
 
-1. Pause for the user to update `DESIGN.md`.
-2. Build the frontend against the API and live chain reads.
-3. Decide whether to deploy V2 as a canary after the frontend shell is stable.
-4. Complete the README, verification guide and demo video.
-5. Final judging audit and DoraHacks submission.
+1. Get the user's approval on the Figma direction and the font substitution.
+2. Build the landing page and app shell in Next.js from `DESIGN.md`.
+3. Wire wallet connect, target creation, deposits, pause, cancel and withdraw.
+4. Complete the demo video and final judging audit.
+5. DoraHacks submission.
 
 ## Blockers
 
-- Frontend is intentionally paused pending `DESIGN.md`.
-- Sepolia ETH is low after deployment. More may be needed for a redeploy or extended live demo.
+- Frontend code is waiting for design approval. The design system and Figma mockup are complete.
+- Sepolia has about 0.99 ETH. Lasna gas is low at about 0.15 lREACT. The staging reactive reserve holds about 0.14 lREACT.
 - Neon project is temporary and expires 2026-12-07. The user must claim it or supply a permanent Neon database.
 
 ## Known issues
 
-- The deployment scripts are a working development path, not yet consolidated into one clean reproducible script.
+- The deployment scripts are working development paths, not yet consolidated into one clean reproducible script. V2 staging uses `pnpm staging:deploy` and `pnpm staging:verify`.
 - The API is deployed to Vercel. The VPS cron runs the indexer every five minutes.
 - The indexer is current as of the last manual run. VPS cron runs indexer, reconciliation and canary.
 - Staging V2 is not wired into the production API. Do not present it as live production.

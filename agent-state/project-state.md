@@ -25,6 +25,10 @@
 - ENSv2 adapter: `0x042e43a3af79dfee0baf730087514b9f82ae1e96`
 - Policy: `0x6a947b418493688ab24d348b691fdf5196cb541a`
 - EthReserve: `0x417332f25f55f5996cb1fe3ca9a655b42573da78`
+- Staging V2 vault: `0xa6c493a2c33d622a401662b5682ab63f837207c5`
+- Staging V2 reactive: `0x45c99212476cdecf89ab6843dc579e76ea31457b`
+- Staging policy: `0x8f831ccd411b01b145c545ecb7a7ee7c488b934f`
+- Staging reserve: `0xc249a1658482b660bed4944df5ba02b02576cb01`
 - ENSv2 registrar: `0xabe76f6c8dfced81aa5a2bb8034202a7136b94ca`
 - ENSv2 registry: `0x657ea849311d3d5823348dded7c2aaafb3ede09e`
 - ENSv2 payment token: `0x16f95d91dba7da3aca778ec053df0ff6c6a8aa8e`
@@ -60,5 +64,6 @@
 
 - Deployer: `0x5424A9849Dd1C8Fbc2328b81942C9477ae979A90`.
 - Private key: local `.keys/deployer.key`, ignored, never printed.
-- Reactive reserves: about 7.67 lREACT at last check.
-- Sepolia ETH is low after deployment. Fund more before a long demo or redeploy.
+- Reactive reserves: about 6.5 lREACT on the live V1 contract. Staging V2 reserve: about 0.14 lREACT.
+- Deployer balances: about 0.99 Sepolia ETH and about 0.15 Lasna lREACT.
+- Sepolia has enough for a frontend deploy and short demo. Lasna gas is low.
