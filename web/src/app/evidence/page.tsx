@@ -77,6 +77,9 @@ export default async function EvidencePage() {
             <div className="section-heading">
               <span className="eyebrow">Live loops</span>
               <h2 className="h2">Follow the origin, the Reactive check and the callback.</h2>
+              <p className="body" style={{ marginTop: 14 }}>
+                Each card shows the latest four steps. Open a target for the complete trail.
+              </p>
             </div>
             <div className="evidence-target-grid">
               {data.targets.map((target) => (
@@ -99,6 +102,17 @@ export default async function EvidencePage() {
                       <span className="app-page-sub">{target.owner === "0x0000000000000000000000000000000000000000" ? "" : shortHash(target.owner, 4)}</span>
                     </div>
                     <EvidenceTimeline steps={target.evidence} />
+                    <div className="row gap-4 wrap" style={{ marginTop: 16 }}>
+                      <span className="app-page-sub">
+                        {target.evidenceTotal} steps recorded
+                      </span>
+                      <Link
+                        href={`/app?target=${encodeURIComponent(target.id)}`}
+                        className="hash-link"
+                      >
+                        Open the full trail
+                      </Link>
+                    </div>
                   </div>
                 </article>
               ))}

@@ -126,7 +126,7 @@ The app is live at [https://trysolyn.vercel.app](https://trysolyn.vercel.app).
 - `/` is the landing page. It reads proof from the database and falls back to the committed live evidence if the database is unavailable.
 - `/app` is the target dashboard. It shows the read model, the live chain state, funding health, deposits, withdrawals, pause, resume, cancel, rule updates and guardian management.
 - `/app/new` creates an ENSv2 target or a reference coverage policy target.
-- `/evidence` renders the full origin, Reactive and callback timeline, the rejected invalid caller, the V2 canary and copyable hashes.
+- `/evidence` renders the latest origin, Reactive and callback steps for each target, the rejected invalid caller, the V2 canary, copyable hashes and a link to each full trail.
 - Wallet writes go directly from the browser to Sepolia. The API never moves funds. Guardians can top up and pause. The owner can update the rule and set a guardian.
 - Lenis provides smooth scroll on the landing page. Sections reveal on scroll with a reduced-motion path.
 - The icon set is custom and documented in [ICONS.md](ICONS.md).

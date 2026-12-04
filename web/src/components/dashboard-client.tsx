@@ -123,6 +123,8 @@ export function DashboardClient() {
     const params = new URLSearchParams(window.location.search);
     const createdId = params.get("created");
     if (createdId) setCreated(createdId);
+    const targetId = params.get("target");
+    if (targetId) setSelectedId(targetId);
   }, []);
 
   useEffect(() => {

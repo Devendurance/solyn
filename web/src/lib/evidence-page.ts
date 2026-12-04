@@ -8,6 +8,7 @@ import { invalidCallerRejection } from "@/lib/rejection";
 
 export type EvidenceTarget = ReturnType<typeof serializeTarget> & {
   evidence: EvidenceStep[];
+  evidenceTotal: number;
 };
 
 export type EvidenceLedgerRow = {
@@ -71,7 +72,8 @@ export async function getEvidencePageData(): Promise<EvidencePageData> {
         );
         return {
           ...serializeTarget(target),
-          evidence: target.kind === "policy" ? steps.slice(-10) : steps,
+          evidence: steps.slice(-4),
+          evidenceTotal: steps.length,
         };
       })
       .filter((target) => target.evidence.length > 0);

@@ -9,7 +9,7 @@ Status: implemented on testnet, September 2026 build.
 | `/` | Server component, dynamic | Landing page, live proof, product story. |
 | `/app` | Client dashboard inside a client app shell | Target list, live detail, deposit, withdraw, pause, resume, cancel. |
 | `/app/new` | Client form | Create an ENSv2 target or a coverage policy target. |
-| `/evidence` | Server component, dynamic | Full origin, Reactive and callback timeline, rejection record and V2 canary. |
+| `/evidence` | Server component, dynamic | Latest origin, Reactive and callback steps per target, rejection record, V2 canary and links to the full trail. |
 
 ## Data flow
 
@@ -43,7 +43,7 @@ The browser never asks the API to move funds.
 - `/api/targets` for the target list.
 - `/api/renewals` for the recent renewal count and history.
 - `/api/targets/[id]` for the selected target, live chain read, renewals and evidence.
-- `/evidence` reads the database directly and renders `buildEvidence` for each target.
+- `/evidence` reads the database directly, renders the latest four `buildEvidence` steps for each target and links to the full trail in `/app`.
 
 The list is a read model. The selected target detail includes `readLiveTarget()` from the server, so the expiry, balance, quote, next check and debt are read from chain at request time.
 
@@ -109,7 +109,7 @@ The target detail shows the vault balance, renewal quote, estimated renewals, ca
 
 ## Evidence
 
-- `/evidence` renders the full `buildEvidence` timeline for each target, including origin, Reactive check and callback.
+- `/evidence` renders the latest four `buildEvidence` steps for each target, including origin, Reactive check and callback, with a link to the complete trail.
 - Every hash has an explorer link and a copy control.
 - The invalid-caller rejection is shown as a real Sepolia transaction with the decoded error.
 - The V2 staging canary is shown with its contracts, expiry movement, reserve health and transaction links.
