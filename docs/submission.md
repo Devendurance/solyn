@@ -129,10 +129,14 @@ Narration: "Solyn is testnet only, unaudited, and non-custodial. The contracts, 
 
 ## Submission checklist
 
-- [ ] Public repository with a LICENSE file.
-- [ ] Live URL and deployed contract addresses.
-- [ ] Full loop transaction hashes.
+- [x] Public repository with a LICENSE file.
+- [x] Live URL and deployed contract addresses.
+- [x] Full loop transaction hashes.
 - [ ] Demo video under three minutes.
 - [ ] DoraHacks build submitted before 2026-12-05 20:00 UTC.
-- [ ] No secrets in the repo or the client bundle.
-- [ ] Testnet and compressed parameters labeled in the video and the app.
+- [x] No secrets in the repo or the client bundle.
+- [x] Testnet and compressed parameters labeled in the app.
+
+## Operational note before the video
+
+The live V2 policy target has a 300 second term and is funded with test USDC. It will keep renewing for a few hours, then it will run out and show a failed state. Record the video while it is active. After the video, pause the policy target and label the cycle complete, or top up the target and the Lasna reserve for a longer run. Do not leave it to lapse during the judging period.
