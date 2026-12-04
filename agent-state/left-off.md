@@ -21,6 +21,8 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 - Added 8 Playwright smoke tests and 25 web unit tests.
 - Recorded a real wallet-signed approve and deposit through the deployed app. Balance moved from 4.486299 to 4.986299 ENS test USDC.
 - Recorded the median full-loop latency at 12s across 11 samples and API p95 at 68ms for the list and 384ms for a target detail.
+- Balanced the evidence page to the latest four steps per target and added `?target=` deep links to the full trail in the app.
+- Redeployed production twice after the evidence and polish changes. Latest deployment: `solyn-j6ebm6dpo-endy-s-winning-szn.vercel.app`.
 - Changed the production alias to `https://trysolyn.vercel.app`.
 - Deployed SolynVault, SolynReactive, SolynENSv2Adapter, CarePolicy and EthReserve.
 - Renewed three ENSv2 names and the coverage policy through Reactive Lasna.

@@ -36,13 +36,14 @@
 ## Evidence
 
 - Three ENSv2 renewals confirmed at 12:07:12 UTC.
-- Two policy renewals confirmed at 12:05:12 and 12:09:00 UTC.
-- Evidence files: `evidence/verification.md`, `evidence/loops.json`.
+- Policy renewals continue on the compressed term. The `/evidence` summary counts 13 confirmed policy renewals and 3 failed attempts in SQL at the last check.
+- Evidence files: `evidence/verification.md`, `evidence/loops.json`, `evidence/rejections.json`, `evidence/latency.json`, `evidence/api-latency.json`, `evidence/e2e-signed-deposit.json`.
 - 80 Foundry tests pass, including invariants, an ENSv2 fork test, two-chain cases and 16 V2 scheduler tests. Targeted mutation test kills 8/8 security regressions.
 - 25 web tests and 8 Playwright smoke tests pass. Frontend lint, typecheck and production build pass.
 - A real wallet-signed deposit through the deployed app moved the target balance from 4.486299 to 4.986299 ENS test USDC.
 - Full-loop latency: median 12s, p95 21s across 11 samples. API p95: 68ms list, 384ms detail.
 - All live and staging contracts verified on Sourcify.
+- `/evidence` shows the latest four steps per target, the rejection record, the V2 canary and deep links to the full trail in `/app?target=...`.
 - Backend typecheck, lint, tests and production build pass.
 - Neon database indexed with 15 reactive events, 16 vault events, 4 policy events.
 
@@ -57,7 +58,7 @@
 ## Status
 
 - Product, technical docs, contracts, live loops, indexer, database and API are working.
-- API and frontend deployed to Vercel: `https://trysolyn.vercel.app`.
+- API and frontend deployed to Vercel: `https://trysolyn.vercel.app`. Latest production deployment: `solyn-j6ebm6dpo-endy-s-winning-szn.vercel.app`.
 - VPS cron indexes every five minutes, reconciles every fifteen minutes and runs the live canary four times an hour.
 - Live failure and recovery confirmed: insufficient balance, retry, top-up, successful renewal.
 - V2 scheduler is deployed to a separate staging canary and passed one full renewal cycle. The live demo still uses V1.
