@@ -77,6 +77,15 @@ exports/figma/
   figma-design-system.png
   figma-landing-full.png
   figma-landing-preview.png
+  figma-mobile-flow.png
+
+exports/mobile/
+  mobile-01-hero.png
+  mobile-02-problem.png
+  mobile-03-solution.png
+  mobile-04-proof.png
+  mobile-05-footer.png
+  mobile-flow.png
 
 exports/sections/
   01-hero.png ... 09-footer.png

@@ -12,6 +12,7 @@ Solyn is live on testnet. Contracts, live loops, indexer, database and API work.
 - Added targeted mutation testing (8/8 killed), CI, reconciliation and a live canary with optional webhook alerts.
 - Deployed a separate V2 staging vault and scheduler. One full renewal cycle confirmed, then paused to conserve funds.
 - Built the brand system, logo, landing design and Figma file. Added `DESIGN.md`, `brand/` and `solyn-brand-kit.zip`.
+- Added a five-screen mobile flow at 390 px: hero, problem, solution, proof and footer. Added the `Mobile / Flow` board in Figma and mobile screenshots in the brand kit.
 - Changed the production alias to `https://trysolyn.vercel.app`.
 - Deployed SolynVault, SolynReactive, SolynENSv2Adapter, CarePolicy and EthReserve.
 - Renewed three ENSv2 names and the coverage policy through Reactive Lasna.

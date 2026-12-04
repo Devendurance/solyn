@@ -57,7 +57,7 @@
 - VPS cron indexes every five minutes, reconciles every fifteen minutes and runs the live canary four times an hour.
 - Live failure and recovery confirmed: insufficient balance, retry, top-up, successful renewal.
 - V2 scheduler is deployed to a separate staging canary and passed one full renewal cycle. The live demo still uses V1.
-- Brand system, logo, landing design and Figma mockup are complete. App frontend is next.
+- Brand system, logo, desktop landing design, mobile flow and Figma mockup are complete. App frontend is next.
 - Final submission docs/video and frontend are next.
 
 ## Funding

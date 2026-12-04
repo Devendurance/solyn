@@ -265,7 +265,7 @@ Minimum 44 by 44 px. Recommended 48 by 48 px. Keep 8 px between adjacent targets
 
 ### Collapsing Strategy
 
-The hero stacks copy above the ribbon. The ribbon becomes a 60 percent height crop, not a background behind the text. Cards become full width. The evidence table becomes a vertical list with the hash first and the chain second. The footer engraving keeps its full width and loses height before it loses detail. The seal stays square. The wordmark never wraps.
+The hero stacks copy above the ribbon. The ribbon becomes a 60 percent height crop, not a background behind the text. Cards become full width. The evidence table becomes a vertical list with the hash first and the chain second. The footer engraving keeps its full width and loses height before it loses detail. The seal stays square. The wordmark never wraps. The Figma reference frames are grouped on the Mobile / Flow board at 390 px.
 
 ## 9. Agent Prompt Guide
 
