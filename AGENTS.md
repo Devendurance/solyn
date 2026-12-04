@@ -144,4 +144,5 @@
 - Backend tests: `cd web && pnpm test`.
 - Backend checks: `cd web && pnpm lint && pnpm typecheck && pnpm build`.
 - Live evidence must include origin transaction, reactive transaction, callback transaction, final on-chain expiry, and timestamps.
+- Test the four layers: unit/state, invariant/fuzz, pinned-block fork, and the two-chain harness. Mocks are for isolation, never for the live evidence claim.
 - A judge must be able to verify every claim from the README and the evidence page without asking us.

@@ -237,4 +237,48 @@ contract SolynLoopTest is Test {
         assertEq(reactive.targetFailureCount(id), 0);
         assertEq(reactive.targetExpiry(id), newExpiry);
     }
+
+    function testDuplicateCallbackDoesNotRenewTwice() public {
+        uint256 id = _addTarget(1 ether);
+        uint256 oldExpiry = vault.targetExpiry(id);
+
+        vm.warp(oldExpiry - 30 days);
+        _deliverCron();
+
+        vm.prank(address(proxy));
+        vault.checkAndRenew(address(reactive), id);
+        assertEq(target.renewCount(), 1);
+
+        vm.prank(address(proxy));
+        vault.checkAndRenew(address(reactive), id);
+        assertEq(target.renewCount(), 1);
+    }
+
+    function testPausedTargetCallbackRejected() public {
+        uint256 id = _addTarget(1 ether);
+        vault.pause(id);
+
+        vm.warp(block.timestamp + 1 days);
+        _deliverCron();
+
+        vm.prank(address(proxy));
+        vault.checkAndRenew(address(reactive), id);
+
+        assertEq(target.renewCount(), 0);
+        assertFalse(vault.targetActive(id));
+    }
+
+    function testStaleCallbackAfterGraceDoesNotRenew() public {
+        uint256 id = _addTarget(1 ether);
+        uint256 oldExpiry = vault.targetExpiry(id);
+
+        vm.warp(oldExpiry + 8 days);
+        _deliverCron();
+
+        vm.prank(address(proxy));
+        vault.checkAndRenew(address(reactive), id);
+
+        assertEq(target.renewCount(), 0);
+        assertFalse(vault.targetActive(id));
+    }
 }

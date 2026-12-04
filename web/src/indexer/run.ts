@@ -70,7 +70,8 @@ export async function runIndexer(limitContracts?: string[]): Promise<IndexerRunS
 
 async function indexContract(db: SolynDatabase, contract: IndexedContract): Promise<IndexerRunSummary> {
   const client = clientFor(contract.chainName);
-  const latest = await client.getBlockNumber();
+  const head = await client.getBlockNumber();
+  const latest = head > 10n ? head - 10n : head;
   const state = await db
     .select()
     .from(indexerState)

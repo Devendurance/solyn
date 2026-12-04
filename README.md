@@ -19,6 +19,8 @@ Solyn removes the manual dependency for renewable on-chain assets and makes ever
 - [architecture.md](architecture.md): system diagrams, flows, state machine, trust boundaries.
 - [Projectplan.md](Projectplan.md): timeline, workstreams, risks, verification checklist.
 - [AGENTS.md](AGENTS.md): operating rules.
+- [docs/testing.md](docs/testing.md): invariant, fork, two-chain and live testing layers.
+- [docs/security.md](docs/security.md): access-control matrix, invariants and known limitations.
 - [DESIGN.md](DESIGN.md): design system placeholder. Frontend work is paused until it is updated.
 
 ## Repository layout
