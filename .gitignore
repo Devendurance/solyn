@@ -45,3 +45,7 @@ Thumbs.db
 # Neon CLI project metadata
 .neon
 web/.neon
+
+# Local video production assets (download from evidence/video/SOURCES.md)
+evidence/video/raw/
+evidence/video/*.mp4

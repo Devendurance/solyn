@@ -21,7 +21,8 @@
     "latency:api": "tsx scripts/api-latency.ts",
     "reject:invalid": "tsx scripts/reject-invalid-caller.ts",
     "test:e2e": "playwright test",
-    "e2e:signed": "tsx scripts/e2e-signed-deposit.ts"
+    "e2e:signed": "tsx scripts/e2e-signed-deposit.ts",
+    "demo:state": "tsx scripts/demo-state.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.2",
