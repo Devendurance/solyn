@@ -6,6 +6,10 @@ The first targets are ENSv2 names and a reference on-chain coverage policy. A us
 
 Status: contracts, live loops, indexer and API are working on testnet. The responsive frontend is built and connected to the read model and the wallet. Testnet only.
 
+Demo video, 2:49: https://trysolyn.vercel.app/solyn-demo.mp4
+
+Live app: https://trysolyn.vercel.app
+
 ## Why
 
 Renewals fail silently. Uniswap founder Hayden Adams lost `hayden.eth` after a renewal lapse and paid 12.65 ETH to get it back. A retiree lost 24 years of long-term care coverage after two premiums were missed during a hospital stay. A North Carolina family lost coverage after one missed payment.
@@ -28,7 +32,7 @@ Solyn removes the manual dependency for renewable on-chain assets and makes ever
 - [brand/README.md](brand/README.md): logo rationale, asset map and usage notes.
 - [solyn-brand-kit.zip](solyn-brand-kit.zip): logo, imagery, Figma exports and reference files.
 - [docs/messaging.md](docs/messaging.md): brand messaging and claims discipline.
-- [docs/submission.md](docs/submission.md): DoraHacks submission copy, hashes and the 2:30 video script.
+- [docs/submission.md](docs/submission.md): DoraHacks submission copy, hashes and the final video transcript.
 - [LICENSE](LICENSE): MIT.
 - [docs/landing-copy.md](docs/landing-copy.md): approved landing page copy.
 
