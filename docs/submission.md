@@ -78,55 +78,39 @@ V1 archive: vault `0xb94f900f2a025078e759799d6b35c33d1543f044`, reactive `0x2d7f
 - API latency: https://github.com/Devendurance/solyn/blob/main/evidence/api-latency.json
 - Signed UI deposit: https://github.com/Devendurance/solyn/blob/main/evidence/e2e-signed-deposit.json
 
-## Demo video, 2:30
+## Demo video
 
-Record the real app and the real explorers. Do not use slides for the proof section. Keep the cursor deliberate.
+Final video: https://trysolyn.vercel.app/solyn-demo.mp4
 
-### 0:00 to 0:15, cold open
+Mirror: https://github.com/Devendurance/solyn/releases/download/v1.0-demo/solyn-demo.mp4
 
-Show the landing hero and the proof card.
+Runtime: 2:49.7. 1920x1080, 30fps, AAC. Full spoken captions burned in.
 
-Narration: "A missed renewal can cost an ENS name or a policy you have paid into for years. Solyn makes the chain remember."
+The film follows the real product and the real chain state. It opens with the cost of a missed renewal, shows the Hayden.eth auction, explains the vault and Reactive flow, then walks the live V2 app, the ENS archive, the failure and recovery path, the guardian and owner controls, and the proof.
 
-### 0:15 to 0:35, the app
+### Transcript
 
-Open `/app`. Show the four live V2 targets, the funding health, and the guardian controls.
+She paid the premiums for twenty-four years. Then a hospital stay. Two payments missed. The policy was gone. The coverage she had built her life around did not wait.
 
-Narration: "You add a target, fund a vault, and set the limits. Solyn never takes ownership and never moves more than the cap."
+On-chain, the same failure has a price. A missed renewal. A name at auction. Twelve point six five ETH to buy it back. Every name. Every policy. Every subscription. The date arrives whether you are ready or not.
 
-### 0:35 to 1:10, live V2 policy cycle
+The renewal date is the only thing that matters. So we put the date on-chain.
 
-Open the coverage policy target. Show the compressed 300 second term, next check, balance, and funding health. Show the latest renewal row.
+Solyn is a non-custodial renewal safety net for commitments that are expensive or impossible to replace. You fund a vault. A Reactive contract owns the schedule and the retry state. The vault re-checks the live expiry, ownership, quote, balance and cap before it pays. You keep ownership.
 
-Narration: "The policy is a compressed demo of a real recurring obligation. The V2 scheduler watches the expiry, requests a check, and the vault re-checks the live state before it pays."
+This is the live app. Four targets on the V2 vault. Three ENS names and a coverage policy.
 
-Cut to the evidence page Live V2 section. Show the reactive check and callback hashes. Open the callback on Etherscan. Show the old and new expiry.
+The policy is a compressed demo of a real recurring obligation. The funding health shows the balance, the quote, the reserves and the debt. The V2 scheduler keeps a sorted due queue, a retry backoff, a pending timeout and a funding heartbeat on-chain. The vault re-checks the expiry, owner, quote, balance and cap before it pays. The callback renews it. The Reactive check and the callback are separate public transactions. The old and new expiry are on-chain.
 
-Narration: "Every step is a public transaction. The chain is the source of truth."
+ENS has a twenty-eight day minimum. The live V2 names are not due until February. The three ENS renewals in the archive are real, and the same engine now holds the live targets.
 
-### 1:10 to 1:35, ENS proof and archive
+A renewal can fail. The vault records the reason, the scheduler retries, the owner tops up and the next attempt succeeds. A direct call to the callback reverts. The vault only accepts the proxy and the authorized reactive.
 
-Show the V1 archive cards for `solyn-v2-101.eth`, `202`, and `303`. Open the full trail for one. Show the ENS registry expiry change on Etherscan.
+A guardian can top up and pause, never withdraw. The owner can update the rule, set a guardian, or withdraw. The wallet writes go straight from the browser to the chain.
 
-Narration: "The ENS renewals are real. ENS has a 28 day minimum, so the live V2 ENS targets are not due until February. The archive keeps the historical ENS proof visible."
+Eighty Foundry tests, including invariants and a real ENSv2 fork. A two-chain harness. Eight of eight mutations killed. Every live contract is an exact Sourcify match.
 
-### 1:35 to 1:55, failure and rejection
-
-Show the failed `insufficient_balance` row and the recovered cycle. Show the rejected invalid caller transaction.
-
-Narration: "A failed renewal is a first-class state. The vault rejected the underfunded attempt, the scheduler retried, the owner topped up, and the retry renewed. A direct call to the vault callback reverts."
-
-### 1:55 to 2:15, signed UI deposit
-
-Show the target detail for `solyn-v2-202.eth` with the 5.4863 balance. Show the signed deposit transaction.
-
-Narration: "The wallet writes go straight from the browser to the chain. The API never moves funds."
-
-### 2:15 to 2:30, close
-
-Show the repo, the evidence page, and the live URL.
-
-Narration: "Solyn is testnet only, unaudited, and non-custodial. The contracts, the evidence, and the code are public. Set it once, and let the chain remember."
+Solyn is testnet only and unaudited. The contracts, the evidence and the code are public. Set it once. Let the chain remember.
 
 ## Known limitations to state honestly
 
@@ -142,7 +126,7 @@ Narration: "Solyn is testnet only, unaudited, and non-custodial. The contracts, 
 - [x] Public repository with a LICENSE file.
 - [x] Live URL and deployed contract addresses.
 - [x] Full loop transaction hashes.
-- [ ] Demo video under three minutes.
+- [x] Demo video under three minutes.
 - [ ] DoraHacks build submitted before 2026-12-05 20:00 UTC.
 - [x] No secrets in the repo or the client bundle.
 - [x] Testnet and compressed parameters labeled in the app.
