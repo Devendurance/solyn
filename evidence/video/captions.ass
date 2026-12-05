@@ -1,0 +1,124 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Solyn,Instrument Sans,38,&H00F4EFE6,&H00F4EFE6,&H80000000,&H00000000,0,0,0,0,100,100,0,0,1,1.6,0,2,140,140,32,1
+Style: Plate,Instrument Sans,38,&H00000000,&H00000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.40,0:00:03.22,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 621 982 l 1298 982 1298 1060 621 1060{\p0}
+Dialogue: 1,0:00:00.40,0:00:03.22,Solyn,,0,0,0,,{\an2\pos(960,1044)}She paid the premiums for 24 years.
+Dialogue: 0,0:00:03.27,0:00:04.76,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 754 982 l 1165 982 1165 1060 754 1060{\p0}
+Dialogue: 1,0:00:03.27,0:00:04.76,Solyn,,0,0,0,,{\an2\pos(960,1044)}Then a hospital stay.
+Dialogue: 0,0:00:04.81,0:00:06.20,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 732 982 l 1187 982 1187 1060 732 1060{\p0}
+Dialogue: 1,0:00:04.81,0:00:06.20,Solyn,,0,0,0,,{\an2\pos(960,1044)}Two payments missed.
+Dialogue: 0,0:00:06.25,0:00:07.66,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 750 982 l 1169 982 1169 1060 750 1060{\p0}
+Dialogue: 1,0:00:06.25,0:00:07.66,Solyn,,0,0,0,,{\an2\pos(960,1044)}The policy was gone.
+Dialogue: 0,0:00:07.71,0:00:10.80,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 695 936 l 1224 936 1224 1060 695 1060{\p0}
+Dialogue: 1,0:00:07.71,0:00:10.80,Solyn,,0,0,0,,{\an2\pos(960,1044)}The coverage she had built\Nher life around did not wait.
+Dialogue: 0,0:00:11.65,0:00:14.78,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 601 982 l 1318 982 1318 1060 601 1060{\p0}
+Dialogue: 1,0:00:11.65,0:00:14.78,Solyn,,0,0,0,,{\an2\pos(960,1044)}On-chain, the same failure has a price.
+Dialogue: 0,0:00:14.83,0:00:16.07,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 772 982 l 1147 982 1147 1060 772 1060{\p0}
+Dialogue: 1,0:00:14.83,0:00:16.07,Solyn,,0,0,0,,{\an2\pos(960,1044)}A missed renewal.
+Dialogue: 0,0:00:16.12,0:00:17.84,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 768 982 l 1151 982 1151 1060 768 1060{\p0}
+Dialogue: 1,0:00:16.12,0:00:17.84,Solyn,,0,0,0,,{\an2\pos(960,1044)}A name at auction.
+Dialogue: 0,0:00:17.89,0:00:21.34,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 720 982 l 1199 982 1199 1060 720 1060{\p0}
+Dialogue: 1,0:00:17.89,0:00:21.34,Solyn,,0,0,0,,{\an2\pos(960,1044)}12.65 ETH to buy it back.
+Dialogue: 0,0:00:21.39,0:00:22.43,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 823 982 l 1096 982 1096 1060 823 1060{\p0}
+Dialogue: 1,0:00:21.39,0:00:22.43,Solyn,,0,0,0,,{\an2\pos(960,1044)}Every name.
+Dialogue: 0,0:00:22.48,0:00:23.70,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 822 982 l 1097 982 1097 1060 822 1060{\p0}
+Dialogue: 1,0:00:22.48,0:00:23.70,Solyn,,0,0,0,,{\an2\pos(960,1044)}Every policy.
+Dialogue: 0,0:00:23.75,0:00:25.23,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 765 982 l 1154 982 1154 1060 765 1060{\p0}
+Dialogue: 1,0:00:23.75,0:00:25.23,Solyn,,0,0,0,,{\an2\pos(960,1044)}Every subscription.
+Dialogue: 0,0:00:25.28,0:00:28.14,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 534 982 l 1385 982 1385 1060 534 1060{\p0}
+Dialogue: 1,0:00:25.28,0:00:28.14,Solyn,,0,0,0,,{\an2\pos(960,1044)}The date arrives whether you are ready or not.
+Dialogue: 0,0:00:28.98,0:00:32.06,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 727 936 l 1192 936 1192 1060 727 1060{\p0}
+Dialogue: 1,0:00:28.98,0:00:32.06,Solyn,,0,0,0,,{\an2\pos(960,1044)}The renewal date is the\Nonly thing that matters.
+Dialogue: 0,0:00:32.11,0:00:34.19,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 682 982 l 1237 982 1237 1060 682 1060{\p0}
+Dialogue: 1,0:00:32.11,0:00:34.19,Solyn,,0,0,0,,{\an2\pos(960,1044)}So we put the date on-chain.
+Dialogue: 0,0:00:35.04,0:00:39.65,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 563 982 l 1356 982 1356 1060 563 1060{\p0}
+Dialogue: 1,0:00:35.04,0:00:39.65,Solyn,,0,0,0,,{\an2\pos(960,1044)}Solyn is a non-custodial renewal safety net
+Dialogue: 0,0:00:39.70,0:00:42.06,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 615 936 l 1304 936 1304 1060 615 1060{\p0}
+Dialogue: 1,0:00:39.70,0:00:42.06,Solyn,,0,0,0,,{\an2\pos(960,1044)}for commitments that are expensive\Nor impossible to replace.
+Dialogue: 0,0:00:42.11,0:00:43.73,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 787 982 l 1132 982 1132 1060 787 1060{\p0}
+Dialogue: 1,0:00:42.11,0:00:43.73,Solyn,,0,0,0,,{\an2\pos(960,1044)}You fund a vault.
+Dialogue: 0,0:00:43.78,0:00:48.02,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 677 936 l 1242 936 1242 1060 677 1060{\p0}
+Dialogue: 1,0:00:43.78,0:00:48.02,Solyn,,0,0,0,,{\an2\pos(960,1044)}A Reactive contract owns the\Nschedule and the retry state.
+Dialogue: 0,0:00:48.07,0:00:52.25,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 691 936 l 1228 936 1228 1060 691 1060{\p0}
+Dialogue: 1,0:00:48.07,0:00:52.25,Solyn,,0,0,0,,{\an2\pos(960,1044)}The vault re-checks the live\Nexpiry, ownership, quote
+Dialogue: 0,0:00:52.30,0:00:54.72,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 664 982 l 1255 982 1255 1060 664 1060{\p0}
+Dialogue: 1,0:00:52.30,0:00:54.72,Solyn,,0,0,0,,{\an2\pos(960,1044)}balance and cap before it pays.
+Dialogue: 0,0:00:54.77,0:00:56.17,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 751 982 l 1168 982 1168 1060 751 1060{\p0}
+Dialogue: 1,0:00:54.77,0:00:56.17,Solyn,,0,0,0,,{\an2\pos(960,1044)}You keep ownership.
+Dialogue: 0,0:00:56.99,0:00:58.49,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 768 982 l 1151 982 1151 1060 768 1060{\p0}
+Dialogue: 1,0:00:56.99,0:00:58.49,Solyn,,0,0,0,,{\an2\pos(960,1044)}This is the live app.
+Dialogue: 0,0:00:58.54,0:01:00.41,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 685 982 l 1234 982 1234 1060 685 1060{\p0}
+Dialogue: 1,0:00:58.54,0:01:00.41,Solyn,,0,0,0,,{\an2\pos(960,1044)}Four targets on the V2 vault.
+Dialogue: 0,0:01:00.45,0:01:03.26,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 580 982 l 1339 982 1339 1060 580 1060{\p0}
+Dialogue: 1,0:01:00.45,0:01:03.26,Solyn,,0,0,0,,{\an2\pos(960,1044)}Three ENS names and a coverage policy.
+Dialogue: 0,0:01:04.09,0:01:08.88,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 642 936 l 1277 936 1277 1060 642 1060{\p0}
+Dialogue: 1,0:01:04.09,0:01:08.88,Solyn,,0,0,0,,{\an2\pos(960,1044)}The policy is a compressed demo\Nof a real recurring obligation.
+Dialogue: 0,0:01:08.93,0:01:12.04,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 706 936 l 1213 936 1213 1060 706 1060{\p0}
+Dialogue: 1,0:01:08.93,0:01:12.04,Solyn,,0,0,0,,{\an2\pos(960,1044)}The funding health shows\Nthe balance, the quote
+Dialogue: 0,0:01:12.09,0:01:13.79,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 703 982 l 1216 982 1216 1060 703 1060{\p0}
+Dialogue: 1,0:01:12.09,0:01:13.79,Solyn,,0,0,0,,{\an2\pos(960,1044)}the reserves and the debt.
+Dialogue: 0,0:01:13.84,0:01:18.35,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 647 936 l 1272 936 1272 1060 647 1060{\p0}
+Dialogue: 1,0:01:13.84,0:01:18.35,Solyn,,0,0,0,,{\an2\pos(960,1044)}The V2 scheduler keeps a sorted\Ndue queue, a retry backoff
+Dialogue: 0,0:01:18.40,0:01:22.35,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 686 936 l 1233 936 1233 1060 686 1060{\p0}
+Dialogue: 1,0:01:18.40,0:01:22.35,Solyn,,0,0,0,,{\an2\pos(960,1044)}a pending timeout and a\Nfunding heartbeat on-chain.
+Dialogue: 0,0:01:22.40,0:01:26.23,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 547 982 l 1372 982 1372 1060 547 1060{\p0}
+Dialogue: 1,0:01:22.40,0:01:26.23,Solyn,,0,0,0,,{\an2\pos(960,1044)}The vault re-checks the expiry, owner, quote
+Dialogue: 0,0:01:26.28,0:01:28.97,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 664 982 l 1255 982 1255 1060 664 1060{\p0}
+Dialogue: 1,0:01:26.28,0:01:28.97,Solyn,,0,0,0,,{\an2\pos(960,1044)}balance and cap before it pays.
+Dialogue: 0,0:01:29.02,0:01:31.13,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 733 982 l 1186 982 1186 1060 733 1060{\p0}
+Dialogue: 1,0:01:29.02,0:01:31.13,Solyn,,0,0,0,,{\an2\pos(960,1044)}The callback renews it.
+Dialogue: 0,0:01:31.18,0:01:35.78,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 615 936 l 1304 936 1304 1060 615 1060{\p0}
+Dialogue: 1,0:01:31.18,0:01:35.78,Solyn,,0,0,0,,{\an2\pos(960,1044)}The Reactive check and the callback\Nare separate public transactions.
+Dialogue: 0,0:01:35.83,0:01:38.83,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 612 982 l 1307 982 1307 1060 612 1060{\p0}
+Dialogue: 1,0:01:35.83,0:01:38.83,Solyn,,0,0,0,,{\an2\pos(960,1044)}The old and new expiry are on-chain.
+Dialogue: 0,0:01:39.66,0:01:42.44,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 686 982 l 1233 982 1233 1060 686 1060{\p0}
+Dialogue: 1,0:01:39.66,0:01:42.44,Solyn,,0,0,0,,{\an2\pos(960,1044)}ENS has a 28-day minimum.
+Dialogue: 0,0:01:42.49,0:01:46.31,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 552 982 l 1367 982 1367 1060 552 1060{\p0}
+Dialogue: 1,0:01:42.49,0:01:46.31,Solyn,,0,0,0,,{\an2\pos(960,1044)}The live V2 names are not due until January.
+Dialogue: 0,0:01:46.36,0:01:49.33,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 535 982 l 1384 982 1384 1060 535 1060{\p0}
+Dialogue: 1,0:01:46.36,0:01:49.33,Solyn,,0,0,0,,{\an2\pos(960,1044)}The three ENS renewals in the archive are real
+Dialogue: 0,0:01:49.39,0:01:52.48,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 707 936 l 1212 936 1212 1060 707 1060{\p0}
+Dialogue: 1,0:01:49.39,0:01:52.48,Solyn,,0,0,0,,{\an2\pos(960,1044)}and the same engine now\Nholds the live targets.
+Dialogue: 0,0:01:53.31,0:01:55.54,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 774 982 l 1145 982 1145 1060 774 1060{\p0}
+Dialogue: 1,0:01:53.31,0:01:55.54,Solyn,,0,0,0,,{\an2\pos(960,1044)}A renewal can fail.
+Dialogue: 0,0:01:55.59,0:02:00.67,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 619 936 l 1300 936 1300 1060 619 1060{\p0}
+Dialogue: 1,0:01:55.59,0:02:00.67,Solyn,,0,0,0,,{\an2\pos(960,1044)}The vault records the reason, the\Nscheduler retries, the owner tops up
+Dialogue: 0,0:02:00.72,0:02:02.88,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 655 982 l 1264 982 1264 1060 655 1060{\p0}
+Dialogue: 1,0:02:00.72,0:02:02.88,Solyn,,0,0,0,,{\an2\pos(960,1044)}and the next attempt succeeds.
+Dialogue: 0,0:02:02.92,0:02:06.05,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 629 982 l 1290 982 1290 1060 629 1060{\p0}
+Dialogue: 1,0:02:02.92,0:02:06.05,Solyn,,0,0,0,,{\an2\pos(960,1044)}A direct call to the callback reverts.
+Dialogue: 0,0:02:06.09,0:02:10.54,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 649 936 l 1270 936 1270 1060 649 1060{\p0}
+Dialogue: 1,0:02:06.09,0:02:10.54,Solyn,,0,0,0,,{\an2\pos(960,1044)}The vault only accepts the proxy\Nand the authorized reactive.
+Dialogue: 0,0:02:11.38,0:02:14.99,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 703 936 l 1216 936 1216 1060 703 1060{\p0}
+Dialogue: 1,0:02:11.38,0:02:14.99,Solyn,,0,0,0,,{\an2\pos(960,1044)}A guardian can top up and\Npause, never withdraw.
+Dialogue: 0,0:02:15.04,0:02:19.69,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 661 936 l 1258 936 1258 1060 661 1060{\p0}
+Dialogue: 1,0:02:15.04,0:02:19.69,Solyn,,0,0,0,,{\an2\pos(960,1044)}The owner can update the rule,\Nset a guardian, or withdraw.
+Dialogue: 0,0:02:19.74,0:02:23.36,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 669 936 l 1250 936 1250 1060 669 1060{\p0}
+Dialogue: 1,0:02:19.74,0:02:23.36,Solyn,,0,0,0,,{\an2\pos(960,1044)}The wallet writes go straight\Nfrom the browser to the chain.
+Dialogue: 0,0:02:24.19,0:02:29.17,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 654 936 l 1265 936 1265 1060 654 1060{\p0}
+Dialogue: 1,0:02:24.19,0:02:29.17,Solyn,,0,0,0,,{\an2\pos(960,1044)}80 Foundry tests, including\Ninvariants and a real ENSv2 fork.
+Dialogue: 0,0:02:29.22,0:02:30.77,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 746 982 l 1173 982 1173 1060 746 1060{\p0}
+Dialogue: 1,0:02:29.22,0:02:30.77,Solyn,,0,0,0,,{\an2\pos(960,1044)}A two-chain harness.
+Dialogue: 0,0:02:30.82,0:02:32.78,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 735 982 l 1184 982 1184 1060 735 1060{\p0}
+Dialogue: 1,0:02:30.82,0:02:32.78,Solyn,,0,0,0,,{\an2\pos(960,1044)}8 of 8 mutations killed.
+Dialogue: 0,0:02:32.83,0:02:36.32,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 717 936 l 1202 936 1202 1060 717 1060{\p0}
+Dialogue: 1,0:02:32.83,0:02:36.32,Solyn,,0,0,0,,{\an2\pos(960,1044)}Every live contract is\Nan exact Sourcify match.
+Dialogue: 0,0:02:37.14,0:02:40.53,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 622 982 l 1297 982 1297 1060 622 1060{\p0}
+Dialogue: 1,0:02:37.14,0:02:40.53,Solyn,,0,0,0,,{\an2\pos(960,1044)}Solyn is testnet only and unaudited.
+Dialogue: 0,0:02:40.58,0:02:44.35,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 688 936 l 1231 936 1231 1060 688 1060{\p0}
+Dialogue: 1,0:02:40.58,0:02:44.35,Solyn,,0,0,0,,{\an2\pos(960,1044)}The contracts, the evidence\Nand the code are public.
+Dialogue: 0,0:02:44.40,0:02:45.53,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 834 982 l 1085 982 1085 1060 834 1060{\p0}
+Dialogue: 1,0:02:44.40,0:02:45.53,Solyn,,0,0,0,,{\an2\pos(960,1044)}Set it once.
+Dialogue: 0,0:02:45.58,0:02:47.17,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 718 982 l 1201 982 1201 1060 718 1060{\p0}
+Dialogue: 1,0:02:45.58,0:02:47.17,Solyn,,0,0,0,,{\an2\pos(960,1044)}Let the chain remember.

@@ -1,0 +1,244 @@
+1
+00:00:00,400 --> 00:00:03,218
+She paid the premiums for twenty-four
+years.
+
+2
+00:00:03,268 --> 00:00:04,762
+Then a hospital stay.
+
+3
+00:00:04,812 --> 00:00:06,201
+Two payments missed.
+
+4
+00:00:06,251 --> 00:00:07,664
+The policy was gone.
+
+5
+00:00:07,714 --> 00:00:10,803
+The coverage she had built her life around
+did not wait.
+
+6
+00:00:11,649 --> 00:00:14,780
+On-chain, the same failure has a price.
+
+7
+00:00:14,830 --> 00:00:16,069
+A missed renewal.
+
+8
+00:00:16,119 --> 00:00:17,845
+A name at auction.
+
+9
+00:00:17,895 --> 00:00:21,340
+Twelve point six five ETH to buy it back.
+
+10
+00:00:21,390 --> 00:00:22,431
+Every name.
+
+11
+00:00:22,481 --> 00:00:23,697
+Every policy.
+
+12
+00:00:23,747 --> 00:00:25,229
+Every subscription.
+
+13
+00:00:25,279 --> 00:00:28,135
+The date arrives whether you are ready or
+not.
+
+14
+00:00:28,985 --> 00:00:32,058
+The renewal date is the only thing that
+matters.
+
+15
+00:00:32,108 --> 00:00:34,186
+So we put the date on-chain.
+
+16
+00:00:35,036 --> 00:00:39,654
+Solyn is a non-custodial renewal safety
+net for commitments that are
+
+17
+00:00:39,704 --> 00:00:42,056
+expensive or impossible to replace.
+
+18
+00:00:42,106 --> 00:00:43,728
+You fund a vault.
+
+19
+00:00:43,778 --> 00:00:48,024
+A Reactive contract owns the schedule and
+the retry state.
+
+20
+00:00:48,074 --> 00:00:52,251
+The vault re-checks the live expiry,
+ownership, quote
+
+21
+00:00:52,301 --> 00:00:54,723
+balance and cap before it pays.
+
+22
+00:00:54,773 --> 00:00:56,166
+You keep ownership.
+
+23
+00:00:56,995 --> 00:00:58,489
+This is the live app.
+
+24
+00:00:58,539 --> 00:01:00,405
+Four targets on the V2 vault.
+
+25
+00:01:00,455 --> 00:01:03,264
+Three ENS names and a coverage policy.
+
+26
+00:01:04,091 --> 00:01:08,882
+The policy is a compressed demo of a real
+recurring obligation.
+
+27
+00:01:08,932 --> 00:01:12,044
+The funding health shows the balance, the
+quote
+
+28
+00:01:12,094 --> 00:01:13,793
+the reserves and the debt.
+
+29
+00:01:13,843 --> 00:01:18,346
+The V2 scheduler keeps a sorted due queue,
+a retry backoff
+
+30
+00:01:18,396 --> 00:01:22,350
+a pending timeout and a funding heartbeat
+on-chain.
+
+31
+00:01:22,400 --> 00:01:26,232
+The vault re-checks the expiry, owner,
+quote
+
+32
+00:01:26,282 --> 00:01:28,967
+balance and cap before it pays.
+
+33
+00:01:29,017 --> 00:01:31,127
+The callback renews it.
+
+34
+00:01:31,177 --> 00:01:35,783
+The Reactive check and the callback are
+separate public transactions.
+
+35
+00:01:35,833 --> 00:01:38,828
+The old and new expiry are on-chain.
+
+36
+00:01:39,660 --> 00:01:42,443
+ENS has a twenty-eight day minimum.
+
+37
+00:01:42,493 --> 00:01:46,309
+The live V2 names are not due until
+January.
+
+38
+00:01:46,359 --> 00:01:49,335
+The three ENS renewals in the archive are
+real
+
+39
+00:01:49,385 --> 00:01:52,477
+and the same engine now holds the live
+targets.
+
+40
+00:01:53,312 --> 00:01:55,538
+A renewal can fail.
+
+41
+00:01:55,588 --> 00:02:00,674
+The vault records the reason, the
+scheduler retries, the owner tops up
+
+42
+00:02:00,724 --> 00:02:02,875
+and the next attempt succeeds.
+
+43
+00:02:02,925 --> 00:02:06,045
+A direct call to the callback reverts.
+
+44
+00:02:06,095 --> 00:02:10,541
+The vault only accepts the proxy and the
+authorized reactive.
+
+45
+00:02:11,379 --> 00:02:14,986
+A guardian can top up and pause, never
+withdraw.
+
+46
+00:02:15,036 --> 00:02:19,688
+The owner can update the rule, set a
+guardian, or withdraw.
+
+47
+00:02:19,738 --> 00:02:23,360
+The wallet writes go straight from the
+browser to the chain.
+
+48
+00:02:24,195 --> 00:02:29,172
+Eighty Foundry tests, including invariants
+and a real ENSv2 fork.
+
+49
+00:02:29,222 --> 00:02:30,774
+A two-chain harness.
+
+50
+00:02:30,824 --> 00:02:32,783
+Eight of eight mutations killed.
+
+51
+00:02:32,833 --> 00:02:36,316
+Every live contract is an exact Sourcify
+match.
+
+52
+00:02:37,142 --> 00:02:40,529
+Solyn is testnet only and unaudited.
+
+53
+00:02:40,579 --> 00:02:44,348
+The contracts, the evidence and the code
+are public.
+
+54
+00:02:44,398 --> 00:02:45,532
+Set it once.
+
+55
+00:02:45,582 --> 00:02:47,173
+Let the chain remember.
+
