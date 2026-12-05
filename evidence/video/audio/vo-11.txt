@@ -1,0 +1,1 @@
+Solyn is testnet only and unaudited. The contracts, the evidence and the code are public. Set it once. Let the chain remember.

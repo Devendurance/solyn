@@ -1,0 +1,1 @@
+A guardian can top up and pause, never withdraw. The owner can update the rule, set a guardian, or withdraw. The wallet writes go straight from the browser to the chain.

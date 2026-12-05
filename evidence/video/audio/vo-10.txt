@@ -1,0 +1,1 @@
+The indexer is idempotent. Eighty Foundry tests. Twenty-five web tests. Eight browser tests. Every live contract is verified on Sourcify.

@@ -49,3 +49,11 @@ web/.neon
 # Local video production assets (download from evidence/video/SOURCES.md)
 evidence/video/raw/
 evidence/video/*.mp4
+
+# Local video production working files
+evidence/video/cards/
+evidence/video/overlays/
+evidence/video/text/
+evidence/video/segments/
+evidence/video/recordings/
+evidence/video/storyboard/*.png

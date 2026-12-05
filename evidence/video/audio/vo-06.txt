@@ -1,0 +1,1 @@
+The policy is a compressed demo of a real recurring obligation. The funding health shows the balance, the quote, the reserves and the debt. The scheduler checks the expiry. The vault re-checks the live state. The callback renews it. The Reactive check and the callback are separate public transactions. The old and new expiry are on-chain.

@@ -1,0 +1,1 @@
+Solyn is a non-custodial renewal safety net for commitments that are expensive or impossible to replace. You fund a vault. A Reactive contract owns the schedule and the retry state. The vault re-checks the live expiry, ownership, quote, balance and cap before it pays. You keep ownership.

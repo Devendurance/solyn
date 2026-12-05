@@ -1,0 +1,1 @@
+A renewal can fail. The vault records the reason, the scheduler retries, the owner tops up, and the next attempt succeeds. A direct call to the callback reverts. The vault only accepts the proxy and the authorized reactive.
