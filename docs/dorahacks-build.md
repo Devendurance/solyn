@@ -212,3 +212,81 @@ Invalid caller rejection:
 Solyn is testnet only and unaudited. The live policy uses a compressed 300 second term so a full cycle fits in the demo, and the premium and grace are real. ENS has a 28 day minimum renewal, so the live V2 ENS targets expire on 26 February 2027 and the completed ENS proof sits in the V1 archive. The live V2 deployment runs the Cron100 tier only. The V1 vault is the archive.
 
 Set it once. Let the chain remember.
+
+
+## Submission questions
+
+Paste each answer into its matching box on the DoraHacks build page. These boxes are plain text, so keep the full addresses and hashes plain and copyable here. The linked explorer versions live in the main description above.
+
+### Deployed contract addresses, and which network (Reactive mainnet or Lasna)?
+
+Reactive Lasna testnet, not Reactive mainnet. The Reactive contracts run on Lasna (chain 5318007). The vault, policy, reserve and adapter contracts they call back into settle on Ethereum Sepolia (chain 11155111).
+
+Live V2 contracts:
+- SolynVault V2, Sepolia: 0x922e635e8d0e183235dedb7bb8c8c9f317d6d949
+- SolynReactiveV2, Lasna: 0x730460b3895ff0e424f5c675e6aba5b6f6bcd32b
+- CarePolicy V2, Sepolia: 0xd345585caac249fb7aa097804b159b6b12d3c7d3
+- EthReserve V2, Sepolia: 0x3979e2e8fb1e2994a85f20c8e6d716b142ff338e
+- SolynENSv2Adapter, Sepolia: 0x042e43a3af79dfee0baf730087514b9f82ae1e96
+- Callback proxy, Sepolia: 0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4
+
+V1 archive:
+- SolynVault V1, Sepolia: 0xb94f900f2a025078e759799d6b35c33d1543f044
+- SolynReactive V1, Lasna: 0x2d7f8dbe6b70c1ed59c0958f0df2c00419a29974
+
+Explorer pattern: Sepolia addresses and txs at sepolia.etherscan.io/address/ and /tx/. Lasna txs and addresses at lasna.reactscan.net/tx/ and /address/.
+
+### Transaction hashes showing the full loop, from origin event to callback
+
+Live V2 policy loop (primary loop):
+1. Target added, origin event on Sepolia: 0xb4cde53d4f996d4037d69f840d68acc84ee4a7f08bb0de6845cd4fda377c8a25
+2. Deposit on Sepolia: 0x3db862bbd7abcb113ecd8100a32b387269c5d69e8b49fa8caaafec616a2183ea
+3. Reactive check on Lasna: 0x308e34bc08bf020a79f355c9171406622a8f67caad46b9f4f0c8f2cfba0d394c
+4. Callback renewal on Sepolia: 0x84f5a62127850f764f4f22686b40b9bf8408e012ba4ccb0a567f864af7aa9b45
+Expiry moved from 1796413572 to 1796413872.
+
+ENSv2 loop on the V1 archive:
+1. Target added on Sepolia: 0xb02b38d8314875c201a0b8a099bee9e7f18ff057edf184a9ae5ef24f60fd1fdb
+2. Reactive check on Lasna: 0x52cde5a5b557a67466112e3af22e195a1cba77f88eef57e926e6c08d285cefd6
+3. Callback renewal on Sepolia: 0x828e94158656ecaed50b4a02966c24291b71140efc3bde8d10bf6ff94ff3f9d4
+Expiry moved from 2027-01-29 to 2027-02-26.
+
+Failure and recovery:
+1. Failed check on Lasna: 0x273c4926f2a8ed030a027867d3baf87eb669f2773aed78237c0d136a5970d5fc
+2. Failed callback on Sepolia: 0x3c984daa9721a298efce7fdd9a1754fc920f6a3f70acb8890b8de1acbac4f89e
+3. Recovery check on Lasna: 0xd800b6b8d973b795c54497e6fd96886663b4978ae45febf6b5818eb7a8c20989
+4. Recovery callback on Sepolia: 0xb938991136232659fa82743eb8b4b8b9c308634ab75e01cea1f3e428570ab0db
+
+Invalid caller rejection on Sepolia: 0x4cd71cf7459d2526e55796277ebece660035682d9e1569c6d47b0cac9c32f625 (reverted with NotAuthorized(address,address)).
+
+### For Every Second Counts: what full-loop latency did you measure, and how?
+
+Median 12 seconds across 11 recorded renewal loops, min 4 seconds, max and p95 21 seconds. I measured from the Reactive transaction block timestamp on Lasna to the callback transaction block timestamp on Sepolia, so it covers the cross-chain request and the settled renewal and excludes time spent waiting for the renewal window to open. The raw per-loop samples and method are committed in evidence/latency.json, and the measurement runs with `cd web && pnpm latency`.
+
+### Was this your first time building with Reactive? Your first smart contract?
+
+Use only the version that is true for you. Default draft if your first Reactive build and not your first contract:
+
+Yes, this was my first time building with Reactive. It was not my first smart contract, and learning the subscription and callback model on Lasna while keeping the vault on Sepolia as the final authority shaped most of the design.
+
+If this was also your first smart contract, use this version instead:
+
+Yes to both. This was my first time building with Reactive and my first smart contract project taken to a live testnet deployment.
+
+### What was the hardest part of building with Reactive?
+
+The hardest part was making the two-chain loop trustworthy end to end. The scheduler lives on Lasna and the money lives in the vault on Sepolia, so the callback cannot be trusted on its own. I had to make the vault re-check the live expiry, owner, quote, balance and cost cap on every attempt, keep each cycle idempotent, record failures with a reason, and retry with backoff and a pending timeout instead of assuming a requested callback meant a finished renewal. Proving completion meant reading the new expiry back from chain state. Managing the Lasna reserve burn under Cron100 while keeping the demo cycle affordable was the operational side of the same problem.
+
+### How did you hear about the buildathon?
+
+Confirm the channel that is true for you before submitting. Default draft:
+
+I found the Reactive Omni Buildathon on DoraHacks while looking for a hackathon where I could ship a real cross-chain automation product, and the Set It and Forget It track matched Solyn directly.
+
+### Looking for teammates
+
+Select No. This was a solo build.
+
+### Terms checkbox
+
+Tick the agreement box yourself, then Submit for Review.
