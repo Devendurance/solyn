@@ -130,7 +130,7 @@ The live app has four V2 targets.
 - `solyn-v2-303.eth`
 - `Coverage policy 000000`
 
-The policy is the live five-minute cycle. The three ENS names are the real external integration, preserved in the V1 archive because ENS has a 28-day minimum and the live V2 names are not due until January 2027.
+The policy is the live five-minute cycle. The three ENS names are the real external integration, preserved in the V1 archive because ENS has a 28-day minimum and the live V2 names expire on 26 February 2027.
 
 This is the honest answer to "we cannot wait a year."
 
@@ -206,9 +206,9 @@ Chapter rail: "02 / 06 THE LIVE CYCLE."
 
 Visual: the `/evidence` page. Show the three V1 archive cards. Open `solyn-v2-101.eth`. Show the full trail: target added, Reactive check, callback renewal, old expiry, new expiry. Open the ENS registry page or the Etherscan tx. Show the archive label.
 
-HUD: "ENS: 28-DAY MINIMUM. LIVE NAMES NOT DUE UNTIL JANUARY."
+HUD: "ENS: 28-DAY MINIMUM. LIVE NAMES NOT DUE UNTIL FEBRUARY."
 
-Narration: "ENS has a twenty-eight day minimum. The live V2 names are not due until January. The three ENS renewals in the archive are real, and the same engine now holds the live targets."
+Narration: "ENS has a twenty-eight day minimum. The live V2 names are not due until February. The three ENS renewals in the archive are real, and the same engine now holds the live targets."
 
 Chapter rail: "03 / 06 THE ENS PROOF."
 
@@ -254,7 +254,7 @@ On-screen text: "TESTNET ONLY." "UNAUDITED." "OPEN SOURCE." "MIT."
 
 ### The ENS problem
 
-The live V2 ENS targets expire in February 2027. The renewal window opens in January 2027. We cannot wait. The film solves it in three layers:
+The live V2 ENS targets expire on 26 February 2027. The 28-day renewal window opens in late January. We cannot wait. The film solves it in three layers:
 
 1. The live V2 policy gives a real five-minute renewal cycle. The viewer sees the scheduler, the callback and the new expiry now.
 2. The V1 archive gives the real ENS renewal. The viewer sees the old and new registry expiry, the Etherscan transactions and the full evidence timeline.
@@ -369,7 +369,7 @@ The output shows the V2 target count, the Cron100 tier, the policy target state,
 | 1:00 | Policy detail, funding health | The policy is a compressed demo. The funding health shows the balance, quote, reserves and debt. | COMPRESSED 300s DEMO |
 | 1:08 | Next check to renewal | The scheduler checks. The vault re-checks. The callback renews. | 02 / 06 THE LIVE CYCLE |
 | 1:15 | Evidence page, Etherscan | The Reactive check and the callback are separate public transactions. | EVERY STEP IS PUBLIC |
-| 1:20 | ENS archive, full trail | ENS has a twenty-eight day minimum. The live names are not due until January. The archive is the real ENS proof. | ENS: 28-DAY MINIMUM |
+| 1:20 | ENS archive, full trail | ENS has a twenty-eight day minimum. The live names are not due until February. The archive is the real ENS proof. | ENS: 28-DAY MINIMUM |
 | 1:35 | Failed row, recovery, invalid caller | A renewal can fail. The vault records the reason. The scheduler retries. A direct call reverts. | FAILURE IS A FIRST-CLASS STATE |
 | 1:47 | Guardian view, owner controls, deposit | A guardian can top up and pause. The owner keeps control. The wallet writes go straight to the chain. | GUARDIAN / OWNER |
 | 2:02 | Tests, Sourcify, V2 state, health | Eighty Foundry. Twenty-five web. Eight browser. Every live contract verified. | CHAIN IS THE SOURCE OF TRUTH |

@@ -105,7 +105,7 @@ chapter("ch6", "02 / 06   THE LIVE CYCLE")
 caption("seg06b-cap", "The vault re-checks the live state.\nThe callback renews it.")
 caption("seg06c-cap", "The Reactive check and the callback\nare separate public transactions.")
 
-caption("seg07-cap", "ENS has a twenty-eight day minimum.\nThe live V2 names are not due until January.")
+caption("seg07-cap", "ENS has a twenty-eight day minimum.\nThe live V2 names are not due until February.")
 caption("seg07-cap2", "The three ENS renewals in the archive are real.")
 
 caption("seg08a-cap", "A renewal can fail.\nThe vault records the reason.")

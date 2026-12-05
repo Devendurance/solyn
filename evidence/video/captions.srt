@@ -152,23 +152,20 @@ separate public transactions.
 The old and new expiry are on-chain.
 
 36
-00:01:39,660 --> 00:01:42,443
+00:01:39,460 --> 00:01:42,421
 ENS has a twenty-eight day minimum.
 
 37
-00:01:42,493 --> 00:01:46,309
-The live V2 names are not due until
-January.
+00:01:42,421 --> 00:01:46,240
+The live V2 names are not due until February.
 
 38
-00:01:46,359 --> 00:01:49,335
-The three ENS renewals in the archive are
-real
+00:01:46,240 --> 00:01:49,677
+The three ENS renewals in the archive are real
 
 39
-00:01:49,385 --> 00:01:52,477
-and the same engine now holds the live
-targets.
+00:01:49,677 --> 00:01:52,881
+and the same engine now holds the live targets.
 
 40
 00:01:53,312 --> 00:01:55,538
@@ -241,4 +238,3 @@ Set it once.
 55
 00:02:45,582 --> 00:02:47,173
 Let the chain remember.
-

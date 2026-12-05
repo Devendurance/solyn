@@ -2,12 +2,12 @@
 
 ## Current task: demo video and DoraHacks submission
 
-- Preview v4 is rendered at `evidence/video/solyn-demo-preview-v4.mp4` (2:49.7, under 3:00).
+- Preview v6 is rendered at `evidence/video/solyn-demo-preview-v6.mp4` (2:49.7, under 3:00).
 - ElevenLabs voice: Daniel (`onwK4e9ZLuTAKqWW03F9`), multilingual v2, speed 1.08. All 11 clips are in `evidence/video/audio-eleven/`.
 - Full bottom-center captions are burned from `evidence/video/captions.ass`. The style is ivory 38px on a soft blurred plate, sized per cue, with a thin dark outline. The plate is there because the app scenes are white.
 - Motion graphics: `evidence/video/motion/ens-motion.mp4`, `expiry-motion.mp4`, `architecture-motion.mp4`.
-- Music is the approved Mixkit track, 0 to 2:22 with a fade out, then voice and SFX through the proof and close.
-- Render pipeline: `evidence/video/render-preview-v4.py` (audio + mux + caption burn). Segments are re-built by `render-preview-v3.py`.
+- Music is "Miss You" by Eugenio Mininni (Mixkit, 3:58), running under the full film with a fade out at the end. The ENS copy now says February, matching the 26 Feb 2027 expiry on screen.
+- Render pipeline: `evidence/video/render-preview-v5.py` builds the audio, `render-preview-v6.py` re-renders the ENS segment and burns captions.
 - Next: user reviews the voice and captions, then render the final, upload it, add the link to the submission, and submit on DoraHacks before 2026-12-05 20:00 UTC.
 
 ## What we are doing

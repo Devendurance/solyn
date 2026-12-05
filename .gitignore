@@ -62,3 +62,5 @@ evidence/video/sound/*.mp3
 
 evidence/video/segments-v2/
 evidence/video/preview-*-frames/
+evidence/video/*.wav
+evidence/video/audio-eleven/*.json

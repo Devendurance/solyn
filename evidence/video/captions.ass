@@ -82,14 +82,14 @@ Dialogue: 0,0:01:31.18,0:01:35.78,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alp
 Dialogue: 1,0:01:31.18,0:01:35.78,Solyn,,0,0,0,,{\an2\pos(960,1044)}The Reactive check and the callback\Nare separate public transactions.
 Dialogue: 0,0:01:35.83,0:01:38.83,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 612 982 l 1307 982 1307 1060 612 1060{\p0}
 Dialogue: 1,0:01:35.83,0:01:38.83,Solyn,,0,0,0,,{\an2\pos(960,1044)}The old and new expiry are on-chain.
-Dialogue: 0,0:01:39.66,0:01:42.44,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 686 982 l 1233 982 1233 1060 686 1060{\p0}
-Dialogue: 1,0:01:39.66,0:01:42.44,Solyn,,0,0,0,,{\an2\pos(960,1044)}ENS has a 28-day minimum.
-Dialogue: 0,0:01:42.49,0:01:46.31,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 552 982 l 1367 982 1367 1060 552 1060{\p0}
-Dialogue: 1,0:01:42.49,0:01:46.31,Solyn,,0,0,0,,{\an2\pos(960,1044)}The live V2 names are not due until January.
-Dialogue: 0,0:01:46.36,0:01:49.33,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 535 982 l 1384 982 1384 1060 535 1060{\p0}
-Dialogue: 1,0:01:46.36,0:01:49.33,Solyn,,0,0,0,,{\an2\pos(960,1044)}The three ENS renewals in the archive are real
-Dialogue: 0,0:01:49.39,0:01:52.48,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 707 936 l 1212 936 1212 1060 707 1060{\p0}
-Dialogue: 1,0:01:49.39,0:01:52.48,Solyn,,0,0,0,,{\an2\pos(960,1044)}and the same engine now\Nholds the live targets.
+Dialogue: 0,0:01:39.46,0:01:42.42,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 686 982 l 1233 982 1233 1060 686 1060{\p0}
+Dialogue: 1,0:01:39.46,0:01:42.42,Solyn,,0,0,0,,{\an2\pos(960,1044)}ENS has a 28-day minimum.
+Dialogue: 0,0:01:42.42,0:01:46.24,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 542 982 l 1377 982 1377 1060 542 1060{\p0}
+Dialogue: 1,0:01:42.42,0:01:46.24,Solyn,,0,0,0,,{\an2\pos(960,1044)}The live V2 names are not due until February.
+Dialogue: 0,0:01:46.24,0:01:49.68,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 535 982 l 1384 982 1384 1060 535 1060{\p0}
+Dialogue: 1,0:01:46.24,0:01:49.68,Solyn,,0,0,0,,{\an2\pos(960,1044)}The three ENS renewals in the archive are real
+Dialogue: 0,0:01:49.68,0:01:52.88,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 707 936 l 1212 936 1212 1060 707 1060{\p0}
+Dialogue: 1,0:01:49.68,0:01:52.88,Solyn,,0,0,0,,{\an2\pos(960,1044)}and the same engine now\Nholds the live targets.
 Dialogue: 0,0:01:53.31,0:01:55.54,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 774 982 l 1145 982 1145 1060 774 1060{\p0}
 Dialogue: 1,0:01:53.31,0:01:55.54,Solyn,,0,0,0,,{\an2\pos(960,1044)}A renewal can fail.
 Dialogue: 0,0:01:55.59,0:02:00.67,Plate,,0,0,0,,{\an7\pos(0,0)\p1\c&H000000&\alpha&H58&\blur14\bord0\shad0}m 619 936 l 1300 936 1300 1060 619 1060{\p0}

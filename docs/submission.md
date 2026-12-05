@@ -108,7 +108,7 @@ Narration: "Every step is a public transaction. The chain is the source of truth
 
 Show the V1 archive cards for `solyn-v2-101.eth`, `202`, and `303`. Open the full trail for one. Show the ENS registry expiry change on Etherscan.
 
-Narration: "The ENS renewals are real. ENS has a 28 day minimum, so the live V2 ENS targets are not due until January. The archive keeps the historical ENS proof visible."
+Narration: "The ENS renewals are real. ENS has a 28 day minimum, so the live V2 ENS targets are not due until February. The archive keeps the historical ENS proof visible."
 
 ### 1:35 to 1:55, failure and rejection
 
@@ -132,7 +132,7 @@ Narration: "Solyn is testnet only, unaudited, and non-custodial. The contracts, 
 
 - Testnet only. No mainnet deployment.
 - The live V2 policy uses a 300 second compressed term for the demo. The premium and grace are real.
-- ENS has a 28 day minimum renewal. The live V2 ENS targets are not due until January 2027. The ENS proof is the V1 archive.
+- ENS has a 28 day minimum renewal. The live V2 ENS targets expire on 26 February 2027. The ENS proof is the V1 archive.
 - The V1 reactive reserve, about 3.76 lREACT, is stranded because the V1 contract has no withdraw function.
 - The contracts are unaudited.
 - The app uses Instrument Serif and DM Sans as open stand-ins for the brand fonts.

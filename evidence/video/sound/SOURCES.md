@@ -4,12 +4,20 @@ All audio is from Mixkit under the Mixkit Free License. No generated or numpy-sy
 
 ## Music
 
+Final track:
+
+- "Miss You" by Eugenio Mininni, Film Score, 3:58, Mixkit.
+  - Asset: https://assets.mixkit.co/music/592/592.mp3
+  - Tags: Film Score, Hopeful, Reflective, Cello, Piano, Arthouse, Human Drama.
+  - Used under the full 2:50 film, volume 0.22, fade in 2s, fade out over the last 5.2s.
+
+Alternates considered:
+
 - A: "Staring at the Night Sky" — Film Score, 2:22, Mixkit.
   - Asset: https://assets.mixkit.co/music/168/168.mp3
-  - Category: https://mixkit.co/free-stock-music/tag/documentary/
 - B: "Classical vibes 4" — Film Score, 2:17, Mixkit.
   - Asset: https://assets.mixkit.co/music/684/684.mp3
-  - Category: https://mixkit.co/free-stock-music/tag/documentary/
+- Category: https://mixkit.co/free-stock-music/tag/documentary/
 
 License: https://mixkit.co/license/#musicFree
 

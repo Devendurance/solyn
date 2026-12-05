@@ -88,10 +88,12 @@ Solyn does not use fuzzy logic. The system is deterministic. Use "state machine"
 
 Source: Mixkit, real licensed tracks and foley. No synthesized placeholder audio.
 
-Music candidates:
+Final track: "Miss You" by Eugenio Mininni, Film Score, 3:58. Hopeful, reflective, cello and piano. It runs under the full 2:50 film and fades out in the last five seconds.
 
-- A: "Staring at the Night Sky", Film Score, 2:22. Reflective, cinematic, almost the exact film length.
-- B: "Classical vibes 4", Film Score, 2:17. Strings, more uplifting.
+Candidates considered:
+
+- A: "Staring at the Night Sky", Film Score, 2:22. Reflective, cinematic, but too short for the final cut.
+- B: "Classical vibes 4", Film Score, 2:17. Strings, more uplifting, also too short.
 
 Both previews are 30 seconds with the scratch voice:
 
