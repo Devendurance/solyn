@@ -57,8 +57,57 @@ Sound, when the final cut is built:
 | 01:20 | The ENS proof | V1 archive timeline | ENS has a 28-day minimum. The archive is the real proof. |
 | 01:35 | Failure and defense | Failed and recovered timeline | `insufficient_balance`, retry, top-up, recovered. |
 | 01:50 | Control | Guardian view and owner rules | A guardian can top up and pause. Never withdraw. |
-| 02:05 | Proof | Tests, Sourcify, V2 state | 80 Foundry tests. Sourcify exact match. Live V2 state. |
+| 02:05 | Proof | Tests, Sourcify, V2 state | 80 Foundry tests. Invariants. ENSv2 fork. Sourcify exact match. |
 | 02:18 | Close | End card | Set it once. The chain remembers. |
+
+## Technical depth in the film
+
+The rubric has no separate "technicality" score. Technical depth is how you win Integration and Craft, and it has to be visible without turning the film into a lecture.
+
+One precise line in the live-cycle beat:
+
+> The V2 scheduler keeps a sorted due queue, a retry backoff, a pending timeout and a funding heartbeat on-chain. The vault re-checks the expiry, owner, quote, balance and cap before it pays.
+
+One precise line in the proof beat:
+
+> Eighty Foundry tests, including invariants and a real ENSv2 fork. A two-chain harness. Eight of eight mutations killed. Every live contract is an exact Sourcify match.
+
+The full technical layer belongs in the submission description, not the voiceover:
+
+- Scheduler: V2 due queue, retry with backoff, pending timeout, funding heartbeat, bounded callback, Cron100.
+- Vault guards: expiry, owner, quote, balance, max cost, active and cancelled state, cycle idempotency, reentrancy guard, checks-effects-interactions, SafeERC20, adapter allowlist, one-time reactive wiring.
+- Permissions: guardian can top up and pause only. Owner can withdraw, update the rule, cancel.
+- Tests: 80 Foundry. Invariants: reserve accounting, ERC20 solvency, expiry monotonicity, cancelled-target freeze. ENSv2 fork test. Two-chain harness. Mutation test 8/8. 25 web tests. 8 Playwright tests.
+- Indexer: unique keys on chain, transaction hash and log index. Last indexed block. Reorg handling. The chain is the source of truth.
+- Verification: live V2 and staging contracts are exact matches on Sourcify.
+- Limits: testnet only. The live policy term is a compressed 300 seconds. The live V2 deployment runs Cron100 only. The V1 vault is the archive. The contracts are unaudited.
+
+Solyn does not use fuzzy logic. The system is deterministic. Use "state machine", "guards", "invariants", "bounded retries" and "idempotency" instead.
+
+## Sound
+
+Source: Mixkit, real licensed tracks and foley. No synthesized placeholder audio.
+
+Music candidates:
+
+- A: "Staring at the Night Sky", Film Score, 2:22. Reflective, cinematic, almost the exact film length.
+- B: "Classical vibes 4", Film Score, 2:17. Strings, more uplifting.
+
+Both previews are 30 seconds with the scratch voice:
+
+- `evidence/video/sound/preview-a-staring.mp3`
+- `evidence/video/sound/preview-b-classical.mp3`
+
+Sound effects:
+
+- Opening: "Tick tock clock close up" under the first 11 seconds.
+- Title and caption transitions: "Cinematic whoosh fast transition", very low.
+- UI actions: "Select click".
+- Renewal: "Achievement bell", soft.
+- Failure: "Deep heartbeat impact".
+- End card: "Movie logo intro impact".
+
+The music sits under the voice, ducked, and the effects hit only the five key actions. Sources and licenses are in `evidence/video/sound/SOURCES.md`.
 
 ## App overlay system
 
@@ -72,3 +121,5 @@ This keeps the captions in negative space, follows the motion library's restrain
 2. Should the opening still be the retiree photograph, or a custom still?
 3. Is the left narrative panel the right treatment for the app scenes?
 4. Is the proof card enough, or should the terminal state replace it?
+5. Soundtrack A or B? The previews are in `evidence/video/sound/`.
+6. Should the technical line be spoken in the video, or only appear in the submission description?

@@ -15,6 +15,16 @@ A user adds an ENS name or an on-chain coverage policy, funds a vault, and sets 
 
 The live app uses the V2 vault and the V2 scheduler with a sorted due queue, dynamic cron tiers, pending timeouts, heartbeat funding checks, and a bounded callback. The vault remains the final authority. The user keeps ownership of the ENS name or policy.
 
+## Technical depth
+
+- Scheduler: V2 sorted due queue, retry with exponential backoff, pending callback timeout, funding heartbeat, bounded callback, Cron100.
+- Vault guards: live expiry, owner, quote, balance, active and cancelled state, cycle idempotency, reentrancy guard, checks-effects-interactions, SafeERC20, adapter allowlist, one-time reactive wiring.
+- Permissions: a guardian can top up and pause only. The owner can withdraw, update the rule, cancel.
+- Tests: 80 Foundry tests. Invariants cover reserve accounting, ERC20 solvency, expiry monotonicity and cancelled-target freezes. The suite includes an ENSv2 fork test, a two-chain harness and a targeted mutation test that kills 8 of 8 security regressions. 25 web unit tests. 8 Playwright tests.
+- Indexer: unique keys on chain ID, transaction hash and log index. Last indexed block. Reorg handling. The database is a read model, the chain is the source of truth.
+- Source verification: live V2 and staging contracts are exact matches on Sourcify.
+- Limits: testnet only. The live policy uses a compressed 300 second term. The live V2 deployment runs the Cron100 tier only. The V1 vault is the archive. The contracts are unaudited.
+
 ## Live contracts
 
 | Contract | Chain | Address |

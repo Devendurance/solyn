@@ -57,3 +57,5 @@ evidence/video/text/
 evidence/video/segments/
 evidence/video/recordings/
 evidence/video/storyboard/*.png
+
+evidence/video/sound/*.mp3
